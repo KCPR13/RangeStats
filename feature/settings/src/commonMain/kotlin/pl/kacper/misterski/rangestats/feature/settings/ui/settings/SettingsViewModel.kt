@@ -40,7 +40,7 @@ class SettingsViewModel(
 
     private var persistDistanceJob: Job? = null
 
-    init { // TODO to powinno tu byc?
+    init {
         viewModelScope.launch {
             weaponAddedNotifier.onWeaponAdded.collect { fetchData() }
         }

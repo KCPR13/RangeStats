@@ -59,7 +59,6 @@ import rangestats.feature.settings.generated.resources.add_weapon_type_label
 fun AddWeaponSheet(
     state: AddWeaponUiModel,
     onAction: (AddWeaponAction) -> Unit,
-    onDismiss: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
@@ -69,7 +68,7 @@ fun AddWeaponSheet(
     }
 
     ModalBottomSheet(
-        onDismissRequest = onDismiss,
+        onDismissRequest = {  onAction(AddWeaponAction.Dismiss) },
         sheetState = sheetState,
         containerColor = TacBgPanel,
         modifier = modifier,
@@ -106,7 +105,7 @@ fun AddWeaponSheet(
                     modifier = Modifier
                         .size(Dimen.dp24)
                         .background(TacBgElevated, RoundedCornerShape(Dimen.dp4))
-                        .clickable(onClick = onDismiss),
+                        .clickable(onClick = { onAction(AddWeaponAction.Dismiss) }),
                     contentAlignment = Alignment.Center,
                 ) {
                     Text(

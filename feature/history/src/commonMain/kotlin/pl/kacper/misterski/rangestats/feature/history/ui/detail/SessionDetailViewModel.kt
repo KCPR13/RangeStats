@@ -12,6 +12,7 @@ import kotlinx.datetime.number
 import kotlinx.datetime.toLocalDateTime
 import pl.kacper.misterski.rangestats.core.domain.enums.TargetZone
 import pl.kacper.misterski.rangestats.core.navigation.Navigator
+import pl.kacper.misterski.rangestats.core.ui.component.toLabel
 import pl.kacper.misterski.rangestats.feature.history.domain.usecase.DeleteSessionUseCase
 import pl.kacper.misterski.rangestats.feature.history.domain.usecase.GetSessionDetailUseCase
 import kotlin.time.Instant
@@ -82,7 +83,7 @@ class SessionDetailViewModel(
 
     private fun buildZoneRows(zoneCounts: Map<TargetZone, Int>): List<ZoneRowUiModel> {
         val maxCount = zoneCounts.values.maxOrNull()?.coerceAtLeast(1) ?: 1
-        return ZONE_ORDER.map { zone ->
+        return TargetZone.entries.map { zone ->
             val count = zoneCounts[zone] ?: 0
             ZoneRowUiModel(
                 label = zone.toLabel(),
@@ -95,20 +96,5 @@ class SessionDetailViewModel(
 
     companion object {
         private const val MILLIS_PER_MINUTE = 60000
-        private val ZONE_ORDER = listOf(
-            TargetZone.X, TargetZone.TEN, TargetZone.NINE,
-            TargetZone.EIGHT, TargetZone.SEVEN, TargetZone.SIX, TargetZone.MISS,
-        )
     }
-}
-
-//TODO DUPLICATED?
-private fun TargetZone.toLabel(): String = when (this) {
-    TargetZone.X -> "X"
-    TargetZone.TEN -> "10"
-    TargetZone.NINE -> "9"
-    TargetZone.EIGHT -> "8"
-    TargetZone.SEVEN -> "7"
-    TargetZone.SIX -> "6"
-    TargetZone.MISS -> "✕"
 }

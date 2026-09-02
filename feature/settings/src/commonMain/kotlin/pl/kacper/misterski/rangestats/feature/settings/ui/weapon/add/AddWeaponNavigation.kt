@@ -17,8 +17,6 @@ fun NavGraphBuilder.addWeapon() {
         AddWeaponSheet(
             state = state,
             onAction = viewModel::onAction,
-            // TODO to po co ten dismiss jak jest on Action?
-            onDismiss = { viewModel.onAction(AddWeaponAction.Dismiss) },
             modifier = Modifier.wrapContentSize(),
         )
     }

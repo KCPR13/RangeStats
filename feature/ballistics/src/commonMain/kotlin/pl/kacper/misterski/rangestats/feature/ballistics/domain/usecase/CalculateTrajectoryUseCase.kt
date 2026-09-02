@@ -14,9 +14,6 @@ import kotlin.math.cos
 import kotlin.math.sin
 import kotlin.math.sqrt
 
-//TODO separate file
-private data class TrajectoryPoint(val x: Double, val y: Double, val vx: Double, val vy: Double, val t: Double)
-
 class CalculateTrajectoryUseCase(
     private val ioDispatcher: CoroutineDispatcher,
 ) {

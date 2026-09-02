@@ -3,12 +3,7 @@ package pl.kacper.misterski.rangestats.feature.session.ui.summary
 import pl.kacper.misterski.rangestats.core.domain.enums.TargetZone
 import pl.kacper.misterski.rangestats.core.domain.models.Session
 import pl.kacper.misterski.rangestats.core.domain.models.Weapon
-
-//TODO should be here?
-private val ZONE_ORDER = listOf(
-    TargetZone.X, TargetZone.TEN, TargetZone.NINE, TargetZone.EIGHT,
-    TargetZone.SEVEN, TargetZone.SIX, TargetZone.MISS,
-)
+import pl.kacper.misterski.rangestats.core.ui.component.toLabel
 
 private const val MILLIS_PER_MINUTE = 60000
 
@@ -21,7 +16,7 @@ fun Session.toUiModel(weapon: Weapon?): SessionSummaryUiModel {
     val hits = shots.size - misses
     val durationMin = finishedAt?.let { ((it - startedAt) / MILLIS_PER_MINUTE).toInt() } ?: 0
     val maxZoneCount = zones.values.maxOrNull()?.coerceAtLeast(1) ?: 1
-    val zoneRows = ZONE_ORDER.map { zone ->
+    val zoneRows = TargetZone.entries.map { zone ->
         val count = zones[zone] ?: 0
         SessionSummaryUiModel.ZoneRowUiModel(
             label = zone.toLabel(),
@@ -43,14 +38,4 @@ fun Session.toUiModel(weapon: Weapon?): SessionSummaryUiModel {
         targetCount = shots.size,
         zoneRows = zoneRows,
     )
-}
-
-private fun TargetZone.toLabel(): String = when (this) {
-    TargetZone.X -> "X"
-    TargetZone.TEN -> "10"
-    TargetZone.NINE -> "9"
-    TargetZone.EIGHT -> "8"
-    TargetZone.SEVEN -> "7"
-    TargetZone.SIX -> "6"
-    TargetZone.MISS -> "✕"
 }
