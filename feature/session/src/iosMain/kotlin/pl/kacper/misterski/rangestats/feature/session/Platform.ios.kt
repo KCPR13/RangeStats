@@ -1,7 +1,5 @@
 package pl.kacper.misterski.rangestats.feature.session
 
-actual fun platform() = "iOS"
-
 private const val MILLIS_PER_SECOND = 1000
 
 actual fun currentTimeMillis(): Long =
