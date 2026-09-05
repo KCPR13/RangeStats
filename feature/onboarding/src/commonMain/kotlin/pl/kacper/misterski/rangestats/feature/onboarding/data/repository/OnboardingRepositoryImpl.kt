@@ -7,9 +7,7 @@ import pl.kacper.misterski.rangestats.feature.onboarding.domain.repository.Onboa
 class OnboardingRepositoryImpl(
     private val userPrefsDataSource: UserPrefsDataSource,
 ) : OnboardingRepository {
-
-    override suspend fun isOnboardingCompleted(): Boolean =
-        userPrefsDataSource.isOnboardingCompleted()
+    override suspend fun isOnboardingCompleted(): Boolean = userPrefsDataSource.isOnboardingCompleted()
 
     override suspend fun completeOnboarding(profile: UserProfile) {
         userPrefsDataSource.updateUserProfile(profile)

@@ -11,6 +11,15 @@ data class AddWeaponUiModel(
     val ammoOptions: List<AmmoOptionUiModel> = WeaponType.PISTOL.toAmmoOptionUiModels(),
     val ammoLabelRes: StringResource = WeaponType.PISTOL.toAmmoLabelRes(),
 ) {
-    data class AmmoOptionUiModel(val key: String, val label: String, val selected: Boolean = false)
-    data class WeaponTypeOptionUiModel(val type: WeaponType, val label: String, val selected: Boolean = false)
+    data class AmmoOptionUiModel(
+        val key: String,
+        val label: String,
+        val selected: Boolean = false,
+    )
+
+    data class WeaponTypeOptionUiModel(
+        val type: WeaponType,
+        val label: String,
+        val selected: Boolean = false,
+    )
 }

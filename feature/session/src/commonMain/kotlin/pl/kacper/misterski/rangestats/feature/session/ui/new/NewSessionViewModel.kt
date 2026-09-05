@@ -17,7 +17,6 @@ class NewSessionViewModel(
     private val startSessionUseCase: StartSessionUseCase,
     private val navigator: Navigator,
 ) : ViewModel() {
-
     private val _uiModel = MutableStateFlow(NewSessionUiModel())
     val uiModel: StateFlow<NewSessionUiModel> = _uiModel.asStateFlow()
 
@@ -44,8 +43,9 @@ class NewSessionViewModel(
     }
 
     private fun changeDistance(delta: Int) {
-        val newDist = (_uiModel.value.distanceMeters + delta)
-            .coerceIn(Constants.SESSION_DISTANCE_MIN, Constants.SESSION_DISTANCE_MAX)
+        val newDist =
+            (_uiModel.value.distanceMeters + delta)
+                .coerceIn(Constants.SESSION_DISTANCE_MIN, Constants.SESSION_DISTANCE_MAX)
         _uiModel.update { it.copy(distanceMeters = newDist) }
     }
 
@@ -70,5 +70,4 @@ class NewSessionViewModel(
             }
         }
     }
-
 }

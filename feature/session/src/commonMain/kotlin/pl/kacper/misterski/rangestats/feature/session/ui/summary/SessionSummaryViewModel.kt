@@ -19,17 +19,17 @@ class SessionSummaryViewModel(
     private val getWeaponByNameUseCase: GetWeaponByNameUseCase,
     private val navigator: Navigator,
 ) : ViewModel() {
-
     private val _uiModel = MutableStateFlow(SessionSummaryUiModel())
     val uiModel: StateFlow<SessionSummaryUiModel> = _uiModel.asStateFlow()
 
     fun onAction(action: SessionSummaryAction) {
         when (action) {
             is SessionSummaryAction.Load -> load(action.sessionId)
-            SessionSummaryAction.Save -> navigator.navigateTo(
-                AppRoutes.Dashboard,
-                NavOptions(popUpTo = AppRoutes.Dashboard, popUpToInclusive = false, launchSingleTop = true),
-            )
+            SessionSummaryAction.Save ->
+                navigator.navigateTo(
+                    AppRoutes.Dashboard,
+                    NavOptions(popUpTo = AppRoutes.Dashboard, popUpToInclusive = false, launchSingleTop = true),
+                )
             SessionSummaryAction.Share -> Unit
             SessionSummaryAction.Back -> navigator.back()
         }
@@ -42,8 +42,7 @@ class SessionSummaryViewModel(
                 .onSuccess { session ->
                     val weapon = getWeaponByNameUseCase(session.weaponName).firstOrNull()
                     _uiModel.update { session.toUiModel(weapon) }
-                }
-                .onFailure { _uiModel.update { it.copy(isLoading = false) } }
+                }.onFailure { _uiModel.update { it.copy(isLoading = false) } }
         }
     }
 }

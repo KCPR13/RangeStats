@@ -19,7 +19,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
-import pl.kacper.misterski.rangestats.core.ui.util.rememberSingleClick
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
@@ -30,16 +29,17 @@ import pl.kacper.misterski.rangestats.core.domain.enums.WeaponType
 import pl.kacper.misterski.rangestats.core.ui.component.TacButton
 import pl.kacper.misterski.rangestats.core.ui.component.WeaponIcon
 import pl.kacper.misterski.rangestats.core.ui.component.toUiModel
+import pl.kacper.misterski.rangestats.core.ui.theme.Dimen
+import pl.kacper.misterski.rangestats.core.ui.theme.FontSize
 import pl.kacper.misterski.rangestats.core.ui.theme.PrecisionTrackShapes
 import pl.kacper.misterski.rangestats.core.ui.theme.RangeStatsTheme
 import pl.kacper.misterski.rangestats.core.ui.theme.TacBgCard
 import pl.kacper.misterski.rangestats.core.ui.theme.TacBgDeep
 import pl.kacper.misterski.rangestats.core.ui.theme.TacBgElevated
 import pl.kacper.misterski.rangestats.core.ui.theme.TacBorder
-import pl.kacper.misterski.rangestats.core.ui.theme.Dimen
-import pl.kacper.misterski.rangestats.core.ui.theme.FontSize
 import pl.kacper.misterski.rangestats.core.ui.theme.TacTextMuted
 import pl.kacper.misterski.rangestats.core.ui.theme.TacTextSecondary
+import pl.kacper.misterski.rangestats.core.ui.util.rememberSingleClick
 import pl.kacper.misterski.rangestats.core.ui.util.singleClickable
 import pl.kacper.misterski.rangestats.feature.onboarding.ui.OnboardingAction
 import pl.kacper.misterski.rangestats.feature.onboarding.ui.OnboardingUiModel
@@ -55,14 +55,17 @@ import rangestats.feature.onboarding.generated.resources.onboarding_arsenal_titl
 import rangestats.feature.onboarding.generated.resources.onboarding_btn_done
 
 @Composable
-internal fun ArsenalPage(state: OnboardingUiModel, onAction: (OnboardingAction) -> Unit) {
+internal fun ArsenalPage(
+    state: OnboardingUiModel,
+    onAction: (OnboardingAction) -> Unit,
+) {
     Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(horizontal = Dimen.dp20),
-        verticalArrangement = Arrangement.spacedBy(Dimen.dp16)
+        modifier =
+            Modifier
+                .fillMaxSize()
+                .padding(horizontal = Dimen.dp20),
+        verticalArrangement = Arrangement.spacedBy(Dimen.dp16),
     ) {
-
         Spacer(Modifier.height(Dimen.dp20))
 
         OnboardingIconBox(
@@ -71,17 +74,17 @@ internal fun ArsenalPage(state: OnboardingUiModel, onAction: (OnboardingAction) 
             modifier = Modifier.align(Alignment.CenterHorizontally),
         )
 
-
         OnboardingTitle(text = stringResource(Res.string.onboarding_arsenal_title))
 
         OnboardingDescription(text = stringResource(Res.string.onboarding_arsenal_desc))
 
         if (state.weapons.isNotEmpty()) {
             Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .weight(1f)
-                    .verticalScroll(rememberScrollState()),
+                modifier =
+                    Modifier
+                        .fillMaxWidth()
+                        .weight(1f)
+                        .verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(Dimen.dp8),
             ) {
                 state.weapons.forEach { weapon -> ArsenalWeaponRow(weapon) }
@@ -91,19 +94,20 @@ internal fun ArsenalPage(state: OnboardingUiModel, onAction: (OnboardingAction) 
         }
 
         Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .clip(PrecisionTrackShapes.medium)
-                .border(Dimen.dp1, TacBorder, PrecisionTrackShapes.medium)
-                .singleClickable { onAction(OnboardingAction.AddNewWeapon) }
-                .padding(Dimen.dp12),
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .clip(PrecisionTrackShapes.medium)
+                    .border(Dimen.dp1, TacBorder, PrecisionTrackShapes.medium)
+                    .singleClickable { onAction(OnboardingAction.AddNewWeapon) }
+                    .padding(Dimen.dp12),
             horizontalArrangement = Arrangement.Center,
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
                 text = stringResource(Res.string.onboarding_arsenal_add_icon),
                 color = TacTextMuted,
-                fontSize = FontSize.sp18
+                fontSize = FontSize.sp18,
             )
             Spacer(Modifier.width(Dimen.dp8))
             Text(
@@ -127,17 +131,19 @@ internal fun ArsenalPage(state: OnboardingUiModel, onAction: (OnboardingAction) 
 @Composable
 private fun ArsenalWeaponRow(weapon: OnboardingUiModel.WeaponRowUiModel) {
     Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .background(TacBgCard, RoundedCornerShape(Dimen.dp7))
-            .border(Dimen.dp1, TacBorder, RoundedCornerShape(Dimen.dp7))
-            .padding(horizontal = Dimen.dp14, vertical = Dimen.dp12),
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .background(TacBgCard, RoundedCornerShape(Dimen.dp7))
+                .border(Dimen.dp1, TacBorder, RoundedCornerShape(Dimen.dp7))
+                .padding(horizontal = Dimen.dp14, vertical = Dimen.dp12),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(
-            modifier = Modifier
-                .size(Dimen.dp38)
-                .background(TacBgElevated, RoundedCornerShape(Dimen.dp7)),
+            modifier =
+                Modifier
+                    .size(Dimen.dp38)
+                    .background(TacBgElevated, RoundedCornerShape(Dimen.dp7)),
             contentAlignment = Alignment.Center,
         ) {
             WeaponIcon(model = weapon.icon, modifier = Modifier.size(Dimen.dp24))
@@ -161,15 +167,17 @@ private fun ArsenalPagePreview() {
     RangeStatsTheme {
         Box(modifier = Modifier.background(TacBgDeep)) {
             ArsenalPage(
-                state = OnboardingUiModel(
-                    weapons = listOf(
-                        OnboardingUiModel.WeaponRowUiModel(
-                            name = "Glock 17",
-                            ammoLabel = "9mm",
-                            icon = WeaponType.PISTOL.toUiModel(),
-                        ),
+                state =
+                    OnboardingUiModel(
+                        weapons =
+                            listOf(
+                                OnboardingUiModel.WeaponRowUiModel(
+                                    name = "Glock 17",
+                                    ammoLabel = "9mm",
+                                    icon = WeaponType.PISTOL.toUiModel(),
+                                ),
+                            ),
                     ),
-                ),
                 onAction = {},
             )
         }

@@ -7,7 +7,6 @@ import pl.kacper.misterski.rangestats.feature.settings.domain.repository.Profile
 class ProfileRepositoryImpl(
     private val userPrefsDataSource: UserPrefsDataSource,
 ) : ProfileRepository {
-
     @Throws(Exception::class)
     override suspend fun getUserProfile(): UserProfile = userPrefsDataSource.getUserProfile()
 

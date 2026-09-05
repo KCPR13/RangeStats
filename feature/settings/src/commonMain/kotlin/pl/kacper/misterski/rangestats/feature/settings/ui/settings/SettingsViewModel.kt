@@ -31,7 +31,6 @@ class SettingsViewModel(
     private val navigator: Navigator,
     private val weaponAddedNotifier: WeaponAddedNotifier,
 ) : ViewModel() {
-
     private val _uiModel = MutableStateFlow(SettingsUiModel())
     val uiModel: StateFlow<SettingsUiModel> = _uiModel.asStateFlow()
 
@@ -87,20 +86,25 @@ class SettingsViewModel(
         val display = _uiModel.value.distanceDisplay
         val units = _uiModel.value.profile.units
         val newDisplayValue = (display.value + deltaInCurrentUnit).coerceIn(display.min, display.max)
-        val newMeters = unitConverter.toMeters(newDisplayValue, units)
-            .coerceIn(Constants.SESSION_DISTANCE_MIN, Constants.SESSION_DISTANCE_MAX)
+        val newMeters =
+            unitConverter
+                .toMeters(newDisplayValue, units)
+                .coerceIn(Constants.SESSION_DISTANCE_MIN, Constants.SESSION_DISTANCE_MAX)
         applyDistance(newMeters)
     }
 
     private fun showDistanceEditDialog() {
-        val currentText = _uiModel.value.distanceDisplay.value.toString()
+        val currentText =
+            _uiModel.value.distanceDisplay.value
+                .toString()
         _uiModel.update {
             it.copy(
-                distanceEdit = it.distanceEdit.copy(
-                    isVisible = true,
-                    inputText = currentText,
-                    isInputValid = true,
-                ),
+                distanceEdit =
+                    it.distanceEdit.copy(
+                        isVisible = true,
+                        inputText = currentText,
+                        isInputValid = true,
+                    ),
             )
         }
     }
@@ -120,10 +124,14 @@ class SettingsViewModel(
     }
 
     private fun confirmDistanceInput() {
-        val parsedDisplay = _uiModel.value.distanceEdit.inputText.toIntOrNull() ?: return
+        val parsedDisplay =
+            _uiModel.value.distanceEdit.inputText
+                .toIntOrNull() ?: return
         val units = _uiModel.value.profile.units
-        val newMeters = unitConverter.toMeters(parsedDisplay, units)
-            .coerceIn(Constants.SESSION_DISTANCE_MIN, Constants.SESSION_DISTANCE_MAX)
+        val newMeters =
+            unitConverter
+                .toMeters(parsedDisplay, units)
+                .coerceIn(Constants.SESSION_DISTANCE_MIN, Constants.SESSION_DISTANCE_MAX)
         applyDistance(newMeters)
         hideDistanceEditDialog()
     }
@@ -133,10 +141,11 @@ class SettingsViewModel(
         val updatedDisplay = updatedProfile.toDistanceDisplayUiModel(unitConverter)
         _uiModel.update { it.copy(profile = updatedProfile, distanceDisplay = updatedDisplay) }
         persistDistanceJob?.cancel()
-        persistDistanceJob = viewModelScope.launch {
-            delay(PERSIST_DEBOUNCE_MS.milliseconds)
-            updateUserProfileUseCase(updatedProfile).catch { }.collect()
-        }
+        persistDistanceJob =
+            viewModelScope.launch {
+                delay(PERSIST_DEBOUNCE_MS.milliseconds)
+                updateUserProfileUseCase(updatedProfile).catch { }.collect()
+            }
     }
 
     private fun updateUnits(index: Int) {

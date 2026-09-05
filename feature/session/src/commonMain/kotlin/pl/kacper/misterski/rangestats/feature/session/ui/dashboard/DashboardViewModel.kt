@@ -10,7 +10,6 @@ import pl.kacper.misterski.rangestats.core.navigation.Navigator
 class DashboardViewModel(
     private val navigator: Navigator,
 ) : ViewModel() {
-
     private val _uiModel = MutableStateFlow(DashboardUiModel())
     val uiModel: StateFlow<DashboardUiModel> = _uiModel.asStateFlow()
 

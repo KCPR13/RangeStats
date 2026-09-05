@@ -11,5 +11,8 @@ data class DashboardUiModel(
     val recentScores: List<Float> = emptyList(),
     val isLoading: Boolean = false,
 ) {
-    data class StatDeltaUiModel(val text: String, val isPositive: Boolean)
+    data class StatDeltaUiModel(
+        val text: String,
+        val isPositive: Boolean,
+    )
 }

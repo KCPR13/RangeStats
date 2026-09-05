@@ -21,10 +21,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import org.jetbrains.compose.resources.stringResource
+import pl.kacper.misterski.rangestats.core.navigation.BottomNavDestination
 import pl.kacper.misterski.rangestats.core.ui.component.AnimatedLoader
 import pl.kacper.misterski.rangestats.core.ui.component.TacScaffold
 import pl.kacper.misterski.rangestats.core.ui.component.TacTopBar
-import pl.kacper.misterski.rangestats.core.navigation.BottomNavDestination
 import pl.kacper.misterski.rangestats.core.ui.theme.Dimen
 import pl.kacper.misterski.rangestats.core.ui.theme.FontSize
 import pl.kacper.misterski.rangestats.core.ui.theme.RangeStatsTheme
@@ -79,14 +79,18 @@ fun HistoryScreen(
 }
 
 @Composable
-private fun SessionCard(item: SessionListItem, onClick: () -> Unit) {
+private fun SessionCard(
+    item: SessionListItem,
+    onClick: () -> Unit,
+) {
     Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .background(TacBgCard, RoundedCornerShape(Dimen.dp8))
-            .border(Dimen.dp1, TacBorder, RoundedCornerShape(Dimen.dp8))
-            .clickable(onClick = onClick)
-            .padding(horizontal = Dimen.dp16, vertical = Dimen.dp12),
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .background(TacBgCard, RoundedCornerShape(Dimen.dp8))
+                .border(Dimen.dp1, TacBorder, RoundedCornerShape(Dimen.dp8))
+                .clickable(onClick = onClick)
+                .padding(horizontal = Dimen.dp16, vertical = Dimen.dp12),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(Dimen.dp12),
     ) {
@@ -151,27 +155,29 @@ private fun EmptyState(modifier: Modifier = Modifier) {
 private fun HistoryScreenPreview() {
     RangeStatsTheme {
         HistoryScreen(
-            state = HistoryUiModel(
-                isLoading = false,
-                sessions = listOf(
-                    SessionListItem(
-                        id = 1L,
-                        locationName = "Strzelnica Łódź",
-                        distanceMeters = 25,
-                        dateLabel = "24.05.2025",
-                        shotCount = 70,
-                        score = 89f,
-                    ),
-                    SessionListItem(
-                        id = 2L,
-                        locationName = "Strzelnica Warszawa",
-                        distanceMeters = 10,
-                        dateLabel = "18.05.2025",
-                        shotCount = 50,
-                        score = null,
-                    ),
+            state =
+                HistoryUiModel(
+                    isLoading = false,
+                    sessions =
+                        listOf(
+                            SessionListItem(
+                                id = 1L,
+                                locationName = "Strzelnica Łódź",
+                                distanceMeters = 25,
+                                dateLabel = "24.05.2025",
+                                shotCount = 70,
+                                score = 89f,
+                            ),
+                            SessionListItem(
+                                id = 2L,
+                                locationName = "Strzelnica Warszawa",
+                                distanceMeters = 10,
+                                dateLabel = "18.05.2025",
+                                shotCount = 50,
+                                score = null,
+                            ),
+                        ),
                 ),
-            ),
             onAction = {},
             onBottomNavigate = {},
         )

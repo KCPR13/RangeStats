@@ -21,7 +21,6 @@ import kotlin.test.assertTrue
 @OptIn(ExperimentalCoroutinesApi::class)
 @RunWith(RobolectricTestRunner::class)
 class LicensesViewModelTest {
-
     @BeforeTest
     fun setUp() {
         Dispatchers.setMain(UnconfinedTestDispatcher())
@@ -41,35 +40,51 @@ class LicensesViewModelTest {
     )
 
     @Test
-    fun `on start loads libraries`() = runTest {
-        val vm = viewModel()
-        vm.onAction(LicensesAction.OnStart)
+    fun `on start loads libraries`() =
+        runTest {
+            val vm = viewModel()
+            vm.onAction(LicensesAction.OnStart)
 
-        assertEquals(1, vm.uiModel.value.libraries.size)
-        assertEquals("Kotlin Coroutines", vm.uiModel.value.libraries.first().name)
-    }
-
-    @Test
-    fun `toggle expand flips the targeted row only`() = runTest {
-        val repository = FakeLicensesRepository().apply {
-            licenses = licenses + licenses.first().copy(name = "Koin")
+            assertEquals(1, vm.uiModel.value.libraries.size)
+            assertEquals(
+                "Kotlin Coroutines",
+                vm.uiModel.value.libraries
+                    .first()
+                    .name,
+            )
         }
-        val vm = viewModel(repository = repository)
-        vm.onAction(LicensesAction.OnStart)
-
-        vm.onAction(LicensesAction.ToggleExpand(1))
-
-        assertTrue(vm.uiModel.value.libraries[1].isExpanded)
-        assertEquals(false, vm.uiModel.value.libraries[0].isExpanded)
-    }
 
     @Test
-    fun `back navigates back`() = runTest {
-        val navigator = FakeNavigator()
-        val vm = viewModel(navigator = navigator)
+    fun `toggle expand flips the targeted row only`() =
+        runTest {
+            val repository =
+                FakeLicensesRepository().apply {
+                    licenses = licenses + licenses.first().copy(name = "Koin")
+                }
+            val vm = viewModel(repository = repository)
+            vm.onAction(LicensesAction.OnStart)
 
-        vm.onAction(LicensesAction.Back)
+            vm.onAction(LicensesAction.ToggleExpand(1))
 
-        assertEquals(1, navigator.backCallCount)
-    }
+            assertTrue(
+                vm.uiModel.value.libraries[1]
+                    .isExpanded,
+            )
+            assertEquals(
+                false,
+                vm.uiModel.value.libraries[0]
+                    .isExpanded,
+            )
+        }
+
+    @Test
+    fun `back navigates back`() =
+        runTest {
+            val navigator = FakeNavigator()
+            val vm = viewModel(navigator = navigator)
+
+            vm.onAction(LicensesAction.Back)
+
+            assertEquals(1, navigator.backCallCount)
+        }
 }

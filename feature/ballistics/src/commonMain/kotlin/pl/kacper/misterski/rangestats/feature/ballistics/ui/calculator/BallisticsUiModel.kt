@@ -21,7 +21,10 @@ data class BallisticsUiModel(
     val calculationErrorRes: StringResource? = null,
     val isCalculateEnabled: Boolean = false,
 ) {
-    data class CaliberPresetUiItem(val name: String, val selected: Boolean = false)
+    data class CaliberPresetUiItem(
+        val name: String,
+        val selected: Boolean = false,
+    )
 
     data class BallisticsResultUiModel(
         val dropFormatRes: StringResource,

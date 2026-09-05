@@ -39,7 +39,6 @@ import rangestats.feature.onboarding.generated.resources.onboarding_camera_perm_
 import rangestats.feature.onboarding.generated.resources.onboarding_camera_perm_desc
 import rangestats.feature.onboarding.generated.resources.onboarding_camera_perm_title
 
-
 @Composable
 internal fun PermissionCard(
     painter: Painter,
@@ -49,24 +48,26 @@ internal fun PermissionCard(
     badgeAccent: Boolean,
 ) {
     Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clip(PrecisionTrackShapes.large)
-            .background(TacBgCard)
-            .border(Dimen.dp1, TacBorder, PrecisionTrackShapes.large)
-            .padding(horizontal = Dimen.dp16, vertical = Dimen.dp12),
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .clip(PrecisionTrackShapes.large)
+                .background(TacBgCard)
+                .border(Dimen.dp1, TacBorder, PrecisionTrackShapes.large)
+                .padding(horizontal = Dimen.dp16, vertical = Dimen.dp12),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(
-            modifier = Modifier
-                .size(Dimen.dp40)
-                .clip(RoundedCornerShape(Dimen.dp7))
-                .background(if (badgeAccent) TacBgElevated else TacBgCard)
-                .border(
-                    Dimen.dp1,
-                    if (badgeAccent) TacAccent else TacBorder,
-                    RoundedCornerShape(Dimen.dp7),
-                ),
+            modifier =
+                Modifier
+                    .size(Dimen.dp40)
+                    .clip(RoundedCornerShape(Dimen.dp7))
+                    .background(if (badgeAccent) TacBgElevated else TacBgCard)
+                    .border(
+                        Dimen.dp1,
+                        if (badgeAccent) TacAccent else TacBorder,
+                        RoundedCornerShape(Dimen.dp7),
+                    ),
             contentAlignment = Alignment.Center,
         ) {
             Image(
@@ -90,15 +91,15 @@ internal fun PermissionCard(
             )
         }
         Box(
-            modifier = Modifier
-                .clip(PrecisionTrackShapes.extraSmall)
-                .background(if (badgeAccent) TacBgElevated else TacBgCard)
-                .border(
-                    Dimen.dp1,
-                    if (badgeAccent) TacAccent else TacBorder,
-                    PrecisionTrackShapes.extraSmall,
-                )
-                .padding(horizontal = Dimen.dp8, vertical = Dimen.dp4),
+            modifier =
+                Modifier
+                    .clip(PrecisionTrackShapes.extraSmall)
+                    .background(if (badgeAccent) TacBgElevated else TacBgCard)
+                    .border(
+                        Dimen.dp1,
+                        if (badgeAccent) TacAccent else TacBorder,
+                        PrecisionTrackShapes.extraSmall,
+                    ).padding(horizontal = Dimen.dp8, vertical = Dimen.dp4),
         ) {
             Text(
                 text = badge,
@@ -111,9 +112,9 @@ internal fun PermissionCard(
 
 @Preview
 @Composable
-private fun PermissionCardPreview(){
+private fun PermissionCardPreview() {
     RangeStatsTheme {
-        Box(Modifier.fillMaxSize()){
+        Box(Modifier.fillMaxSize()) {
             PermissionCard(
                 painter = painterResource(Res.drawable.ic_ob_camera),
                 title = stringResource(Res.string.onboarding_camera_perm_title),

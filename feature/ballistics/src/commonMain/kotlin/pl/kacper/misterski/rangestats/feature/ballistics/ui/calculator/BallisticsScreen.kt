@@ -30,14 +30,14 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.tooling.preview.Preview
 import org.jetbrains.compose.resources.stringResource
+import pl.kacper.misterski.rangestats.core.navigation.BottomNavDestination
 import pl.kacper.misterski.rangestats.core.ui.component.TacButton
 import pl.kacper.misterski.rangestats.core.ui.component.TacChip
 import pl.kacper.misterski.rangestats.core.ui.component.TacScaffold
-import pl.kacper.misterski.rangestats.core.ui.component.toggle.TacSegmentedToggle
-import pl.kacper.misterski.rangestats.core.ui.component.toggle.TacSegmentedToggleOptionUiModel
 import pl.kacper.misterski.rangestats.core.ui.component.TacTextField
 import pl.kacper.misterski.rangestats.core.ui.component.TacTopBar
-import pl.kacper.misterski.rangestats.core.navigation.BottomNavDestination
+import pl.kacper.misterski.rangestats.core.ui.component.toggle.TacSegmentedToggle
+import pl.kacper.misterski.rangestats.core.ui.component.toggle.TacSegmentedToggleOptionUiModel
 import pl.kacper.misterski.rangestats.core.ui.theme.Dimen
 import pl.kacper.misterski.rangestats.core.ui.theme.FontSize
 import pl.kacper.misterski.rangestats.core.ui.theme.PrecisionTrackShapes
@@ -79,7 +79,7 @@ import rangestats.feature.ballistics.generated.resources.ballistics_section_shot
 import rangestats.feature.ballistics.generated.resources.ballistics_sign_down
 import rangestats.feature.ballistics.generated.resources.ballistics_title
 
-//TODO calculation is bad
+// TODO calculation is bad
 @Composable
 fun BallisticsScreen(
     state: BallisticsUiModel,
@@ -96,11 +96,12 @@ fun BallisticsScreen(
         topBar = { TacTopBar(title = stringResource(Res.string.ballistics_title)) },
     ) { padding ->
         Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .background(TacBgDeep)
-                .padding(padding)
-                .verticalScroll(rememberScrollState()),
+            modifier =
+                Modifier
+                    .fillMaxSize()
+                    .background(TacBgDeep)
+                    .padding(padding)
+                    .verticalScroll(rememberScrollState()),
             verticalArrangement = Arrangement.spacedBy(Dimen.dp16),
         ) {
             Spacer(Modifier.height(Dimen.dp16))
@@ -148,9 +149,10 @@ private fun PresetsSection(
     onSelect: (String) -> Unit,
 ) {
     Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .horizontalScroll(rememberScrollState()),
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .horizontalScroll(rememberScrollState()),
         horizontalArrangement = Arrangement.spacedBy(Dimen.dp8),
     ) {
         presets.forEach { preset ->
@@ -178,11 +180,12 @@ private fun InputsSection(
     val scopeHeightFocus = remember { FocusRequester() }
 
     Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .background(TacBgCard, PrecisionTrackShapes.large)
-            .border(Dimen.dp1, TacBorder, PrecisionTrackShapes.large)
-            .padding(Dimen.dp16),
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .background(TacBgCard, PrecisionTrackShapes.large)
+                .border(Dimen.dp1, TacBorder, PrecisionTrackShapes.large)
+                .padding(Dimen.dp16),
         verticalArrangement = Arrangement.spacedBy(Dimen.dp12),
     ) {
         SectionLabel(stringResource(Res.string.ballistics_section_bullet_data))
@@ -240,13 +243,14 @@ private fun InputsSection(
             modifier = Modifier.focusRequester(scopeHeightFocus),
             label = stringResource(Res.string.ballistics_field_scope_height),
             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
-            keyboardActions = KeyboardActions(
-                onDone = {
-                    focusManager.clearFocus()
-                    keyboardController?.hide()
-                    onAction(BallisticsAction.Calculate)
-                },
-            ),
+            keyboardActions =
+                KeyboardActions(
+                    onDone = {
+                        focusManager.clearFocus()
+                        keyboardController?.hide()
+                        onAction(BallisticsAction.Calculate)
+                    },
+                ),
         )
     }
 }
@@ -275,9 +279,10 @@ private fun BcInputField(
             TacSegmentedToggle(options = bcModelOptions, onSelect = onBcModelSelected)
         }
         TacTextField(
-            modifier = Modifier
-                .padding(top = Dimen.dp8)
-                .focusRequester(focusRequester),
+            modifier =
+                Modifier
+                    .padding(top = Dimen.dp8)
+                    .focusRequester(focusRequester),
             value = value,
             onValueChange = onValueChange,
             placeholder = stringResource(Res.string.ballistics_placeholder_bc),
@@ -297,11 +302,12 @@ private fun ResultSection(result: BallisticsUiModel.BallisticsResultUiModel) {
         ) {
             ResultCard(
                 label = stringResource(Res.string.ballistics_result_drop),
-                value = stringResource(
-                    result.dropFormatRes,
-                    stringResource(result.dropSignRes),
-                    result.dropDisplayValue,
-                ),
+                value =
+                    stringResource(
+                        result.dropFormatRes,
+                        stringResource(result.dropSignRes),
+                        result.dropDisplayValue,
+                    ),
                 valueColor = if (result.dropAboveLoS) TacGreen else TacRed,
                 modifier = Modifier.weight(1f),
             )
@@ -337,10 +343,11 @@ private fun ResultCard(
     valueColor: androidx.compose.ui.graphics.Color = TacTextPrimary,
 ) {
     Column(
-        modifier = modifier
-            .background(TacBgCard, PrecisionTrackShapes.large)
-            .border(Dimen.dp1, TacBorder, PrecisionTrackShapes.large)
-            .padding(horizontal = Dimen.dp12, vertical = Dimen.dp12),
+        modifier =
+            modifier
+                .background(TacBgCard, PrecisionTrackShapes.large)
+                .border(Dimen.dp1, TacBorder, PrecisionTrackShapes.large)
+                .padding(horizontal = Dimen.dp12, vertical = Dimen.dp12),
         verticalArrangement = Arrangement.spacedBy(Dimen.dp4),
     ) {
         Text(
@@ -371,14 +378,16 @@ private fun SectionLabel(text: String) {
 private fun BallisticsScreenEmptyPreview() {
     RangeStatsTheme {
         BallisticsScreen(
-            state = BallisticsUiModel(
-                presets = listOf(
-                    BallisticsUiModel.CaliberPresetUiItem(".223 Remington"),
-                    BallisticsUiModel.CaliberPresetUiItem("5.56x45 NATO"),
-                    BallisticsUiModel.CaliberPresetUiItem("6.5 Creedmoor"),
-                    BallisticsUiModel.CaliberPresetUiItem(".308 Win"),
+            state =
+                BallisticsUiModel(
+                    presets =
+                        listOf(
+                            BallisticsUiModel.CaliberPresetUiItem(".223 Remington"),
+                            BallisticsUiModel.CaliberPresetUiItem("5.56x45 NATO"),
+                            BallisticsUiModel.CaliberPresetUiItem("6.5 Creedmoor"),
+                            BallisticsUiModel.CaliberPresetUiItem(".308 Win"),
+                        ),
                 ),
-            ),
             onAction = {},
             onBottomNavigate = {},
         )
@@ -390,30 +399,33 @@ private fun BallisticsScreenEmptyPreview() {
 private fun BallisticsScreenWithResultPreview() {
     RangeStatsTheme {
         BallisticsScreen(
-            state = BallisticsUiModel(
-                presets = listOf(
-                    BallisticsUiModel.CaliberPresetUiItem(".223 Remington"),
-                    BallisticsUiModel.CaliberPresetUiItem("5.56x45 NATO"),
-                    BallisticsUiModel.CaliberPresetUiItem("6.5 Creedmoor"),
-                    BallisticsUiModel.CaliberPresetUiItem(".308 Win", selected = true),
+            state =
+                BallisticsUiModel(
+                    presets =
+                        listOf(
+                            BallisticsUiModel.CaliberPresetUiItem(".223 Remington"),
+                            BallisticsUiModel.CaliberPresetUiItem("5.56x45 NATO"),
+                            BallisticsUiModel.CaliberPresetUiItem("6.5 Creedmoor"),
+                            BallisticsUiModel.CaliberPresetUiItem(".308 Win", selected = true),
+                        ),
+                    muzzleVelocity = "800",
+                    bulletMass = "175",
+                    ballisticCoefficient = "0.475",
+                    bcModel = BcModel.G7,
+                    zeroRange = "100",
+                    targetDistance = "300",
+                    scopeHeight = "38",
+                    result =
+                        BallisticsUiModel.BallisticsResultUiModel(
+                            dropFormatRes = Res.string.ballistics_result_drop_mm_format,
+                            dropSignRes = Res.string.ballistics_sign_down,
+                            dropDisplayValue = "312",
+                            dropAboveLoS = false,
+                            remainingVelocityMs = 712,
+                            energyJoules = 2451,
+                            timeOfFlightDisplayValue = "0.412",
+                        ),
                 ),
-                muzzleVelocity = "800",
-                bulletMass = "175",
-                ballisticCoefficient = "0.475",
-                bcModel = BcModel.G7,
-                zeroRange = "100",
-                targetDistance = "300",
-                scopeHeight = "38",
-                result = BallisticsUiModel.BallisticsResultUiModel(
-                    dropFormatRes = Res.string.ballistics_result_drop_mm_format,
-                    dropSignRes = Res.string.ballistics_sign_down,
-                    dropDisplayValue = "312",
-                    dropAboveLoS = false,
-                    remainingVelocityMs = 712,
-                    energyJoules = 2451,
-                    timeOfFlightDisplayValue = "0.412",
-                ),
-            ),
             onAction = {},
             onBottomNavigate = {},
         )

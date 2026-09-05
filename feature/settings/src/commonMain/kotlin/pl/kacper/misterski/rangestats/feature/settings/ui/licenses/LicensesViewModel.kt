@@ -16,7 +16,6 @@ class LicensesViewModel(
     private val getLicensesUseCase: GetLicensesUseCase,
     private val navigator: Navigator,
 ) : ViewModel() {
-
     private val _uiModel = MutableStateFlow(LicensesUiModel())
     val uiModel: StateFlow<LicensesUiModel> = _uiModel.asStateFlow()
 
@@ -40,9 +39,10 @@ class LicensesViewModel(
 
     private fun toggleExpand(index: Int) {
         _uiModel.update { model ->
-            val updated = model.libraries.mapIndexed { i, library ->
-                if (i == index) library.copy(isExpanded = !library.isExpanded) else library
-            }
+            val updated =
+                model.libraries.mapIndexed { i, library ->
+                    if (i == index) library.copy(isExpanded = !library.isExpanded) else library
+                }
             model.copy(libraries = updated)
         }
     }

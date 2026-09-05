@@ -119,4 +119,3 @@ tasks.named("prepareComposeResourcesTaskForCommonMain") {
 tasks.named("copyNonXmlValueResourcesForCommonMain") {
     dependsOn("exportLibraryDefinitions")
 }
-

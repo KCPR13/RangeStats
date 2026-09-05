@@ -34,18 +34,18 @@ import org.jetbrains.compose.resources.stringResource
 import pl.kacper.misterski.rangestats.core.domain.enums.UnitSystem
 import pl.kacper.misterski.rangestats.core.domain.enums.WeaponType
 import pl.kacper.misterski.rangestats.core.domain.models.UserProfile
+import pl.kacper.misterski.rangestats.core.navigation.BottomNavDestination
 import pl.kacper.misterski.rangestats.core.ui.component.AnimatedLoader
 import pl.kacper.misterski.rangestats.core.ui.component.TacButton
 import pl.kacper.misterski.rangestats.core.ui.component.TacScaffold
-import pl.kacper.misterski.rangestats.core.ui.component.toggle.TacSegmentedToggle
-import pl.kacper.misterski.rangestats.core.ui.component.toggle.TacSegmentedToggleOptionUiModel
 import pl.kacper.misterski.rangestats.core.ui.component.TacStepper
 import pl.kacper.misterski.rangestats.core.ui.component.TacTopBar
 import pl.kacper.misterski.rangestats.core.ui.component.WeaponIcon
 import pl.kacper.misterski.rangestats.core.ui.component.toUiModel
+import pl.kacper.misterski.rangestats.core.ui.component.toggle.TacSegmentedToggle
+import pl.kacper.misterski.rangestats.core.ui.component.toggle.TacSegmentedToggleOptionUiModel
 import pl.kacper.misterski.rangestats.core.ui.core_placeholder_distance
 import pl.kacper.misterski.rangestats.core.ui.core_x
-import pl.kacper.misterski.rangestats.core.navigation.BottomNavDestination
 import pl.kacper.misterski.rangestats.core.ui.theme.Dimen
 import pl.kacper.misterski.rangestats.core.ui.theme.FontSize
 import pl.kacper.misterski.rangestats.core.ui.theme.RangeStatsTheme
@@ -74,7 +74,6 @@ fun SettingsScreen(
     onBottomNavigate: (BottomNavDestination) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-
     LaunchedEffect(Unit) {
         onAction(SettingsAction.OnStart)
     }
@@ -87,9 +86,10 @@ fun SettingsScreen(
     ) { padding ->
         AnimatedLoader(isLoading = model.isLoading, modifier = Modifier.padding(padding)) {
             Column(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .verticalScroll(rememberScrollState()),
+                modifier =
+                    Modifier
+                        .fillMaxSize()
+                        .verticalScroll(rememberScrollState()),
             ) {
                 Column(
                     modifier = Modifier.padding(vertical = Dimen.dp16),
@@ -136,19 +136,24 @@ private fun WeaponsSection(
 }
 
 @Composable
-private fun WeaponRow(weapon: SettingsUiModel.WeaponUiModel, onDelete: () -> Unit) {
+private fun WeaponRow(
+    weapon: SettingsUiModel.WeaponUiModel,
+    onDelete: () -> Unit,
+) {
     Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .background(TacBgCard, RoundedCornerShape(Dimen.dp7))
-            .border(Dimen.dp1, TacBorder, RoundedCornerShape(Dimen.dp7))
-            .padding(horizontal = Dimen.dp14, vertical = Dimen.dp12),
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .background(TacBgCard, RoundedCornerShape(Dimen.dp7))
+                .border(Dimen.dp1, TacBorder, RoundedCornerShape(Dimen.dp7))
+                .padding(horizontal = Dimen.dp14, vertical = Dimen.dp12),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(
-            modifier = Modifier
-                .size(Dimen.dp38)
-                .background(TacBgElevated, RoundedCornerShape(Dimen.dp7)),
+            modifier =
+                Modifier
+                    .size(Dimen.dp38)
+                    .background(TacBgElevated, RoundedCornerShape(Dimen.dp7)),
             contentAlignment = Alignment.Center,
         ) {
             WeaponIcon(model = weapon.icon, modifier = Modifier.size(Dimen.dp24))
@@ -159,7 +164,7 @@ private fun WeaponRow(weapon: SettingsUiModel.WeaponUiModel, onDelete: () -> Uni
                 text = weapon.name,
                 color = TacTextSecondary,
                 fontSize = FontSize.sp13,
-                fontWeight = FontWeight.Medium
+                fontWeight = FontWeight.Medium,
             )
             Text(text = weapon.ammoLabel, color = TacTextMuted, fontSize = FontSize.sp10)
         }
@@ -168,7 +173,7 @@ private fun WeaponRow(weapon: SettingsUiModel.WeaponUiModel, onDelete: () -> Uni
             Text(
                 text = stringResource(pl.kacper.misterski.rangestats.core.ui.Res.string.core_x),
                 color = TacRed,
-                fontSize = FontSize.sp14
+                fontSize = FontSize.sp14,
             )
         }
     }
@@ -182,11 +187,12 @@ private fun DefaultSessionSection(
     Column(verticalArrangement = Arrangement.spacedBy(Dimen.dp8)) {
         SectionLabel(text = stringResource(Res.string.settings_section_defaults))
         Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .background(TacBgCard, RoundedCornerShape(Dimen.dp8))
-                .border(Dimen.dp1, TacBorder, RoundedCornerShape(Dimen.dp8))
-                .padding(Dimen.dp14),
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .background(TacBgCard, RoundedCornerShape(Dimen.dp8))
+                    .border(Dimen.dp1, TacBorder, RoundedCornerShape(Dimen.dp8))
+                    .padding(Dimen.dp14),
             verticalArrangement = Arrangement.spacedBy(Dimen.dp14),
         ) {
             DistanceRow(model = model, onAction = onAction)
@@ -222,11 +228,12 @@ private fun DistanceRow(
             onIncrement = { onAction(SettingsAction.IncrementDistance) },
             min = distanceDisplay.min,
             max = distanceDisplay.max,
-            label = stringResource(
-                pl.kacper.misterski.rangestats.core.ui.Res.string.core_placeholder_distance,
-                distanceDisplay.value,
-                unitSuffix,
-            ),
+            label =
+                stringResource(
+                    pl.kacper.misterski.rangestats.core.ui.Res.string.core_placeholder_distance,
+                    distanceDisplay.value,
+                    unitSuffix,
+                ),
             buttonSize = Dimen.dp32,
             valueWidth = Dimen.dp48,
             valueFontSize = FontSize.sp12,
@@ -259,7 +266,7 @@ private fun UnitsRow(
             text = stringResource(Res.string.settings_units_label),
             color = TacTextMuted,
             fontSize = FontSize.sp12,
-            textAlign = TextAlign.Center
+            textAlign = TextAlign.Center,
         )
         TacSegmentedToggle(
             options = unitOptions,
@@ -278,11 +285,12 @@ private fun AboutSection(
     Column(verticalArrangement = Arrangement.spacedBy(Dimen.dp8)) {
         SectionLabel(text = stringResource(Res.string.settings_section_about))
         Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .background(TacBgCard, RoundedCornerShape(Dimen.dp8))
-                .border(Dimen.dp1, TacBorder, RoundedCornerShape(Dimen.dp8))
-                .padding(Dimen.dp14),
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .background(TacBgCard, RoundedCornerShape(Dimen.dp8))
+                    .border(Dimen.dp1, TacBorder, RoundedCornerShape(Dimen.dp8))
+                    .padding(Dimen.dp14),
             verticalArrangement = Arrangement.spacedBy(Dimen.dp14),
         ) {
             VersionRow(appVersionLabel = appVersionLabel)
@@ -315,9 +323,10 @@ private fun VersionRow(appVersionLabel: String) {
 @Composable
 private fun LicensesRow(onClick: () -> Unit) {
     Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clickable(onClick = onClick),
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .clickable(onClick = onClick),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -349,22 +358,29 @@ internal fun SectionLabel(text: String) {
 private fun SettingsScreenPreview() {
     RangeStatsTheme {
         SettingsScreen(
-            model = SettingsUiModel(
-                profile = UserProfile(displayName = "Operator", units = UnitSystem.METRIC, defaultDistanceMeters = 25),
-                weapons = listOf(
-                    SettingsUiModel.WeaponUiModel(
-                        "Glock 17",
-                        WeaponType.PISTOL.toUiModel(),
-                        "9mm"
-                    ),
-                    SettingsUiModel.WeaponUiModel(
-                        "AR-15",
-                        WeaponType.RIFLE.toUiModel(),
-                        "5.56mm"
-                    ),
+            model =
+                SettingsUiModel(
+                    profile =
+                        UserProfile(
+                            displayName = "Operator",
+                            units = UnitSystem.METRIC,
+                            defaultDistanceMeters = 25,
+                        ),
+                    weapons =
+                        listOf(
+                            SettingsUiModel.WeaponUiModel(
+                                "Glock 17",
+                                WeaponType.PISTOL.toUiModel(),
+                                "9mm",
+                            ),
+                            SettingsUiModel.WeaponUiModel(
+                                "AR-15",
+                                WeaponType.RIFLE.toUiModel(),
+                                "5.56mm",
+                            ),
+                        ),
+                    appVersionLabel = "1.0 (1)",
                 ),
-                appVersionLabel = "1.0 (1)",
-            ),
             onAction = {},
             onAddWeapon = {},
             onBottomNavigate = {},

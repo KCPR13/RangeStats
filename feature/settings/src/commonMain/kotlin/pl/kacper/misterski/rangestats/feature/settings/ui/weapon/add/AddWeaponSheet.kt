@@ -68,7 +68,7 @@ fun AddWeaponSheet(
     }
 
     ModalBottomSheet(
-        onDismissRequest = {  onAction(AddWeaponAction.Dismiss) },
+        onDismissRequest = { onAction(AddWeaponAction.Dismiss) },
         sheetState = sheetState,
         containerColor = TacBgPanel,
         modifier = modifier,
@@ -102,16 +102,17 @@ fun AddWeaponSheet(
                     fontWeight = FontWeight.Medium,
                 )
                 Box(
-                    modifier = Modifier
-                        .size(Dimen.dp24)
-                        .background(TacBgElevated, RoundedCornerShape(Dimen.dp4))
-                        .clickable(onClick = { onAction(AddWeaponAction.Dismiss) }),
+                    modifier =
+                        Modifier
+                            .size(Dimen.dp24)
+                            .background(TacBgElevated, RoundedCornerShape(Dimen.dp4))
+                            .clickable(onClick = { onAction(AddWeaponAction.Dismiss) }),
                     contentAlignment = Alignment.Center,
                 ) {
                     Text(
                         text = stringResource(pl.kacper.misterski.rangestats.core.ui.Res.string.core_x),
                         color = TacTextMuted,
-                        fontSize = FontSize.sp12
+                        fontSize = FontSize.sp12,
                     )
                 }
             }
@@ -124,12 +125,13 @@ fun AddWeaponSheet(
                     modifier = Modifier.focusRequester(focusRequester),
                     placeholder = stringResource(Res.string.add_weapon_name_placeholder),
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
-                    keyboardActions = KeyboardActions(
-                        onDone = {
-                            focusManager.clearFocus()
-                            keyboardController?.hide()
-                        },
-                    ),
+                    keyboardActions =
+                        KeyboardActions(
+                            onDone = {
+                                focusManager.clearFocus()
+                                keyboardController?.hide()
+                            },
+                        ),
                 )
             }
 
@@ -185,9 +187,10 @@ private fun FieldLabel(text: String) {
 private fun AddWeaponSheetContentPreview() {
     RangeStatsTheme {
         Column(
-            modifier = Modifier
-                .background(TacBgPanel)
-                .padding(Dimen.dp20),
+            modifier =
+                Modifier
+                    .background(TacBgPanel)
+                    .padding(Dimen.dp20),
             verticalArrangement = Arrangement.spacedBy(Dimen.dp16),
         ) {
             Row(
@@ -198,7 +201,7 @@ private fun AddWeaponSheetContentPreview() {
                     "NOWA BROŃ",
                     color = TacAccent,
                     fontSize = FontSize.sp11,
-                    fontWeight = FontWeight.Medium
+                    fontWeight = FontWeight.Medium,
                 )
             }
             TacTextField(value = "Glock 19", onValueChange = {}, label = "Nazwa własna")

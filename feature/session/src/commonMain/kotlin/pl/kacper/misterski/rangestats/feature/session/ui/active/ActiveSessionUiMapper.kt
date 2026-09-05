@@ -15,17 +15,18 @@ fun Session.toUiModel(weapon: Weapon?): ActiveSessionUiModel {
     val h = elapsedSeconds / SECONDS_PER_HOUR
     val m = (elapsedSeconds % SECONDS_PER_HOUR) / SECONDS_PER_MINUTE
     val s = elapsedSeconds % SECONDS_PER_MINUTE
-    val elapsedTimeFormatted = if (h > 0) {
-        TIME_FORMAT_HMS.format(h, m, s)
-    } else {
-        TIME_FORMAT_MS.format(m, s)
-    }
+    val elapsedTimeFormatted =
+        if (h > 0) {
+            TIME_FORMAT_HMS.format(h, m, s)
+        } else {
+            TIME_FORMAT_MS.format(m, s)
+        }
 
     return ActiveSessionUiModel(
         sessionId = id,
         locationName = locationName,
         ammoLabel = weapon?.ammunition?.displayLabel.orEmpty(),
         distanceMeters = distanceMeters,
-        elapsedTimeFormatted = elapsedTimeFormatted
+        elapsedTimeFormatted = elapsedTimeFormatted,
     )
 }

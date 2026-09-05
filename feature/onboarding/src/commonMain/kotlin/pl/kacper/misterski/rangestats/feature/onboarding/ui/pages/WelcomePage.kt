@@ -18,7 +18,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
-import pl.kacper.misterski.rangestats.core.ui.util.rememberSingleClick
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.tooling.preview.Preview
@@ -34,6 +33,7 @@ import pl.kacper.misterski.rangestats.core.ui.theme.TacBgCard
 import pl.kacper.misterski.rangestats.core.ui.theme.TacBgDeep
 import pl.kacper.misterski.rangestats.core.ui.theme.TacBorder
 import pl.kacper.misterski.rangestats.core.ui.theme.TacTextSecondary
+import pl.kacper.misterski.rangestats.core.ui.util.rememberSingleClick
 import pl.kacper.misterski.rangestats.feature.onboarding.ui.OnboardingAction
 import pl.kacper.misterski.rangestats.feature.onboarding.ui.common.OnboardingDescription
 import pl.kacper.misterski.rangestats.feature.onboarding.ui.common.OnboardingIconBox
@@ -50,15 +50,14 @@ import rangestats.feature.onboarding.generated.resources.onboarding_feature_stat
 import rangestats.feature.onboarding.generated.resources.onboarding_welcome_desc
 import rangestats.feature.onboarding.generated.resources.onboarding_welcome_title
 
-
 @Composable
 internal fun WelcomePage(onAction: (OnboardingAction) -> Unit) {
     Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(horizontal = Dimen.dp20),
-        verticalArrangement = Arrangement.spacedBy(Dimen.dp16)
-
+        modifier =
+            Modifier
+                .fillMaxSize()
+                .padding(horizontal = Dimen.dp20),
+        verticalArrangement = Arrangement.spacedBy(Dimen.dp16),
     ) {
         Spacer(Modifier.height(Dimen.dp20))
 
@@ -74,15 +73,15 @@ internal fun WelcomePage(onAction: (OnboardingAction) -> Unit) {
 
         FeatureRow(
             stringResource(Res.string.onboarding_feature_profile),
-            Res.drawable.ic_feature_profile
+            Res.drawable.ic_feature_profile,
         )
         FeatureRow(
             stringResource(Res.string.onboarding_feature_ai),
-            Res.drawable.ic_feature_ai
+            Res.drawable.ic_feature_ai,
         )
         FeatureRow(
             stringResource(Res.string.onboarding_feature_stats),
-            Res.drawable.ic_feature_stats
+            Res.drawable.ic_feature_stats,
         )
 
         Spacer(Modifier.weight(1f))
@@ -100,31 +99,32 @@ internal fun WelcomePage(onAction: (OnboardingAction) -> Unit) {
 @Composable
 private fun FeatureRow(
     text: String,
-    icon: DrawableResource
+    icon: DrawableResource,
 ) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(
-            modifier = Modifier
-                .size(Dimen.dp56)
-                .clip(RoundedCornerShape(Dimen.dp5))
-                .background(TacBgCard)
-                .border(Dimen.dp1, TacBorder, RoundedCornerShape(Dimen.dp5)),
+            modifier =
+                Modifier
+                    .size(Dimen.dp56)
+                    .clip(RoundedCornerShape(Dimen.dp5))
+                    .background(TacBgCard)
+                    .border(Dimen.dp1, TacBorder, RoundedCornerShape(Dimen.dp5)),
             contentAlignment = Alignment.Center,
         ) {
-
             Image(
                 painter = painterResource(icon),
                 contentDescription = null,
-                Modifier.size(Dimen.dp24)
+                Modifier.size(Dimen.dp24),
             )
 
             Box(
-                modifier = Modifier
-                    .size(Dimen.dp4)
-                    .clip(RoundedCornerShape(Dimen.dp2))
-                    .background(TacAccent),
+                modifier =
+                    Modifier
+                        .size(Dimen.dp4)
+                        .clip(RoundedCornerShape(Dimen.dp2))
+                        .background(TacAccent),
             )
         }
         Spacer(Modifier.width(Dimen.dp16))

@@ -26,7 +26,6 @@ class ActiveSessionViewModel(
     private val getWeaponByNameUseCase: GetWeaponByNameUseCase,
     private val navigator: Navigator,
 ) : ViewModel() {
-
     private val _uiModel = MutableStateFlow(ActiveSessionUiModel())
     val uiModel: StateFlow<ActiveSessionUiModel> = _uiModel.asStateFlow()
 
@@ -62,28 +61,30 @@ class ActiveSessionViewModel(
                     val misses = result.zones[TargetZone.MISS] ?: 0
                     val hits = result.shotCount - misses
                     _uiModel.update { state ->
-                        val updated = state.targets.map { t ->
-                            if (t.index == index) t.copy(analysisResult = result, isAnalyzing = false) else t
-                        }
+                        val updated =
+                            state.targets.map { t ->
+                                if (t.index == index) t.copy(analysisResult = result, isAnalyzing = false) else t
+                            }
                         state.copy(
                             targets = updated,
                             totalHits = state.totalHits + hits,
                             totalMisses = state.totalMisses + misses,
-                            avgScore = updated
-                                .mapNotNull { it.analysisResult?.score }
-                                .average()
-                                .toFloat()
-                                .takeIf { it.isFinite() } ?: 0f,
+                            avgScore =
+                                updated
+                                    .mapNotNull { it.analysisResult?.score }
+                                    .average()
+                                    .toFloat()
+                                    .takeIf { it.isFinite() } ?: 0f,
                         )
                     }
                     addShotUseCase(_uiModel.value.sessionId, result)
-                }
-                .onFailure {
+                }.onFailure {
                     _uiModel.update { state ->
                         state.copy(
-                            targets = state.targets.map { t ->
-                                if (t.index == index) t.copy(isAnalyzing = false) else t
-                            },
+                            targets =
+                                state.targets.map { t ->
+                                    if (t.index == index) t.copy(isAnalyzing = false) else t
+                                },
                         )
                     }
                 }
@@ -103,8 +104,7 @@ class ActiveSessionViewModel(
                         AppRoutes.SessionSummary(state.sessionId),
                         NavOptions(popUpTo = AppRoutes.ActiveSession(state.sessionId), popUpToInclusive = true),
                     )
-                }
-                .onFailure { _uiModel.update { it.copy(isLoading = false) } }
+                }.onFailure { _uiModel.update { it.copy(isLoading = false) } }
         }
     }
 }

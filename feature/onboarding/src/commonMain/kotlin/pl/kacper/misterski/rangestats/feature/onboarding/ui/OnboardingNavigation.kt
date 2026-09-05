@@ -19,22 +19,25 @@ fun NavGraphBuilder.onboarding() {
         val viewModel = koinViewModel<OnboardingViewModel>()
         val state by viewModel.uiModel.collectAsStateWithLifecycle()
 
-        val requestCamera = rememberCameraPermissionRequester { status ->
-            viewModel.onAction(OnboardingAction.CameraPermissionResult(status))
-        }
-        val requestLocation = rememberLocationPermissionRequester { status ->
-            viewModel.onAction(OnboardingAction.LocationPermissionResult(status))
-        }
+        val requestCamera =
+            rememberCameraPermissionRequester { status ->
+                viewModel.onAction(OnboardingAction.CameraPermissionResult(status))
+            }
+        val requestLocation =
+            rememberLocationPermissionRequester { status ->
+                viewModel.onAction(OnboardingAction.LocationPermissionResult(status))
+            }
         val openSettings = rememberOpenAppSettings()
 
         val lifecycleOwner = LocalLifecycleOwner.current
         DisposableEffect(lifecycleOwner) {
-            val observer = LifecycleEventObserver { _, event ->
-                if (event == Lifecycle.Event.ON_RESUME) {
-                    viewModel.checkCameraPermission()
-                    viewModel.refreshArsenal()
+            val observer =
+                LifecycleEventObserver { _, event ->
+                    if (event == Lifecycle.Event.ON_RESUME) {
+                        viewModel.checkCameraPermission()
+                        viewModel.refreshArsenal()
+                    }
                 }
-            }
             lifecycleOwner.lifecycle.addObserver(observer)
             onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
         }

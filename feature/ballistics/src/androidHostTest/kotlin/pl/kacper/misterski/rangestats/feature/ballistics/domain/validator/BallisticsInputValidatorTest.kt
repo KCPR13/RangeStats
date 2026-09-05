@@ -6,7 +6,6 @@ import kotlin.test.assertEquals
 import kotlin.test.assertNull
 
 class BallisticsInputValidatorTest {
-
     private val validator = BallisticsInputValidator()
 
     @Suppress("LongParameterList")

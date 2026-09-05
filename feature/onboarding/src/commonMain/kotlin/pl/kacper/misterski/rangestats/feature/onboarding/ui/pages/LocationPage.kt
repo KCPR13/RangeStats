@@ -42,10 +42,11 @@ internal fun LocationPage(
     requestLocationPermission: () -> Unit,
 ) {
     Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(horizontal = Dimen.dp20),
-        verticalArrangement = Arrangement.spacedBy(Dimen.dp16)
+        modifier =
+            Modifier
+                .fillMaxSize()
+                .padding(horizontal = Dimen.dp20),
+        verticalArrangement = Arrangement.spacedBy(Dimen.dp16),
     ) {
         Spacer(Modifier.height(Dimen.dp20))
 
@@ -92,7 +93,7 @@ private fun LocationPagePreview() {
         Box(modifier = Modifier.background(TacBgDeep)) {
             LocationPage(
                 onAction = {},
-                requestLocationPermission = {}
+                requestLocationPermission = {},
             )
         }
     }

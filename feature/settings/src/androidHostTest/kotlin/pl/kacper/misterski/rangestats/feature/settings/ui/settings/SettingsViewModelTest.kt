@@ -10,12 +10,12 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import pl.kacper.misterski.rangestats.core.domain.converter.UnitConverter
 import pl.kacper.misterski.rangestats.core.domain.enums.UnitSystem
-import pl.kacper.misterski.rangestats.core.navigation.AppRoutes
 import pl.kacper.misterski.rangestats.core.domain.models.UserProfile
+import pl.kacper.misterski.rangestats.core.domain.usecase.DeleteWeaponUseCase
+import pl.kacper.misterski.rangestats.core.navigation.AppRoutes
 import pl.kacper.misterski.rangestats.core.testing.fake.FakeNavigator
 import pl.kacper.misterski.rangestats.core.testing.fake.FakeWeaponRepository
 import pl.kacper.misterski.rangestats.core.testing.testDispatcher
-import pl.kacper.misterski.rangestats.core.domain.usecase.DeleteWeaponUseCase
 import pl.kacper.misterski.rangestats.feature.settings.domain.usecase.FakeAppInfoRepository
 import pl.kacper.misterski.rangestats.feature.settings.domain.usecase.FakeProfileRepository
 import pl.kacper.misterski.rangestats.feature.settings.domain.usecase.FetchSettingsDataUseCase
@@ -31,7 +31,6 @@ import kotlin.test.assertTrue
 @OptIn(ExperimentalCoroutinesApi::class)
 @RunWith(RobolectricTestRunner::class)
 class SettingsViewModelTest {
-
     @BeforeTest
     fun setUp() {
         Dispatchers.setMain(UnconfinedTestDispatcher())
@@ -42,14 +41,18 @@ class SettingsViewModelTest {
         Dispatchers.resetMain()
     }
 
-    private fun viewModel(initial: UserProfile, navigator: FakeNavigator = FakeNavigator()): SettingsViewModel {
+    private fun viewModel(
+        initial: UserProfile,
+        navigator: FakeNavigator = FakeNavigator(),
+    ): SettingsViewModel {
         val repository = FakeProfileRepository().apply { profile = initial }
-        val fetchSettingsDataUseCase = FetchSettingsDataUseCase(
-            profileRepository = repository,
-            weaponRepository = FakeWeaponRepository(),
-            appInfoRepository = FakeAppInfoRepository(),
-            ioDispatcher = testDispatcher,
-        )
+        val fetchSettingsDataUseCase =
+            FetchSettingsDataUseCase(
+                profileRepository = repository,
+                weaponRepository = FakeWeaponRepository(),
+                appInfoRepository = FakeAppInfoRepository(),
+                ioDispatcher = testDispatcher,
+            )
         return SettingsViewModel(
             fetchSettingsDataUseCase = fetchSettingsDataUseCase,
             updateUserProfileUseCase = UpdateUserProfileUseCase(repository, testDispatcher),
@@ -61,100 +64,109 @@ class SettingsViewModelTest {
     }
 
     @Test
-    fun `increment and decrement move by 1 meter in metric`() = runTest {
-        val vm = viewModel(UserProfile("U", UnitSystem.METRIC, 25))
-        vm.onAction(SettingsAction.OnStart)
+    fun `increment and decrement move by 1 meter in metric`() =
+        runTest {
+            val vm = viewModel(UserProfile("U", UnitSystem.METRIC, 25))
+            vm.onAction(SettingsAction.OnStart)
 
-        vm.onAction(SettingsAction.IncrementDistance)
-        assertEquals(26, vm.uiModel.value.profile.defaultDistanceMeters)
+            vm.onAction(SettingsAction.IncrementDistance)
+            assertEquals(26, vm.uiModel.value.profile.defaultDistanceMeters)
 
-        vm.onAction(SettingsAction.DecrementDistance)
-        assertEquals(25, vm.uiModel.value.profile.defaultDistanceMeters)
-    }
-
-    @Test
-    fun `increment in imperial moves display by 1 yard and updates canonical meters`() = runTest {
-        val vm = viewModel(UserProfile("U", UnitSystem.IMPERIAL, 25))
-        vm.onAction(SettingsAction.OnStart)
-
-        // 25 m -> 27 yd (displayed), +1 yd -> 28 yd -> round(28 * 0.9144) = 26 m
-        vm.onAction(SettingsAction.IncrementDistance)
-
-        assertEquals(26, vm.uiModel.value.profile.defaultDistanceMeters)
-    }
+            vm.onAction(SettingsAction.DecrementDistance)
+            assertEquals(25, vm.uiModel.value.profile.defaultDistanceMeters)
+        }
 
     @Test
-    fun `switching units and back preserves canonical meters exactly`() = runTest {
-        val vm = viewModel(UserProfile("U", UnitSystem.METRIC, 137))
-        vm.onAction(SettingsAction.OnStart)
+    fun `increment in imperial moves display by 1 yard and updates canonical meters`() =
+        runTest {
+            val vm = viewModel(UserProfile("U", UnitSystem.IMPERIAL, 25))
+            vm.onAction(SettingsAction.OnStart)
 
-        vm.onAction(SettingsAction.UnitSystemChanged(UnitSystem.IMPERIAL.ordinal))
-        vm.onAction(SettingsAction.UnitSystemChanged(UnitSystem.METRIC.ordinal))
+            // 25 m -> 27 yd (displayed), +1 yd -> 28 yd -> round(28 * 0.9144) = 26 m
+            vm.onAction(SettingsAction.IncrementDistance)
 
-        assertEquals(137, vm.uiModel.value.profile.defaultDistanceMeters)
-    }
-
-    @Test
-    fun `manual input in imperial converts to meters on confirm`() = runTest {
-        val vm = viewModel(UserProfile("U", UnitSystem.IMPERIAL, 25))
-        vm.onAction(SettingsAction.OnStart)
-        vm.onAction(SettingsAction.ShowDistanceEditDialog)
-
-        vm.onAction(SettingsAction.DistanceInputChanged("100"))
-        assertTrue(vm.uiModel.value.distanceEdit.isInputValid)
-
-        vm.onAction(SettingsAction.ConfirmDistanceInput)
-
-        // 100 yd -> round(100 * 0.9144) = 91 m
-        assertEquals(91, vm.uiModel.value.profile.defaultDistanceMeters)
-    }
+            assertEquals(26, vm.uiModel.value.profile.defaultDistanceMeters)
+        }
 
     @Test
-    fun `manual input outside range is marked invalid`() = runTest {
-        val vm = viewModel(UserProfile("U", UnitSystem.METRIC, 25))
-        vm.onAction(SettingsAction.OnStart)
-        vm.onAction(SettingsAction.ShowDistanceEditDialog)
+    fun `switching units and back preserves canonical meters exactly`() =
+        runTest {
+            val vm = viewModel(UserProfile("U", UnitSystem.METRIC, 137))
+            vm.onAction(SettingsAction.OnStart)
 
-        vm.onAction(SettingsAction.DistanceInputChanged("500"))
+            vm.onAction(SettingsAction.UnitSystemChanged(UnitSystem.IMPERIAL.ordinal))
+            vm.onAction(SettingsAction.UnitSystemChanged(UnitSystem.METRIC.ordinal))
 
-        assertFalse(vm.uiModel.value.distanceEdit.isInputValid)
-    }
-
-    @Test
-    fun `decrement below minimum clamps at minimum in imperial`() = runTest {
-        val vm = viewModel(UserProfile("U", UnitSystem.IMPERIAL, 5))
-        vm.onAction(SettingsAction.OnStart)
-
-        vm.onAction(SettingsAction.DecrementDistance)
-
-        assertEquals(5, vm.uiModel.value.profile.defaultDistanceMeters)
-    }
+            assertEquals(137, vm.uiModel.value.profile.defaultDistanceMeters)
+        }
 
     @Test
-    fun `increment above maximum clamps at maximum in metric`() = runTest {
-        val vm = viewModel(UserProfile("U", UnitSystem.METRIC, 300))
-        vm.onAction(SettingsAction.OnStart)
+    fun `manual input in imperial converts to meters on confirm`() =
+        runTest {
+            val vm = viewModel(UserProfile("U", UnitSystem.IMPERIAL, 25))
+            vm.onAction(SettingsAction.OnStart)
+            vm.onAction(SettingsAction.ShowDistanceEditDialog)
 
-        vm.onAction(SettingsAction.IncrementDistance)
+            vm.onAction(SettingsAction.DistanceInputChanged("100"))
+            assertTrue(vm.uiModel.value.distanceEdit.isInputValid)
 
-        assertEquals(300, vm.uiModel.value.profile.defaultDistanceMeters)
-    }
+            vm.onAction(SettingsAction.ConfirmDistanceInput)
 
-    @Test
-    fun `on start loads app version label`() = runTest {
-        val vm = viewModel(UserProfile("U", UnitSystem.METRIC, 25))
-        vm.onAction(SettingsAction.OnStart)
-
-        assertEquals("1.0 (1)", vm.uiModel.value.appVersionLabel)
-    }
+            // 100 yd -> round(100 * 0.9144) = 91 m
+            assertEquals(91, vm.uiModel.value.profile.defaultDistanceMeters)
+        }
 
     @Test
-    fun `open licenses navigates to licenses route`() = runTest {
-        val navigator = FakeNavigator()
-        val vm = viewModel(UserProfile("U", UnitSystem.METRIC, 25), navigator = navigator)
+    fun `manual input outside range is marked invalid`() =
+        runTest {
+            val vm = viewModel(UserProfile("U", UnitSystem.METRIC, 25))
+            vm.onAction(SettingsAction.OnStart)
+            vm.onAction(SettingsAction.ShowDistanceEditDialog)
 
-        vm.onAction(SettingsAction.OpenLicenses)
+            vm.onAction(SettingsAction.DistanceInputChanged("500"))
 
-        assertEquals(AppRoutes.Licenses, navigator.navigatedTo.single().first)
-    }
+            assertFalse(vm.uiModel.value.distanceEdit.isInputValid)
+        }
+
+    @Test
+    fun `decrement below minimum clamps at minimum in imperial`() =
+        runTest {
+            val vm = viewModel(UserProfile("U", UnitSystem.IMPERIAL, 5))
+            vm.onAction(SettingsAction.OnStart)
+
+            vm.onAction(SettingsAction.DecrementDistance)
+
+            assertEquals(5, vm.uiModel.value.profile.defaultDistanceMeters)
+        }
+
+    @Test
+    fun `increment above maximum clamps at maximum in metric`() =
+        runTest {
+            val vm = viewModel(UserProfile("U", UnitSystem.METRIC, 300))
+            vm.onAction(SettingsAction.OnStart)
+
+            vm.onAction(SettingsAction.IncrementDistance)
+
+            assertEquals(300, vm.uiModel.value.profile.defaultDistanceMeters)
+        }
+
+    @Test
+    fun `on start loads app version label`() =
+        runTest {
+            val vm = viewModel(UserProfile("U", UnitSystem.METRIC, 25))
+            vm.onAction(SettingsAction.OnStart)
+
+            assertEquals("1.0 (1)", vm.uiModel.value.appVersionLabel)
+        }
+
+    @Test
+    fun `open licenses navigates to licenses route`() =
+        runTest {
+            val navigator = FakeNavigator()
+            val vm = viewModel(UserProfile("U", UnitSystem.METRIC, 25), navigator = navigator)
+
+            vm.onAction(SettingsAction.OpenLicenses)
+
+            assertEquals(AppRoutes.Licenses, navigator.navigatedTo.single().first)
+        }
 }

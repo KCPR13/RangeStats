@@ -10,10 +10,11 @@ import pl.kacper.misterski.rangestats.feature.ballistics.domain.usecase.GetCalib
 import pl.kacper.misterski.rangestats.feature.ballistics.domain.validator.BallisticsInputValidator
 import pl.kacper.misterski.rangestats.feature.ballistics.ui.calculator.BallisticsViewModel
 
-val ballisticsModule = module {
-    viewModelOf(::BallisticsViewModel)
-    factory { CalculateTrajectoryUseCase(get(ioDispatcherQualifier)) }
-    factory { GetCaliberPresetsUseCase(get(), get(ioDispatcherQualifier)) }
-    factory { BallisticsInputValidator() }
-    single<BallisticsRepository> { BallisticsRepositoryImpl() }
-}
+val ballisticsModule =
+    module {
+        viewModelOf(::BallisticsViewModel)
+        factory { CalculateTrajectoryUseCase(get(ioDispatcherQualifier)) }
+        factory { GetCaliberPresetsUseCase(get(), get(ioDispatcherQualifier)) }
+        factory { BallisticsInputValidator() }
+        single<BallisticsRepository> { BallisticsRepositoryImpl() }
+    }

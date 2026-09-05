@@ -7,7 +7,6 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import kotlin.time.Instant
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.number
 import kotlinx.datetime.toLocalDateTime
@@ -15,12 +14,12 @@ import pl.kacper.misterski.rangestats.core.domain.models.Session
 import pl.kacper.misterski.rangestats.core.navigation.AppRoutes
 import pl.kacper.misterski.rangestats.core.navigation.Navigator
 import pl.kacper.misterski.rangestats.feature.history.domain.usecase.GetSessionsUseCase
+import kotlin.time.Instant
 
 class HistoryViewModel(
     private val getSessionsUseCase: GetSessionsUseCase,
     private val navigator: Navigator,
 ) : ViewModel() {
-
     private val _uiModel = MutableStateFlow(HistoryUiModel())
     val uiModel: StateFlow<HistoryUiModel> = _uiModel.asStateFlow()
 
@@ -42,28 +41,31 @@ class HistoryViewModel(
                     _uiModel.update {
                         it.copy(
                             isLoading = false,
-                            sessions = sessions
-                                .sortedByDescending { s -> s.startedAt }
-                                .map { s -> s.toListItem() },
+                            sessions =
+                                sessions
+                                    .sortedByDescending { s -> s.startedAt }
+                                    .map { s -> s.toListItem() },
                         )
                     }
-                }
-                .onFailure { _uiModel.update { it.copy(isLoading = false) } }
+                }.onFailure { _uiModel.update { it.copy(isLoading = false) } }
         }
     }
 
-    private fun Session.toListItem() = SessionListItem(
-        id = id,
-        locationName = locationName,
-        distanceMeters = distanceMeters,
-        dateLabel = formatTimestamp(startedAt),
-        shotCount = shots.size,
-        score = score,
-    )
+    private fun Session.toListItem() =
+        SessionListItem(
+            id = id,
+            locationName = locationName,
+            distanceMeters = distanceMeters,
+            dateLabel = formatTimestamp(startedAt),
+            shotCount = shots.size,
+            score = score,
+        )
 
     private fun formatTimestamp(millis: Long): String {
-        val date = Instant.fromEpochMilliseconds(millis)
-            .toLocalDateTime(TimeZone.currentSystemDefault())
+        val date =
+            Instant
+                .fromEpochMilliseconds(millis)
+                .toLocalDateTime(TimeZone.currentSystemDefault())
         return "%02d.%02d.%d".format(date.day, date.month.number, date.year)
     }
 }

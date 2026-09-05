@@ -29,15 +29,16 @@ internal fun OnboardingIconBox(
     modifier: Modifier = Modifier,
 ) {
     Box(
-        modifier = modifier
-            .size(Dimen.dp100)
-            .clip(RoundedCornerShape(Dimen.dp18))
-            .background(TacBgCard)
-            .border(
-                Dimen.dp1,
-                if (accentBorder) TacAccent else TacBorder,
-                RoundedCornerShape(Dimen.dp18),
-            ),
+        modifier =
+            modifier
+                .size(Dimen.dp100)
+                .clip(RoundedCornerShape(Dimen.dp18))
+                .background(TacBgCard)
+                .border(
+                    Dimen.dp1,
+                    if (accentBorder) TacAccent else TacBorder,
+                    RoundedCornerShape(Dimen.dp18),
+                ),
         contentAlignment = Alignment.Center,
     ) {
         Image(
@@ -50,9 +51,9 @@ internal fun OnboardingIconBox(
 
 @Preview
 @Composable
-private fun OnboardingIconBoxPreview(){
+private fun OnboardingIconBoxPreview() {
     RangeStatsTheme {
-        Box(Modifier.fillMaxSize()){
+        Box(Modifier.fillMaxSize()) {
             OnboardingIconBox(
                 painter = painterResource(Res.drawable.ic_ob_camera),
                 accentBorder = true,

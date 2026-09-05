@@ -8,7 +8,6 @@ import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
 class AddWeaponUiMapperTest {
-
     @Test
     fun `toAmmoOptionUiModels SHOTGUN returns ShotgunGauge options, not Caliber`() {
         // Given / When

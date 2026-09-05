@@ -21,7 +21,6 @@ class AddWeaponViewModel(
     private val navigator: Navigator,
     private val weaponAddedNotifier: WeaponAddedNotifier,
 ) : ViewModel() {
-
     private val _uiModel = MutableStateFlow(AddWeaponUiModel())
     val uiModel: StateFlow<AddWeaponUiModel> = _uiModel.asStateFlow()
 
@@ -64,20 +63,20 @@ class AddWeaponViewModel(
         val state = _uiModel.value
         if (state.name.isBlank()) return
         val selectedKey = state.ammoOptions.find { it.selected }?.key ?: return
-        val ammunition = if (state.selectedType == WeaponType.SHOTGUN) {
-            Ammunition.GaugeAmmo(ShotgunGauge.valueOf(selectedKey))
-        } else {
-            Ammunition.CaliberAmmo(Caliber.valueOf(selectedKey))
-        }
+        val ammunition =
+            if (state.selectedType == WeaponType.SHOTGUN) {
+                Ammunition.GaugeAmmo(ShotgunGauge.valueOf(selectedKey))
+            } else {
+                Ammunition.CaliberAmmo(Caliber.valueOf(selectedKey))
+            }
 
         viewModelScope.launch {
             _uiModel.update { it.copy(isSaving = true) }
             addWeaponUseCase(
                 name = state.name,
                 weaponType = state.selectedType,
-                ammunition = ammunition
-            )
-                .catch { _uiModel.update { it.copy(isSaving = false) } }
+                ammunition = ammunition,
+            ).catch { _uiModel.update { it.copy(isSaving = false) } }
                 .collect {
                     _uiModel.update { it.copy(isSaving = false) }
                     weaponAddedNotifier.notify()

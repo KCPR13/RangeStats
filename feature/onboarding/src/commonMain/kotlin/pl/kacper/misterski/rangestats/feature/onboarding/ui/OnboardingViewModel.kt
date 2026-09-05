@@ -25,7 +25,6 @@ class OnboardingViewModel(
     private val getWeaponsUseCase: GetWeaponsUseCase,
     private val navigator: Navigator,
 ) : ViewModel() {
-
     private val _uiModel = MutableStateFlow(OnboardingUiModel())
     val uiModel: StateFlow<OnboardingUiModel> = _uiModel.asStateFlow()
 
@@ -47,16 +46,18 @@ class OnboardingViewModel(
     private fun handleCameraResult(status: PermissionStatus) {
         when (status) {
             PermissionStatus.GRANTED -> advancePage()
-            PermissionStatus.PERMANENTLY_DENIED -> _uiModel.update {
-                it.copy(showCameraRequired = true, showCameraPermanentlyDenied = true)
-            }
+            PermissionStatus.PERMANENTLY_DENIED ->
+                _uiModel.update {
+                    it.copy(showCameraRequired = true, showCameraPermanentlyDenied = true)
+                }
 
-            else -> _uiModel.update {
-                it.copy(
-                    showCameraRequired = true,
-                    showCameraPermanentlyDenied = false
-                )
-            }
+            else ->
+                _uiModel.update {
+                    it.copy(
+                        showCameraRequired = true,
+                        showCameraPermanentlyDenied = false,
+                    )
+                }
         }
     }
 
@@ -66,15 +67,17 @@ class OnboardingViewModel(
 
     private fun incrementDistance() {
         val current = _uiModel.value
-        val newDistance = (current.defaultDistanceMeters + DISTANCE_STEP_IN_METERS)
-            .coerceIn(current.minDistance, current.maxDistance)
+        val newDistance =
+            (current.defaultDistanceMeters + DISTANCE_STEP_IN_METERS)
+                .coerceIn(current.minDistance, current.maxDistance)
         _uiModel.update { it.copy(defaultDistanceMeters = newDistance, distanceLabel = "$newDistance m") }
     }
 
     private fun decrementDistance() {
         val current = _uiModel.value
-        val newDistance = (current.defaultDistanceMeters - DISTANCE_STEP_IN_METERS)
-            .coerceIn(current.minDistance, current.maxDistance)
+        val newDistance =
+            (current.defaultDistanceMeters - DISTANCE_STEP_IN_METERS)
+                .coerceIn(current.minDistance, current.maxDistance)
         _uiModel.update { it.copy(defaultDistanceMeters = newDistance, distanceLabel = "$newDistance m") }
     }
 
@@ -110,13 +113,13 @@ class OnboardingViewModel(
         }
     }
 
-
     private fun checkIfPermissionAlreadyGranted(page: OnboardingPage) {
-        val permission = when (page) {
-            OnboardingPage.CAMERA -> AppPermission.CAMERA
-            OnboardingPage.LOCATION -> AppPermission.LOCATION
-            else -> return
-        }
+        val permission =
+            when (page) {
+                OnboardingPage.CAMERA -> AppPermission.CAMERA
+                OnboardingPage.LOCATION -> AppPermission.LOCATION
+                else -> return
+            }
         viewModelScope.launch {
             if (checkPermissionStatusUseCase(permission) == PermissionStatus.GRANTED) {
                 advancePage()
@@ -132,7 +135,7 @@ class OnboardingViewModel(
                     displayName = state.displayName,
                     units = state.unitSystem,
                     defaultDistanceMeters = state.defaultDistanceMeters,
-                )
+                ),
             )
             navigator.navigateTo(
                 AppRoutes.Dashboard,

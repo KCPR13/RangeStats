@@ -44,8 +44,8 @@ import pl.kacper.misterski.rangestats.core.ui.theme.RangeStatsTheme
 import pl.kacper.misterski.rangestats.core.ui.theme.TacAccent
 import pl.kacper.misterski.rangestats.core.ui.theme.TacBgCard
 import pl.kacper.misterski.rangestats.core.ui.theme.TacBgElevated
-import pl.kacper.misterski.rangestats.core.ui.theme.TacBorder
 import pl.kacper.misterski.rangestats.core.ui.theme.TacBgPanel
+import pl.kacper.misterski.rangestats.core.ui.theme.TacBorder
 import pl.kacper.misterski.rangestats.core.ui.theme.TacTextMuted
 import pl.kacper.misterski.rangestats.core.ui.theme.TacTextSecondary
 import rangestats.feature.session.generated.resources.Res
@@ -74,10 +74,11 @@ fun NewSessionScreen(
         topBar = { NewSessionHeader(onBack = { onAction(NewSessionAction.Back) }) },
     ) { padding ->
         Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(padding)
-                .verticalScroll(rememberScrollState()),
+            modifier =
+                Modifier
+                    .fillMaxSize()
+                    .padding(padding)
+                    .verticalScroll(rememberScrollState()),
             verticalArrangement = Arrangement.spacedBy(Dimen.dp14),
         ) {
             SectionItem(label = stringResource(Res.string.new_session_location_label)) {
@@ -112,11 +113,12 @@ fun NewSessionScreen(
                 Row(horizontalArrangement = Arrangement.spacedBy(Dimen.dp8)) {
                     TargetType.entries.forEach { type ->
                         TacChip(
-                            label = when (type) {
-                                TargetType.ISSF_ROUND -> stringResource(Res.string.target_issf)
-                                TargetType.SILHOUETTE -> stringResource(Res.string.target_silhouette)
-                                TargetType.BULLSEYE -> stringResource(Res.string.target_bullseye)
-                            },
+                            label =
+                                when (type) {
+                                    TargetType.ISSF_ROUND -> stringResource(Res.string.target_issf)
+                                    TargetType.SILHOUETTE -> stringResource(Res.string.target_silhouette)
+                                    TargetType.BULLSEYE -> stringResource(Res.string.target_bullseye)
+                                },
                             selected = state.targetType == type,
                             onClick = { onAction(NewSessionAction.TargetTypeSelected(type)) },
                         )
@@ -137,19 +139,21 @@ fun NewSessionScreen(
 @Composable
 private fun NewSessionHeader(onBack: () -> Unit) {
     Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .background(TacBgPanel)
-            .safeContentPadding(),
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .background(TacBgPanel)
+                .safeContentPadding(),
         horizontalArrangement = Arrangement.spacedBy(Dimen.dp12),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(
-            modifier = Modifier
-                .size(Dimen.dp32)
-                .background(TacBgCard, RoundedCornerShape(Dimen.dp4))
-                .border(Dimen.dp1, TacBorder, RoundedCornerShape(Dimen.dp4))
-                .clickable(onClick = onBack),
+            modifier =
+                Modifier
+                    .size(Dimen.dp32)
+                    .background(TacBgCard, RoundedCornerShape(Dimen.dp4))
+                    .border(Dimen.dp1, TacBorder, RoundedCornerShape(Dimen.dp4))
+                    .clickable(onClick = onBack),
             contentAlignment = Alignment.Center,
         ) {
             Text(text = stringResource(Res.string.common_nav_back), color = TacTextMuted, fontSize = FontSize.sp18)
@@ -216,26 +220,26 @@ private fun WeaponRow(
     onClick: () -> Unit,
 ) {
     Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .background(
-                if (selected) TacBgCard else TacBgCard,
-                RoundedCornerShape(Dimen.dp8),
-            )
-            .border(
-                Dimen.dp1,
-                if (selected) TacAccent else TacBorder,
-                RoundedCornerShape(Dimen.dp8),
-            )
-            .clickable(onClick = onClick)
-            .padding(horizontal = Dimen.dp14, vertical = Dimen.dp12),
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .background(
+                    if (selected) TacBgCard else TacBgCard,
+                    RoundedCornerShape(Dimen.dp8),
+                ).border(
+                    Dimen.dp1,
+                    if (selected) TacAccent else TacBorder,
+                    RoundedCornerShape(Dimen.dp8),
+                ).clickable(onClick = onClick)
+                .padding(horizontal = Dimen.dp14, vertical = Dimen.dp12),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(Dimen.dp12),
     ) {
         Box(
-            modifier = Modifier
-                .size(Dimen.dp38)
-                .background(TacBgElevated, RoundedCornerShape(Dimen.dp8)),
+            modifier =
+                Modifier
+                    .size(Dimen.dp38)
+                    .background(TacBgElevated, RoundedCornerShape(Dimen.dp8)),
             contentAlignment = Alignment.Center,
         ) {
             WeaponIcon(
@@ -257,13 +261,17 @@ private fun WeaponRow(
                 fontSize = FontSize.sp10,
             )
         }
-       Box(
-            modifier = Modifier
-                .background(TacBgElevated, RoundedCornerShape(Dimen.dp3))
-                .padding(horizontal = Dimen.dp7, vertical = Dimen.dp2),
+        Box(
+            modifier =
+                Modifier
+                    .background(TacBgElevated, RoundedCornerShape(Dimen.dp3))
+                    .padding(horizontal = Dimen.dp7, vertical = Dimen.dp2),
         ) {
             Text(
-                text = weapon.type.name.lowercase().replaceFirstChar { it.uppercase() },
+                text =
+                    weapon.type.name
+                        .lowercase()
+                        .replaceFirstChar { it.uppercase() },
                 color = TacTextMuted,
                 fontSize = FontSize.sp9,
             )
@@ -279,17 +287,27 @@ private fun WeaponRow(
 private fun NewSessionScreenPreview() {
     RangeStatsTheme {
         NewSessionScreen(
-            state = NewSessionUiModel(
-                locationName = "Strzelnica Łódź",
-                weapons = listOf(
-                    Weapon("Glock 17", WeaponType.PISTOL, Ammunition.CaliberAmmo(Caliber.LUGER_9MM)).toUiModel(),
-                    Weapon("AR-15", WeaponType.RIFLE, Ammunition.CaliberAmmo(Caliber.REMINGTON_223)).toUiModel(),
+            state =
+                NewSessionUiModel(
+                    locationName = "Strzelnica Łódź",
+                    weapons =
+                        listOf(
+                            Weapon(
+                                "Glock 17",
+                                WeaponType.PISTOL,
+                                Ammunition.CaliberAmmo(Caliber.LUGER_9MM),
+                            ).toUiModel(),
+                            Weapon(
+                                "AR-15",
+                                WeaponType.RIFLE,
+                                Ammunition.CaliberAmmo(Caliber.REMINGTON_223),
+                            ).toUiModel(),
+                        ),
+                    selectedWeaponName = "1",
+                    distanceMeters = 25,
+                    targetType = TargetType.ISSF_ROUND,
+                    canStart = true,
                 ),
-                selectedWeaponName = "1",
-                distanceMeters = 25,
-                targetType = TargetType.ISSF_ROUND,
-                canStart = true,
-            ),
             onAction = {},
         )
     }

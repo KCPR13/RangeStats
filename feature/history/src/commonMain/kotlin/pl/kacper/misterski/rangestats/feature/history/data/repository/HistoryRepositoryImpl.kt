@@ -8,7 +8,6 @@ import pl.kacper.misterski.rangestats.feature.history.domain.repository.HistoryR
 class HistoryRepositoryImpl(
     private val sessionDataSource: SessionDataSource,
 ) : HistoryRepository {
-
     override suspend fun getSessions(): List<Session> {
         val entities = sessionDataSource.getAllSessions()
         return entities.map { entity ->

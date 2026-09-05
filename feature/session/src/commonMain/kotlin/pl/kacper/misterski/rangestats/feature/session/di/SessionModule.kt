@@ -14,15 +14,16 @@ import pl.kacper.misterski.rangestats.feature.session.ui.dashboard.DashboardView
 import pl.kacper.misterski.rangestats.feature.session.ui.new.NewSessionViewModel
 import pl.kacper.misterski.rangestats.feature.session.ui.summary.SessionSummaryViewModel
 
-val sessionModule = module {
-    viewModelOf(::DashboardViewModel)
-    viewModelOf(::NewSessionViewModel)
-    viewModelOf(::ActiveSessionViewModel)
-    viewModelOf(::SessionSummaryViewModel)
-    factory { StartSessionUseCase(get()) }
-    factory { AddShotUseCase(get()) }
-    factory { AnalyzeTargetUseCase(get()) }
-    factory { FinishSessionUseCase(get()) }
-    factory { GetSessionUseCase(get()) }
-    single<SessionRepository> { SessionRepositoryImpl(get(), get()) }
-}
+val sessionModule =
+    module {
+        viewModelOf(::DashboardViewModel)
+        viewModelOf(::NewSessionViewModel)
+        viewModelOf(::ActiveSessionViewModel)
+        viewModelOf(::SessionSummaryViewModel)
+        factory { StartSessionUseCase(get()) }
+        factory { AddShotUseCase(get()) }
+        factory { AnalyzeTargetUseCase(get()) }
+        factory { FinishSessionUseCase(get()) }
+        factory { GetSessionUseCase(get()) }
+        single<SessionRepository> { SessionRepositoryImpl(get(), get()) }
+    }

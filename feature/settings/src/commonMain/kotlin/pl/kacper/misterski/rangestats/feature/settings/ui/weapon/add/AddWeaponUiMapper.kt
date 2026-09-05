@@ -22,12 +22,13 @@ suspend fun weaponTypeOptionsUiModel(selected: WeaponType): List<AddWeaponUiMode
         )
     }
 
-private suspend fun WeaponType.toBadgeLabel(): String = when (this) {
-    WeaponType.PISTOL -> getString(Res.string.weapon_badge_pistol)
-    WeaponType.REVOLVER -> getString(Res.string.weapon_badge_revolver)
-    WeaponType.SHOTGUN -> getString(Res.string.weapon_badge_shotgun)
-    WeaponType.RIFLE -> getString(Res.string.weapon_badge_rifle)
-}
+private suspend fun WeaponType.toBadgeLabel(): String =
+    when (this) {
+        WeaponType.PISTOL -> getString(Res.string.weapon_badge_pistol)
+        WeaponType.REVOLVER -> getString(Res.string.weapon_badge_revolver)
+        WeaponType.SHOTGUN -> getString(Res.string.weapon_badge_shotgun)
+        WeaponType.RIFLE -> getString(Res.string.weapon_badge_rifle)
+    }
 
 fun WeaponType.toAmmoOptionUiModels() =
     if (this == WeaponType.SHOTGUN) {
@@ -35,7 +36,7 @@ fun WeaponType.toAmmoOptionUiModels() =
             AddWeaponUiModel.AmmoOptionUiModel(
                 key = gauge.name,
                 label = gauge.label,
-                selected = index == 0
+                selected = index == 0,
             )
         }
     } else {
@@ -43,7 +44,7 @@ fun WeaponType.toAmmoOptionUiModels() =
             AddWeaponUiModel.AmmoOptionUiModel(
                 key = caliber.name,
                 label = caliber.label,
-                selected = index == 0
+                selected = index == 0,
             )
         }
     }

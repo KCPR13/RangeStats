@@ -26,8 +26,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import org.jetbrains.compose.resources.stringResource
-import pl.kacper.misterski.rangestats.core.ui.component.TacButton
 import pl.kacper.misterski.rangestats.core.ui.component.AnimatedLoader
+import pl.kacper.misterski.rangestats.core.ui.component.TacButton
 import pl.kacper.misterski.rangestats.core.ui.theme.Dimen
 import pl.kacper.misterski.rangestats.core.ui.theme.FontSize
 import pl.kacper.misterski.rangestats.core.ui.theme.LetterSpacing
@@ -60,17 +60,19 @@ fun SessionSummaryScreen(
 ) {
     AnimatedLoader(isLoading = state.isLoading) {
         Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .background(TacBgDeep),
+            modifier =
+                Modifier
+                    .fillMaxSize()
+                    .background(TacBgDeep),
         ) {
             SummaryHeader(onBack = { onAction(SessionSummaryAction.Back) }, state = state)
             SummaryHero(state = state)
             Column(
-                modifier = Modifier
-                    .weight(1f)
-                    .verticalScroll(rememberScrollState())
-                    .padding(horizontal = Dimen.dp20, vertical = Dimen.dp16),
+                modifier =
+                    Modifier
+                        .weight(1f)
+                        .verticalScroll(rememberScrollState())
+                        .padding(horizontal = Dimen.dp20, vertical = Dimen.dp16),
                 verticalArrangement = Arrangement.spacedBy(Dimen.dp14),
             ) {
                 StatsRow(state = state)
@@ -88,21 +90,26 @@ fun SessionSummaryScreen(
 }
 
 @Composable
-private fun SummaryHeader(onBack: () -> Unit, state: SessionSummaryUiModel) {
+private fun SummaryHeader(
+    onBack: () -> Unit,
+    state: SessionSummaryUiModel,
+) {
     Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .background(TacBgPanel)
-            .padding(horizontal = Dimen.dp20, vertical = Dimen.dp12),
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .background(TacBgPanel)
+                .padding(horizontal = Dimen.dp20, vertical = Dimen.dp12),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(Dimen.dp12),
     ) {
         Box(
-            modifier = Modifier
-                .size(Dimen.dp32)
-                .background(TacBgCard, RoundedCornerShape(Dimen.dp4))
-                .border(Dimen.dp1, TacBorder, RoundedCornerShape(Dimen.dp4))
-                .clickable(onClick = onBack),
+            modifier =
+                Modifier
+                    .size(Dimen.dp32)
+                    .background(TacBgCard, RoundedCornerShape(Dimen.dp4))
+                    .border(Dimen.dp1, TacBorder, RoundedCornerShape(Dimen.dp4))
+                    .clickable(onClick = onBack),
             contentAlignment = Alignment.Center,
         ) {
             Text(text = stringResource(Res.string.common_nav_back), color = TacTextMuted, fontSize = FontSize.sp18)
@@ -127,11 +134,12 @@ private fun SummaryHeader(onBack: () -> Unit, state: SessionSummaryUiModel) {
 @Composable
 private fun SummaryHero(state: SessionSummaryUiModel) {
     Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .background(TacBgCard)
-            .border(width = Dimen.dp1, color = TacBorder)
-            .padding(vertical = Dimen.dp16),
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .background(TacBgCard)
+                .border(width = Dimen.dp1, color = TacBorder)
+                .padding(vertical = Dimen.dp16),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Text(
@@ -149,12 +157,13 @@ private fun SummaryHero(state: SessionSummaryUiModel) {
         )
         Spacer(Modifier.height(Dimen.dp4))
         Text(
-            text = stringResource(
-                Res.string.summary_session_meta_format,
-                state.ammoLabel,
-                state.distanceMeters,
-                state.durationMinutes,
-            ),
+            text =
+                stringResource(
+                    Res.string.summary_session_meta_format,
+                    state.ammoLabel,
+                    state.distanceMeters,
+                    state.durationMinutes,
+                ),
             color = TacTextMuted,
             fontSize = FontSize.sp10,
         )
@@ -186,12 +195,17 @@ private fun StatsRow(state: SessionSummaryUiModel) {
 }
 
 @Composable
-private fun StatMini(value: String, label: String, modifier: Modifier = Modifier) {
+private fun StatMini(
+    value: String,
+    label: String,
+    modifier: Modifier = Modifier,
+) {
     Column(
-        modifier = modifier
-            .background(TacBgCard, RoundedCornerShape(Dimen.dp8))
-            .border(Dimen.dp1, TacBorder, RoundedCornerShape(Dimen.dp8))
-            .padding(vertical = Dimen.dp8),
+        modifier =
+            modifier
+                .background(TacBgCard, RoundedCornerShape(Dimen.dp8))
+                .border(Dimen.dp1, TacBorder, RoundedCornerShape(Dimen.dp8))
+                .padding(vertical = Dimen.dp8),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Text(
@@ -240,16 +254,18 @@ private fun ZoneRow(row: SessionSummaryUiModel.ZoneRowUiModel) {
             textAlign = TextAlign.End,
         )
         Box(
-            modifier = Modifier
-                .weight(1f)
-                .height(Dimen.dp5)
-                .background(TacBorder, RoundedCornerShape(Dimen.dp2)),
+            modifier =
+                Modifier
+                    .weight(1f)
+                    .height(Dimen.dp5)
+                    .background(TacBorder, RoundedCornerShape(Dimen.dp2)),
         ) {
             Box(
-                modifier = Modifier
-                    .fillMaxWidth(row.fraction.coerceIn(0f, 1f))
-                    .height(Dimen.dp5)
-                    .background(barColor, RoundedCornerShape(Dimen.dp2)),
+                modifier =
+                    Modifier
+                        .fillMaxWidth(row.fraction.coerceIn(0f, 1f))
+                        .height(Dimen.dp5)
+                        .background(barColor, RoundedCornerShape(Dimen.dp2)),
             )
         }
         Text(
@@ -265,12 +281,13 @@ private fun ZoneRow(row: SessionSummaryUiModel.ZoneRowUiModel) {
 @Composable
 private fun ShareButton(onClick: () -> Unit) {
     Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .background(TacBgCard, RoundedCornerShape(Dimen.dp8))
-            .border(Dimen.dp1, TacBorder, RoundedCornerShape(Dimen.dp8))
-            .clickable(onClick = onClick)
-            .padding(vertical = Dimen.dp12),
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .background(TacBgCard, RoundedCornerShape(Dimen.dp8))
+                .border(Dimen.dp1, TacBorder, RoundedCornerShape(Dimen.dp8))
+                .clickable(onClick = onClick)
+                .padding(vertical = Dimen.dp12),
         horizontalArrangement = Arrangement.Center,
     ) {
         Text(
@@ -287,25 +304,57 @@ private fun ShareButton(onClick: () -> Unit) {
 private fun SessionSummaryScreenPreview() {
     RangeStatsTheme {
         SessionSummaryScreen(
-            state = SessionSummaryUiModel(
-                locationName = "Strzelnica Łódź",
-                ammoLabel = "9mm",
-                distanceMeters = 25,
-                durationMinutes = 22,
-                scoreLabel = "89%",
-                targetCount = 3,
-                totalHits = 62,
-                totalMisses = 8,
-                zoneRows = listOf(
-                    SessionSummaryUiModel.ZoneRowUiModel(label = "X", count = 0, fraction = 0f, isMiss = false),
-                    SessionSummaryUiModel.ZoneRowUiModel(label = "10", count = 18, fraction = 1f, isMiss = false),
-                    SessionSummaryUiModel.ZoneRowUiModel(label = "9", count = 14, fraction = 0.78f, isMiss = false),
-                    SessionSummaryUiModel.ZoneRowUiModel(label = "8", count = 10, fraction = 0.56f, isMiss = false),
-                    SessionSummaryUiModel.ZoneRowUiModel(label = "7", count = 6, fraction = 0.33f, isMiss = false),
-                    SessionSummaryUiModel.ZoneRowUiModel(label = "6", count = 4, fraction = 0.22f, isMiss = false),
-                    SessionSummaryUiModel.ZoneRowUiModel(label = "✕", count = 8, fraction = 0.44f, isMiss = true),
+            state =
+                SessionSummaryUiModel(
+                    locationName = "Strzelnica Łódź",
+                    ammoLabel = "9mm",
+                    distanceMeters = 25,
+                    durationMinutes = 22,
+                    scoreLabel = "89%",
+                    targetCount = 3,
+                    totalHits = 62,
+                    totalMisses = 8,
+                    zoneRows =
+                        listOf(
+                            SessionSummaryUiModel.ZoneRowUiModel(label = "X", count = 0, fraction = 0f, isMiss = false),
+                            SessionSummaryUiModel.ZoneRowUiModel(
+                                label = "10",
+                                count = 18,
+                                fraction = 1f,
+                                isMiss = false,
+                            ),
+                            SessionSummaryUiModel.ZoneRowUiModel(
+                                label = "9",
+                                count = 14,
+                                fraction = 0.78f,
+                                isMiss = false,
+                            ),
+                            SessionSummaryUiModel.ZoneRowUiModel(
+                                label = "8",
+                                count = 10,
+                                fraction = 0.56f,
+                                isMiss = false,
+                            ),
+                            SessionSummaryUiModel.ZoneRowUiModel(
+                                label = "7",
+                                count = 6,
+                                fraction = 0.33f,
+                                isMiss = false,
+                            ),
+                            SessionSummaryUiModel.ZoneRowUiModel(
+                                label = "6",
+                                count = 4,
+                                fraction = 0.22f,
+                                isMiss = false,
+                            ),
+                            SessionSummaryUiModel.ZoneRowUiModel(
+                                label = "✕",
+                                count = 8,
+                                fraction = 0.44f,
+                                isMiss = true,
+                            ),
+                        ),
                 ),
-            ),
             onAction = {},
         )
     }

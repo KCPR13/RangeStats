@@ -41,6 +41,8 @@ import pl.kacper.misterski.rangestats.core.ui.theme.TacTextMuted
 import pl.kacper.misterski.rangestats.core.ui.theme.TacTextPrimary
 import rangestats.feature.history.generated.resources.Res
 import rangestats.feature.history.generated.resources.common_nav_back
+import rangestats.feature.history.generated.resources.common_percent_format
+import rangestats.feature.history.generated.resources.common_score_empty
 import rangestats.feature.history.generated.resources.detail_delete
 import rangestats.feature.history.generated.resources.detail_meta_format
 import rangestats.feature.history.generated.resources.detail_score_label
@@ -48,8 +50,6 @@ import rangestats.feature.history.generated.resources.detail_stat_hits
 import rangestats.feature.history.generated.resources.detail_stat_misses
 import rangestats.feature.history.generated.resources.detail_stat_shots
 import rangestats.feature.history.generated.resources.detail_title
-import rangestats.feature.history.generated.resources.common_percent_format
-import rangestats.feature.history.generated.resources.common_score_empty
 import rangestats.feature.history.generated.resources.detail_zone_distribution
 
 @Composable
@@ -59,17 +59,19 @@ fun SessionDetailScreen(
 ) {
     AnimatedLoader(isLoading = state.isLoading) {
         Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .background(TacBgDeep),
+            modifier =
+                Modifier
+                    .fillMaxSize()
+                    .background(TacBgDeep),
         ) {
             DetailHeader(state = state, onBack = { onAction(SessionDetailAction.Back) })
             DetailHero(state = state)
             Column(
-                modifier = Modifier
-                    .weight(1f)
-                    .verticalScroll(rememberScrollState())
-                    .padding(horizontal = Dimen.dp20, vertical = Dimen.dp16),
+                modifier =
+                    Modifier
+                        .weight(1f)
+                        .verticalScroll(rememberScrollState())
+                        .padding(horizontal = Dimen.dp20, vertical = Dimen.dp16),
                 verticalArrangement = Arrangement.spacedBy(Dimen.dp14),
             ) {
                 StatsRow(state = state)
@@ -82,21 +84,26 @@ fun SessionDetailScreen(
 }
 
 @Composable
-private fun DetailHeader(state: SessionDetailUiModel, onBack: () -> Unit) {
+private fun DetailHeader(
+    state: SessionDetailUiModel,
+    onBack: () -> Unit,
+) {
     Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .background(TacBgPanel)
-            .padding(horizontal = Dimen.dp20, vertical = Dimen.dp12),
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .background(TacBgPanel)
+                .padding(horizontal = Dimen.dp20, vertical = Dimen.dp12),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(Dimen.dp12),
     ) {
         Box(
-            modifier = Modifier
-                .size(Dimen.dp32)
-                .background(TacBgCard, RoundedCornerShape(Dimen.dp4))
-                .border(Dimen.dp1, TacBorder, RoundedCornerShape(Dimen.dp4))
-                .clickable(onClick = onBack),
+            modifier =
+                Modifier
+                    .size(Dimen.dp32)
+                    .background(TacBgCard, RoundedCornerShape(Dimen.dp4))
+                    .border(Dimen.dp1, TacBorder, RoundedCornerShape(Dimen.dp4))
+                    .clickable(onClick = onBack),
             contentAlignment = Alignment.Center,
         ) {
             Text(text = stringResource(Res.string.common_nav_back), color = TacTextMuted, fontSize = FontSize.sp18)
@@ -121,19 +128,21 @@ private fun DetailHeader(state: SessionDetailUiModel, onBack: () -> Unit) {
 @Composable
 private fun DetailHero(state: SessionDetailUiModel) {
     Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .background(TacBgCard)
-            .border(width = Dimen.dp1, color = TacBorder)
-            .padding(vertical = Dimen.dp16),
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .background(TacBgCard)
+                .border(width = Dimen.dp1, color = TacBorder)
+                .padding(vertical = Dimen.dp16),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Text(
-            text = if (state.score != null) {
-                stringResource(Res.string.common_percent_format, state.score.toInt())
-            } else {
-                stringResource(Res.string.common_score_empty)
-            },
+            text =
+                if (state.score != null) {
+                    stringResource(Res.string.common_percent_format, state.score.toInt())
+                } else {
+                    stringResource(Res.string.common_score_empty)
+                },
             color = TacAccent,
             fontSize = FontSize.sp48,
             fontWeight = FontWeight.Bold,
@@ -147,12 +156,13 @@ private fun DetailHero(state: SessionDetailUiModel) {
         )
         Spacer(Modifier.height(Dimen.dp4))
         Text(
-            text = stringResource(
-                Res.string.detail_meta_format,
-                state.locationName,
-                state.distanceMeters,
-                state.durationMinutes,
-            ),
+            text =
+                stringResource(
+                    Res.string.detail_meta_format,
+                    state.locationName,
+                    state.distanceMeters,
+                    state.durationMinutes,
+                ),
             color = TacTextMuted,
             fontSize = FontSize.sp10,
         )
@@ -184,12 +194,17 @@ private fun StatsRow(state: SessionDetailUiModel) {
 }
 
 @Composable
-private fun StatMini(value: String, label: String, modifier: Modifier = Modifier) {
+private fun StatMini(
+    value: String,
+    label: String,
+    modifier: Modifier = Modifier,
+) {
     Column(
-        modifier = modifier
-            .background(TacBgCard, RoundedCornerShape(Dimen.dp8))
-            .border(Dimen.dp1, TacBorder, RoundedCornerShape(Dimen.dp8))
-            .padding(vertical = Dimen.dp8),
+        modifier =
+            modifier
+                .background(TacBgCard, RoundedCornerShape(Dimen.dp8))
+                .border(Dimen.dp1, TacBorder, RoundedCornerShape(Dimen.dp8))
+                .padding(vertical = Dimen.dp8),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Text(
@@ -233,16 +248,18 @@ private fun ZoneRow(row: ZoneRowUiModel) {
             textAlign = TextAlign.End,
         )
         Box(
-            modifier = Modifier
-                .weight(1f)
-                .height(Dimen.dp5)
-                .background(TacBorder, RoundedCornerShape(Dimen.dp2)),
+            modifier =
+                Modifier
+                    .weight(1f)
+                    .height(Dimen.dp5)
+                    .background(TacBorder, RoundedCornerShape(Dimen.dp2)),
         ) {
             Box(
-                modifier = Modifier
-                    .fillMaxWidth(row.fraction.coerceIn(0f, 1f))
-                    .height(Dimen.dp5)
-                    .background(barColor, RoundedCornerShape(Dimen.dp2)),
+                modifier =
+                    Modifier
+                        .fillMaxWidth(row.fraction.coerceIn(0f, 1f))
+                        .height(Dimen.dp5)
+                        .background(barColor, RoundedCornerShape(Dimen.dp2)),
             )
         }
         Text(
@@ -258,12 +275,13 @@ private fun ZoneRow(row: ZoneRowUiModel) {
 @Composable
 private fun DeleteButton(onClick: () -> Unit) {
     Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .background(TacBgCard, RoundedCornerShape(Dimen.dp8))
-            .border(Dimen.dp1, TacRed, RoundedCornerShape(Dimen.dp8))
-            .clickable(onClick = onClick)
-            .padding(vertical = Dimen.dp12),
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .background(TacBgCard, RoundedCornerShape(Dimen.dp8))
+                .border(Dimen.dp1, TacRed, RoundedCornerShape(Dimen.dp8))
+                .clickable(onClick = onClick)
+                .padding(vertical = Dimen.dp12),
         horizontalArrangement = Arrangement.Center,
     ) {
         Text(
@@ -280,26 +298,28 @@ private fun DeleteButton(onClick: () -> Unit) {
 private fun SessionDetailScreenPreview() {
     RangeStatsTheme {
         SessionDetailScreen(
-            state = SessionDetailUiModel(
-                isLoading = false,
-                locationName = "Strzelnica Łódź",
-                distanceMeters = 25,
-                dateLabel = "24.05.2025",
-                durationMinutes = 22,
-                score = 89f,
-                totalHits = 62,
-                totalMisses = 8,
-                shotCount = 70,
-                zoneRows = listOf(
-                    ZoneRowUiModel(label = "X", count = 0, fraction = 0f, isMiss = false),
-                    ZoneRowUiModel(label = "10", count = 18, fraction = 1f, isMiss = false),
-                    ZoneRowUiModel(label = "9", count = 14, fraction = 0.78f, isMiss = false),
-                    ZoneRowUiModel(label = "8", count = 10, fraction = 0.56f, isMiss = false),
-                    ZoneRowUiModel(label = "7", count = 6, fraction = 0.33f, isMiss = false),
-                    ZoneRowUiModel(label = "6", count = 4, fraction = 0.22f, isMiss = false),
-                    ZoneRowUiModel(label = "✕", count = 8, fraction = 0.44f, isMiss = true),
+            state =
+                SessionDetailUiModel(
+                    isLoading = false,
+                    locationName = "Strzelnica Łódź",
+                    distanceMeters = 25,
+                    dateLabel = "24.05.2025",
+                    durationMinutes = 22,
+                    score = 89f,
+                    totalHits = 62,
+                    totalMisses = 8,
+                    shotCount = 70,
+                    zoneRows =
+                        listOf(
+                            ZoneRowUiModel(label = "X", count = 0, fraction = 0f, isMiss = false),
+                            ZoneRowUiModel(label = "10", count = 18, fraction = 1f, isMiss = false),
+                            ZoneRowUiModel(label = "9", count = 14, fraction = 0.78f, isMiss = false),
+                            ZoneRowUiModel(label = "8", count = 10, fraction = 0.56f, isMiss = false),
+                            ZoneRowUiModel(label = "7", count = 6, fraction = 0.33f, isMiss = false),
+                            ZoneRowUiModel(label = "6", count = 4, fraction = 0.22f, isMiss = false),
+                            ZoneRowUiModel(label = "✕", count = 8, fraction = 0.44f, isMiss = true),
+                        ),
                 ),
-            ),
             onAction = {},
         )
     }

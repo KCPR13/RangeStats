@@ -11,7 +11,8 @@ class GetLicensesUseCase(
     private val licensesRepository: LicensesRepository,
     private val ioDispatcher: CoroutineDispatcher,
 ) {
-    operator fun invoke(): Flow<List<LicenseInfo>> = flow {
-        emit(licensesRepository.getLicenses())
-    }.flowOn(ioDispatcher)
+    operator fun invoke(): Flow<List<LicenseInfo>> =
+        flow {
+            emit(licensesRepository.getLicenses())
+        }.flowOn(ioDispatcher)
 }

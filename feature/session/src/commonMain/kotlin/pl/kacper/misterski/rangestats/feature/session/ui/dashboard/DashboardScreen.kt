@@ -27,8 +27,8 @@ import androidx.compose.ui.tooling.preview.Preview
 import org.jetbrains.compose.resources.stringResource
 import pl.kacper.misterski.rangestats.core.domain.enums.TargetType
 import pl.kacper.misterski.rangestats.core.domain.models.Session
-import pl.kacper.misterski.rangestats.core.ui.component.TacScaffold
 import pl.kacper.misterski.rangestats.core.navigation.BottomNavDestination
+import pl.kacper.misterski.rangestats.core.ui.component.TacScaffold
 import pl.kacper.misterski.rangestats.core.ui.theme.Dimen
 import pl.kacper.misterski.rangestats.core.ui.theme.FontSize
 import pl.kacper.misterski.rangestats.core.ui.theme.LetterSpacing
@@ -36,8 +36,8 @@ import pl.kacper.misterski.rangestats.core.ui.theme.RangeStatsTheme
 import pl.kacper.misterski.rangestats.core.ui.theme.TacAccent
 import pl.kacper.misterski.rangestats.core.ui.theme.TacBgCard
 import pl.kacper.misterski.rangestats.core.ui.theme.TacBgElevated
-import pl.kacper.misterski.rangestats.core.ui.theme.TacBorder
 import pl.kacper.misterski.rangestats.core.ui.theme.TacBgPanel
+import pl.kacper.misterski.rangestats.core.ui.theme.TacBorder
 import pl.kacper.misterski.rangestats.core.ui.theme.TacGreen
 import pl.kacper.misterski.rangestats.core.ui.theme.TacRed
 import pl.kacper.misterski.rangestats.core.ui.theme.TacTextMuted
@@ -73,11 +73,12 @@ fun DashboardScreen(
         topBar = { DashboardHeader() },
     ) { padding ->
         Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(padding)
-                .verticalScroll(rememberScrollState())
-                .padding(top = Dimen.dp16),
+            modifier =
+                Modifier
+                    .fillMaxSize()
+                    .padding(padding)
+                    .verticalScroll(rememberScrollState())
+                    .padding(top = Dimen.dp16),
             verticalArrangement = Arrangement.spacedBy(Dimen.dp14),
         ) {
             StatsGrid(state = state)
@@ -93,10 +94,11 @@ fun DashboardScreen(
 @Composable
 private fun DashboardHeader() {
     Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .background(TacBgPanel)
-            .safeContentPadding(),
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .background(TacBgPanel)
+                .safeContentPadding(),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -115,10 +117,11 @@ private fun DashboardHeader() {
             )
         }
         Box(
-            modifier = Modifier
-                .size(Dimen.dp38)
-                .background(TacBgElevated, RoundedCornerShape(Dimen.dp4))
-                .border(Dimen.dp1, TacBorder, RoundedCornerShape(Dimen.dp4)),
+            modifier =
+                Modifier
+                    .size(Dimen.dp38)
+                    .background(TacBgElevated, RoundedCornerShape(Dimen.dp4))
+                    .border(Dimen.dp1, TacBorder, RoundedCornerShape(Dimen.dp4)),
             contentAlignment = Alignment.Center,
         ) {
             Text(
@@ -182,11 +185,12 @@ private fun StatCard(
     delta: DashboardUiModel.StatDeltaUiModel?,
 ) {
     Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .background(TacBgCard, RoundedCornerShape(Dimen.dp8))
-            .border(Dimen.dp1, TacBorder, RoundedCornerShape(Dimen.dp8))
-            .padding(horizontal = Dimen.dp14, vertical = Dimen.dp12),
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .background(TacBgCard, RoundedCornerShape(Dimen.dp8))
+                .border(Dimen.dp1, TacBorder, RoundedCornerShape(Dimen.dp8))
+                .padding(horizontal = Dimen.dp14, vertical = Dimen.dp12),
     ) {
         Text(
             text = label,
@@ -233,11 +237,12 @@ private fun ProgressSection() {
         )
         Spacer(Modifier.height(Dimen.dp8))
         Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(Dimen.dp100)
-                .background(TacBgCard, RoundedCornerShape(Dimen.dp8))
-                .border(Dimen.dp1, TacBorder, RoundedCornerShape(Dimen.dp8)),
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .height(Dimen.dp100)
+                    .background(TacBgCard, RoundedCornerShape(Dimen.dp8))
+                    .border(Dimen.dp1, TacBorder, RoundedCornerShape(Dimen.dp8)),
             contentAlignment = Alignment.Center,
         ) {
             Text(
@@ -279,11 +284,12 @@ private fun LastSessionSection(
             LastSessionCard(session = session)
         } else {
             Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .background(TacBgCard, RoundedCornerShape(Dimen.dp8))
-                    .border(Dimen.dp1, TacBorder, RoundedCornerShape(Dimen.dp8))
-                    .padding(Dimen.dp16),
+                modifier =
+                    Modifier
+                        .fillMaxWidth()
+                        .background(TacBgCard, RoundedCornerShape(Dimen.dp8))
+                        .border(Dimen.dp1, TacBorder, RoundedCornerShape(Dimen.dp8))
+                        .padding(Dimen.dp16),
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
@@ -299,11 +305,12 @@ private fun LastSessionSection(
 @Composable
 private fun LastSessionCard(session: Session) {
     Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .background(TacBgCard, RoundedCornerShape(Dimen.dp8))
-            .border(Dimen.dp1, TacBorder, RoundedCornerShape(Dimen.dp8))
-            .padding(horizontal = Dimen.dp14, vertical = Dimen.dp12),
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .background(TacBgCard, RoundedCornerShape(Dimen.dp8))
+                .border(Dimen.dp1, TacBorder, RoundedCornerShape(Dimen.dp8))
+                .padding(horizontal = Dimen.dp14, vertical = Dimen.dp12),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -345,23 +352,25 @@ private fun LastSessionCard(session: Session) {
 private fun DashboardScreenPreview() {
     RangeStatsTheme {
         DashboardScreen(
-            state = DashboardUiModel(
-                totalSessions = 24,
-                avgScoreLabel = "87%",
-                shotsLabel = "1.2k",
-                bestScoreLabel = "98%",
-                lastSession = Session(
-                    id = 1L,
-                    weaponName = "w1",
-                    locationName = "Strzelnica Łódź",
-                    distanceMeters = 25,
-                    targetType = TargetType.ISSF_ROUND,
-                    shots = emptyList(),
-                    startedAt = 0L,
-                    finishedAt = null,
-                    score = 91f,
+            state =
+                DashboardUiModel(
+                    totalSessions = 24,
+                    avgScoreLabel = "87%",
+                    shotsLabel = "1.2k",
+                    bestScoreLabel = "98%",
+                    lastSession =
+                        Session(
+                            id = 1L,
+                            weaponName = "w1",
+                            locationName = "Strzelnica Łódź",
+                            distanceMeters = 25,
+                            targetType = TargetType.ISSF_ROUND,
+                            shots = emptyList(),
+                            startedAt = 0L,
+                            finishedAt = null,
+                            score = 91f,
+                        ),
                 ),
-            ),
             onAction = {},
             onBottomNavigate = {},
         )

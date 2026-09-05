@@ -10,11 +10,12 @@ import pl.kacper.misterski.rangestats.feature.history.domain.usecase.GetSessions
 import pl.kacper.misterski.rangestats.feature.history.ui.detail.SessionDetailViewModel
 import pl.kacper.misterski.rangestats.feature.history.ui.list.HistoryViewModel
 
-val historyModule = module {
-    viewModelOf(::HistoryViewModel)
-    viewModelOf(::SessionDetailViewModel)
-    factory { GetSessionsUseCase(get()) }
-    factory { GetSessionDetailUseCase(get()) }
-    factory { DeleteSessionUseCase(get()) }
-    single<HistoryRepository> { HistoryRepositoryImpl(get()) }
-}
+val historyModule =
+    module {
+        viewModelOf(::HistoryViewModel)
+        viewModelOf(::SessionDetailViewModel)
+        factory { GetSessionsUseCase(get()) }
+        factory { GetSessionDetailUseCase(get()) }
+        factory { DeleteSessionUseCase(get()) }
+        single<HistoryRepository> { HistoryRepositoryImpl(get()) }
+    }

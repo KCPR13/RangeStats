@@ -22,7 +22,6 @@ class SessionDetailViewModel(
     private val deleteSessionUseCase: DeleteSessionUseCase,
     private val navigator: Navigator,
 ) : ViewModel() {
-
     private val _uiModel = MutableStateFlow(SessionDetailUiModel())
     val uiModel: StateFlow<SessionDetailUiModel> = _uiModel.asStateFlow()
 
@@ -45,9 +44,10 @@ class SessionDetailViewModel(
                     }
                     val misses = zoneCounts[TargetZone.MISS] ?: 0
                     val hits = session.shots.size - misses
-                    val durationMin = session.finishedAt?.let {
-                        ((it - session.startedAt) / MILLIS_PER_MINUTE).toInt()
-                    } ?: 0
+                    val durationMin =
+                        session.finishedAt?.let {
+                            ((it - session.startedAt) / MILLIS_PER_MINUTE).toInt()
+                        } ?: 0
                     val zoneRows = buildZoneRows(zoneCounts)
                     _uiModel.update {
                         it.copy(
@@ -63,8 +63,7 @@ class SessionDetailViewModel(
                             zoneRows = zoneRows,
                         )
                     }
-                }
-                .onFailure { _uiModel.update { it.copy(isLoading = false) } }
+                }.onFailure { _uiModel.update { it.copy(isLoading = false) } }
         }
     }
 

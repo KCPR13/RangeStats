@@ -16,15 +16,16 @@ fun Session.toUiModel(weapon: Weapon?): SessionSummaryUiModel {
     val hits = shots.size - misses
     val durationMin = finishedAt?.let { ((it - startedAt) / MILLIS_PER_MINUTE).toInt() } ?: 0
     val maxZoneCount = zones.values.maxOrNull()?.coerceAtLeast(1) ?: 1
-    val zoneRows = TargetZone.entries.map { zone ->
-        val count = zones[zone] ?: 0
-        SessionSummaryUiModel.ZoneRowUiModel(
-            label = zone.toLabel(),
-            count = count,
-            fraction = count.toFloat() / maxZoneCount,
-            isMiss = zone == TargetZone.MISS,
-        )
-    }
+    val zoneRows =
+        TargetZone.entries.map { zone ->
+            val count = zones[zone] ?: 0
+            SessionSummaryUiModel.ZoneRowUiModel(
+                label = zone.toLabel(),
+                count = count,
+                fraction = count.toFloat() / maxZoneCount,
+                isMiss = zone == TargetZone.MISS,
+            )
+        }
 
     return SessionSummaryUiModel(
         sessionId = id,

@@ -28,11 +28,11 @@ class BallisticsViewModel(
     private val ballisticsInputValidator: BallisticsInputValidator,
     private val navigator: Navigator,
 ) : ViewModel() {
-
     private val _uiModel = MutableStateFlow(BallisticsUiModel())
-    val uiModel: StateFlow<BallisticsUiModel> = _uiModel
-        .map { model -> validateCalculateEnabled(model) }
-        .stateIn(viewModelScope, SharingStarted.Eagerly, BallisticsUiModel())
+    val uiModel: StateFlow<BallisticsUiModel> =
+        _uiModel
+            .map { model -> validateCalculateEnabled(model) }
+            .stateIn(viewModelScope, SharingStarted.Eagerly, BallisticsUiModel())
 
     private var domainPresets: List<CaliberPreset> = emptyList()
     private var selectedPresetName: String? = null
@@ -43,47 +43,53 @@ class BallisticsViewModel(
             is BallisticsAction.SelectPreset -> selectPreset(action.name)
             is BallisticsAction.SelectBcModel -> selectBcModel(action.index)
 
-            is BallisticsAction.UpdateMuzzleVelocity -> _uiModel.update {
-                it.copy(
-                    muzzleVelocity = action.value,
-                    result = null
-                )
-            }
+            is BallisticsAction.UpdateMuzzleVelocity ->
+                _uiModel.update {
+                    it.copy(
+                        muzzleVelocity = action.value,
+                        result = null,
+                    )
+                }
 
-            is BallisticsAction.UpdateBulletMass -> _uiModel.update {
-                it.copy(
-                    bulletMass = action.value,
-                    result = null
-                )
-            }
+            is BallisticsAction.UpdateBulletMass ->
+                _uiModel.update {
+                    it.copy(
+                        bulletMass = action.value,
+                        result = null,
+                    )
+                }
 
-            is BallisticsAction.UpdateBallisticCoefficient -> _uiModel.update {
-                it.copy(
-                    ballisticCoefficient = action.value,
-                    result = null
-                )
-            }
+            is BallisticsAction.UpdateBallisticCoefficient ->
+                _uiModel.update {
+                    it.copy(
+                        ballisticCoefficient = action.value,
+                        result = null,
+                    )
+                }
 
-            is BallisticsAction.UpdateZeroRange -> _uiModel.update {
-                it.copy(
-                    zeroRange = action.value,
-                    result = null
-                )
-            }
+            is BallisticsAction.UpdateZeroRange ->
+                _uiModel.update {
+                    it.copy(
+                        zeroRange = action.value,
+                        result = null,
+                    )
+                }
 
-            is BallisticsAction.UpdateTargetDistance -> _uiModel.update {
-                it.copy(
-                    targetDistance = action.value,
-                    result = null
-                )
-            }
+            is BallisticsAction.UpdateTargetDistance ->
+                _uiModel.update {
+                    it.copy(
+                        targetDistance = action.value,
+                        result = null,
+                    )
+                }
 
-            is BallisticsAction.UpdateScopeHeight -> _uiModel.update {
-                it.copy(
-                    scopeHeight = action.value,
-                    result = null
-                )
-            }
+            is BallisticsAction.UpdateScopeHeight ->
+                _uiModel.update {
+                    it.copy(
+                        scopeHeight = action.value,
+                        result = null,
+                    )
+                }
 
             BallisticsAction.Calculate -> calculate()
             is BallisticsAction.OnBottomNavigate -> navigator.navigateToBottomNav(action.destination)
@@ -134,14 +140,14 @@ class BallisticsViewModel(
         viewModelScope.launch {
             calculateTrajectoryUseCase(input)
                 .catch { e ->
-                    val errorRes = if (e is InvalidBallisticsInputException) {
-                        e.toMessageRes()
-                    } else {
-                        Res.string.ballistics_error_generic
-                    }
+                    val errorRes =
+                        if (e is InvalidBallisticsInputException) {
+                            e.toMessageRes()
+                        } else {
+                            Res.string.ballistics_error_generic
+                        }
                     _uiModel.update { it.copy(calculationErrorRes = errorRes, result = null) }
-                }
-                .collect { result ->
+                }.collect { result ->
                     _uiModel.update {
                         it.copy(
                             result = result.toUiModel(),
@@ -154,30 +160,33 @@ class BallisticsViewModel(
     }
 
     private fun buildInput(state: BallisticsUiModel): BallisticsInput? {
-        val input = ballisticsInputValidator.validate(
-            muzzleVelocity = state.muzzleVelocity,
-            bulletMass = state.bulletMass,
-            ballisticCoefficient = state.ballisticCoefficient,
-            zeroRange = state.zeroRange,
-            targetDistance = state.targetDistance,
-            scopeHeight = state.scopeHeight,
-            bcModel = state.bcModel,
-        )
+        val input =
+            ballisticsInputValidator.validate(
+                muzzleVelocity = state.muzzleVelocity,
+                bulletMass = state.bulletMass,
+                ballisticCoefficient = state.ballisticCoefficient,
+                zeroRange = state.zeroRange,
+                targetDistance = state.targetDistance,
+                scopeHeight = state.scopeHeight,
+                bcModel = state.bcModel,
+            )
         if (input == null) {
             _uiModel.update { it.copy(showEmptyFieldsError = true) }
         }
         return input
     }
 
-    private fun validateCalculateEnabled(state: BallisticsUiModel): BallisticsUiModel = state.copy(
-        isCalculateEnabled = ballisticsInputValidator.validate(
-            muzzleVelocity = state.muzzleVelocity,
-            bulletMass = state.bulletMass,
-            ballisticCoefficient = state.ballisticCoefficient,
-            zeroRange = state.zeroRange,
-            targetDistance = state.targetDistance,
-            scopeHeight = state.scopeHeight,
-            bcModel = state.bcModel,
-        ) != null,
-    )
+    private fun validateCalculateEnabled(state: BallisticsUiModel): BallisticsUiModel =
+        state.copy(
+            isCalculateEnabled =
+                ballisticsInputValidator.validate(
+                    muzzleVelocity = state.muzzleVelocity,
+                    bulletMass = state.bulletMass,
+                    ballisticCoefficient = state.ballisticCoefficient,
+                    zeroRange = state.zeroRange,
+                    targetDistance = state.targetDistance,
+                    scopeHeight = state.scopeHeight,
+                    bcModel = state.bcModel,
+                ) != null,
+        )
 }

@@ -76,12 +76,13 @@ fun DistanceEditDialog(
         )
         if (!isValid && inputText.isNotEmpty()) {
             Text(
-                text = stringResource(
-                    Res.string.settings_distance_dialog_range_hint,
-                    min,
-                    max,
-                    unitSuffix,
-                ),
+                text =
+                    stringResource(
+                        Res.string.settings_distance_dialog_range_hint,
+                        min,
+                        max,
+                        unitSuffix,
+                    ),
                 color = TacTextMuted,
                 fontSize = FontSize.sp12,
             )

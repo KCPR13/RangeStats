@@ -11,11 +11,12 @@ import pl.kacper.misterski.rangestats.feature.onboarding.domain.usecase.Complete
 import pl.kacper.misterski.rangestats.feature.onboarding.domain.usecase.IsOnboardingCompletedUseCase
 import pl.kacper.misterski.rangestats.feature.onboarding.ui.OnboardingViewModel
 
-val onboardingModule = module {
-    viewModelOf(::OnboardingViewModel)
-    factory { IsOnboardingCompletedUseCase(get()) }
-    factory { CompleteOnboardingUseCase(get()) }
-    factory { CheckPermissionStatusUseCase(get()) }
-    single<OnboardingRepository> { OnboardingRepositoryImpl(get()) }
-    single<PermissionRepository> { PermissionRepositoryImpl(get()) }
-}
+val onboardingModule =
+    module {
+        viewModelOf(::OnboardingViewModel)
+        factory { IsOnboardingCompletedUseCase(get()) }
+        factory { CompleteOnboardingUseCase(get()) }
+        factory { CheckPermissionStatusUseCase(get()) }
+        single<OnboardingRepository> { OnboardingRepositoryImpl(get()) }
+        single<PermissionRepository> { PermissionRepositoryImpl(get()) }
+    }

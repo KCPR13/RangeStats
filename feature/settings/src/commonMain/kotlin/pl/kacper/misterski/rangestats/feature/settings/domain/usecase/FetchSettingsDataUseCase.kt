@@ -17,17 +17,18 @@ class FetchSettingsDataUseCase(
     private val appInfoRepository: AppInfoRepository,
     private val ioDispatcher: CoroutineDispatcher,
 ) {
-    operator fun invoke(): Flow<SettingsData> = flow {
-        coroutineScope {
-            val profileDeferred = async { profileRepository.getUserProfile() }
-            val weaponsDeferred = async { weaponRepository.getAllWeapons() }
-            emit(
-                SettingsData(
-                    profile = profileDeferred.await(),
-                    weapons = weaponsDeferred.await(),
-                    appVersionLabel = appInfoRepository.getVersionLabel(),
-                ),
-            )
-        }
-    }.flowOn(ioDispatcher)
+    operator fun invoke(): Flow<SettingsData> =
+        flow {
+            coroutineScope {
+                val profileDeferred = async { profileRepository.getUserProfile() }
+                val weaponsDeferred = async { weaponRepository.getAllWeapons() }
+                emit(
+                    SettingsData(
+                        profile = profileDeferred.await(),
+                        weapons = weaponsDeferred.await(),
+                        appVersionLabel = appInfoRepository.getVersionLabel(),
+                    ),
+                )
+            }
+        }.flowOn(ioDispatcher)
 }

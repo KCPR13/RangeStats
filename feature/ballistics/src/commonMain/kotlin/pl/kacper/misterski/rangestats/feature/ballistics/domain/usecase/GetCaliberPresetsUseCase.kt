@@ -11,7 +11,8 @@ class GetCaliberPresetsUseCase(
     private val ballisticsRepository: BallisticsRepository,
     private val ioDispatcher: CoroutineDispatcher,
 ) {
-    operator fun invoke(): Flow<List<CaliberPreset>> = flow {
-        emit(ballisticsRepository.getCaliberPresets())
-    }.flowOn(ioDispatcher)
+    operator fun invoke(): Flow<List<CaliberPreset>> =
+        flow {
+            emit(ballisticsRepository.getCaliberPresets())
+        }.flowOn(ioDispatcher)
 }

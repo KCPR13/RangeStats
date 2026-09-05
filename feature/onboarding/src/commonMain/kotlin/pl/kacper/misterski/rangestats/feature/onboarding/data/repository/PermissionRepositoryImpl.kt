@@ -8,7 +8,6 @@ import pl.kacper.misterski.rangestats.feature.onboarding.domain.repository.Permi
 class PermissionRepositoryImpl(
     private val permissionDataSource: PermissionDataSource,
 ) : PermissionRepository {
-
     override suspend fun getStatus(permission: AppPermission): PermissionStatus =
         permissionDataSource.getStatus(permission)
 }

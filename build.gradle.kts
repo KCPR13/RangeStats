@@ -46,7 +46,6 @@ subprojects {
                 )
             }
 
-            //TODO
             // KtlintExtension's filter{} block above does not exclude generated Compose
             // resource sources from the per-source-set check/format tasks (they crash the
             // configuration cache if filtered via source.matching{}), so rebuild each task's

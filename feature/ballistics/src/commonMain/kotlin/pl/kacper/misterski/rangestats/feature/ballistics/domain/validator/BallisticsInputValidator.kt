@@ -4,7 +4,6 @@ import pl.kacper.misterski.rangestats.feature.ballistics.domain.model.Ballistics
 import pl.kacper.misterski.rangestats.feature.ballistics.domain.model.BcModel
 
 class BallisticsInputValidator {
-
     @Suppress("LongParameterList", "ReturnCount")
     fun validate(
         muzzleVelocity: String,

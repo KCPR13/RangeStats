@@ -38,10 +38,11 @@ fun OnboardingScreen(
     requestLocationPermission: () -> Unit,
     openAppSettings: () -> Unit,
 ) {
-    val pagerState = rememberPagerState(
-        initialPage = state.currentPage.ordinal,
-        pageCount = { OnboardingUiModel.PAGE_COUNT },
-    )
+    val pagerState =
+        rememberPagerState(
+            initialPage = state.currentPage.ordinal,
+            pageCount = { OnboardingUiModel.PAGE_COUNT },
+        )
 
     LaunchedEffect(state.currentPage) {
         if (pagerState.currentPage != state.currentPage.ordinal) {
@@ -50,14 +51,14 @@ fun OnboardingScreen(
     }
 
     TacScaffold(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(TacBgDeep)
+        modifier =
+            Modifier
+                .fillMaxSize()
+                .background(TacBgDeep),
     ) { paddingValues ->
         Column(
             modifier = Modifier.padding(paddingValues),
         ) {
-
             PageIndicator(
                 currentPage = state.currentPage.ordinal,
                 pageCount = OnboardingUiModel.PAGE_COUNT,
@@ -70,17 +71,19 @@ fun OnboardingScreen(
             ) { page ->
                 when (OnboardingPage.entries[page]) {
                     OnboardingPage.WELCOME -> WelcomePage(onAction = onAction)
-                    OnboardingPage.CAMERA -> CameraPage(
-                        showCameraRequired = state.showCameraRequired,
-                        showCameraPermanentlyDenied = state.showCameraPermanentlyDenied,
-                        requestCameraPermission = requestCameraPermission,
-                        openAppSettings = openAppSettings,
-                    )
+                    OnboardingPage.CAMERA ->
+                        CameraPage(
+                            showCameraRequired = state.showCameraRequired,
+                            showCameraPermanentlyDenied = state.showCameraPermanentlyDenied,
+                            requestCameraPermission = requestCameraPermission,
+                            openAppSettings = openAppSettings,
+                        )
 
-                    OnboardingPage.LOCATION -> LocationPage(
-                        onAction = onAction,
-                        requestLocationPermission = requestLocationPermission
-                    )
+                    OnboardingPage.LOCATION ->
+                        LocationPage(
+                            onAction = onAction,
+                            requestLocationPermission = requestLocationPermission,
+                        )
 
                     OnboardingPage.PROFILE -> ProfilePage(state = state, onAction = onAction)
                     OnboardingPage.ARSENAL -> ArsenalPage(state = state, onAction = onAction)
@@ -104,18 +107,19 @@ private fun PageIndicator(
             val isActive = index == currentPage
             val isDone = index < currentPage
             Box(
-                modifier = Modifier
-                    .padding(horizontal = Dimen.dp4)
-                    .height(Dimen.dp5)
-                    .width(if (isActive) Dimen.dp18 else Dimen.dp5)
-                    .clip(RoundedCornerShape(Dimen.dp3))
-                    .background(
-                        when {
-                            isActive -> TacAccent
-                            isDone -> TacTextMuted
-                            else -> TacBorder
-                        }
-                    ),
+                modifier =
+                    Modifier
+                        .padding(horizontal = Dimen.dp4)
+                        .height(Dimen.dp5)
+                        .width(if (isActive) Dimen.dp18 else Dimen.dp5)
+                        .clip(RoundedCornerShape(Dimen.dp3))
+                        .background(
+                            when {
+                                isActive -> TacAccent
+                                isDone -> TacTextMuted
+                                else -> TacBorder
+                            },
+                        ),
             )
         }
     }
@@ -126,10 +130,11 @@ private fun PageIndicator(
 private fun OnboardingScreenPreview() {
     RangeStatsTheme {
         OnboardingScreen(
-            state = OnboardingUiModel(currentPage = OnboardingPage.WELCOME), onAction = {},
+            state = OnboardingUiModel(currentPage = OnboardingPage.WELCOME),
+            onAction = {},
             requestCameraPermission = { },
             requestLocationPermission = {},
-            openAppSettings = { }
+            openAppSettings = { },
         )
     }
 }

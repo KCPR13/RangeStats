@@ -47,10 +47,11 @@ internal fun CameraPage(
     openAppSettings: () -> Unit,
 ) {
     Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(horizontal = Dimen.dp20),
-        verticalArrangement = Arrangement.spacedBy(Dimen.dp16)
+        modifier =
+            Modifier
+                .fillMaxSize()
+                .padding(horizontal = Dimen.dp20),
+        verticalArrangement = Arrangement.spacedBy(Dimen.dp16),
     ) {
         Spacer(Modifier.height(Dimen.dp20))
 
@@ -98,11 +99,12 @@ internal fun CameraPage(
 
 @Composable
 private fun CameraRequiredInfo(isPermanentlyDenied: Boolean) {
-    val message = if (isPermanentlyDenied) {
-        stringResource(Res.string.onboarding_camera_permanently_denied_desc)
-    } else {
-        stringResource(Res.string.onboarding_camera_required_desc)
-    }
+    val message =
+        if (isPermanentlyDenied) {
+            stringResource(Res.string.onboarding_camera_permanently_denied_desc)
+        } else {
+            stringResource(Res.string.onboarding_camera_required_desc)
+        }
     Text(
         text = message,
         fontSize = FontSize.sp18,

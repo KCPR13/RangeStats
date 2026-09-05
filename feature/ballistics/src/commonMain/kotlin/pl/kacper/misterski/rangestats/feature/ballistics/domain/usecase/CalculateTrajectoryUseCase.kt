@@ -17,34 +17,35 @@ import kotlin.math.sqrt
 class CalculateTrajectoryUseCase(
     private val ioDispatcher: CoroutineDispatcher,
 ) {
+    operator fun invoke(input: BallisticsInput): Flow<BallisticsResult> =
+        flow {
+            validate(input)
 
-    operator fun invoke(input: BallisticsInput): Flow<BallisticsResult> = flow {
-        validate(input)
+            val bcMetric = input.ballisticCoefficient * BC_CONVERSION
+            val massKg = input.bulletMassGrains * GRAIN_TO_KG
+            val scopeHeightM = input.scopeHeightMm / MM_PER_M
 
-        val bcMetric = input.ballisticCoefficient * BC_CONVERSION
-        val massKg = input.bulletMassGrains * GRAIN_TO_KG
-        val scopeHeightM = input.scopeHeightMm / MM_PER_M
+            val boreAngle =
+                findZeroAngle(
+                    v0 = input.muzzleVelocityMs,
+                    bcMetric = bcMetric,
+                    bcModel = input.bcModel,
+                    zeroRangeM = input.zeroRangeMeters.toDouble(),
+                    scopeHeightM = scopeHeightM,
+                )
 
-        val boreAngle = findZeroAngle(
-            v0 = input.muzzleVelocityMs,
-            bcMetric = bcMetric,
-            bcModel = input.bcModel,
-            zeroRangeM = input.zeroRangeMeters.toDouble(),
-            scopeHeightM = scopeHeightM,
-        )
-
-        emit(
-            simulate(
-                v0 = input.muzzleVelocityMs,
-                bcMetric = bcMetric,
-                bcModel = input.bcModel,
-                massKg = massKg,
-                boreAngleRad = boreAngle,
-                scopeHeightM = scopeHeightM,
-                targetDistanceM = input.targetDistanceMeters.toDouble(),
-            ),
-        )
-    }.flowOn(ioDispatcher)
+            emit(
+                simulate(
+                    v0 = input.muzzleVelocityMs,
+                    bcMetric = bcMetric,
+                    bcModel = input.bcModel,
+                    massKg = massKg,
+                    boreAngleRad = boreAngle,
+                    scopeHeightM = scopeHeightM,
+                    targetDistanceM = input.targetDistanceMeters.toDouble(),
+                ),
+            )
+        }.flowOn(ioDispatcher)
 
     private fun validate(input: BallisticsInput) {
         if (input.muzzleVelocityMs <= 0.0) throw InvalidBallisticsInputException.InvalidMuzzleVelocity
@@ -115,7 +116,11 @@ class CalculateTrajectoryUseCase(
         )
     }
 
-    private fun dragRetardation(v: Double, bcMetric: Double, bcModel: BcModel): Double {
+    private fun dragRetardation(
+        v: Double,
+        bcMetric: Double,
+        bcModel: BcModel,
+    ): Double {
         val mach = v / SPEED_OF_SOUND
         val cd = dragCoefficient(bcModel, mach)
         return DRAG_FORM_FACTOR * AIR_DENSITY * cd * v / bcMetric

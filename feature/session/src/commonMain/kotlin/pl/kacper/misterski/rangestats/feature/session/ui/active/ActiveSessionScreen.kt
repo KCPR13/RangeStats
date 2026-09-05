@@ -64,19 +64,21 @@ fun ActiveSessionScreen(
 ) {
     AnimatedLoader(isLoading = state.isLoading, modifier = Modifier.fillMaxSize()) {
         Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .background(TacBgDeep),
+            modifier =
+                Modifier
+                    .fillMaxSize()
+                    .background(TacBgDeep),
         ) {
             ActiveSessionHeader(state = state, onBack = { onAction(ActiveSessionAction.Back) })
             SessionStatsBar(state = state)
             Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = Dimen.dp16, vertical = Dimen.dp14)
-                    .height(Dimen.dp100)
-                    .background(TacBgDeep, RoundedCornerShape(Dimen.dp8))
-                    .border(Dimen.dp1, TacBorder, RoundedCornerShape(Dimen.dp8)),
+                modifier =
+                    Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = Dimen.dp16, vertical = Dimen.dp14)
+                        .height(Dimen.dp100)
+                        .background(TacBgDeep, RoundedCornerShape(Dimen.dp8))
+                        .border(Dimen.dp1, TacBorder, RoundedCornerShape(Dimen.dp8)),
                 contentAlignment = Alignment.Center,
             ) {
                 CameraCorners()
@@ -98,9 +100,10 @@ fun ActiveSessionScreen(
                 }
             }
             Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = Dimen.dp16),
+                modifier =
+                    Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = Dimen.dp16),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
@@ -118,9 +121,10 @@ fun ActiveSessionScreen(
             }
             Spacer(Modifier.height(Dimen.dp8))
             LazyColumn(
-                modifier = Modifier
-                    .weight(1f)
-                    .padding(horizontal = Dimen.dp16),
+                modifier =
+                    Modifier
+                        .weight(1f)
+                        .padding(horizontal = Dimen.dp16),
                 verticalArrangement = Arrangement.spacedBy(Dimen.dp5),
             ) {
                 items(state.targets.reversed()) { target ->
@@ -128,9 +132,10 @@ fun ActiveSessionScreen(
                 }
             }
             Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(Dimen.dp16),
+                modifier =
+                    Modifier
+                        .fillMaxWidth()
+                        .padding(Dimen.dp16),
             ) {
                 FinishButton(onClick = { onAction(ActiveSessionAction.FinishSession) })
             }
@@ -139,20 +144,25 @@ fun ActiveSessionScreen(
 }
 
 @Composable
-private fun ActiveSessionHeader(state: ActiveSessionUiModel, onBack: () -> Unit) {
+private fun ActiveSessionHeader(
+    state: ActiveSessionUiModel,
+    onBack: () -> Unit,
+) {
     Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .background(TacBgPanel)
-            .padding(horizontal = Dimen.dp16, vertical = Dimen.dp12),
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .background(TacBgPanel)
+                .padding(horizontal = Dimen.dp16, vertical = Dimen.dp12),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(
-            modifier = Modifier
-                .size(Dimen.dp32)
-                .background(TacBgCard, RoundedCornerShape(Dimen.dp4))
-                .border(Dimen.dp1, TacBorder, RoundedCornerShape(Dimen.dp4))
-                .clickable(onClick = onBack),
+            modifier =
+                Modifier
+                    .size(Dimen.dp32)
+                    .background(TacBgCard, RoundedCornerShape(Dimen.dp4))
+                    .border(Dimen.dp1, TacBorder, RoundedCornerShape(Dimen.dp4))
+                    .clickable(onClick = onBack),
             contentAlignment = Alignment.Center,
         ) {
             Text(text = stringResource(Res.string.common_nav_back), color = TacTextMuted, fontSize = FontSize.sp18)
@@ -167,12 +177,13 @@ private fun ActiveSessionHeader(state: ActiveSessionUiModel, onBack: () -> Unit)
                 letterSpacing = LetterSpacing.em12,
             )
             Text(
-                text = stringResource(
-                    Res.string.active_session_header_meta_format,
-                    state.locationName,
-                    state.ammoLabel,
-                    state.distanceMeters,
-                ),
+                text =
+                    stringResource(
+                        Res.string.active_session_header_meta_format,
+                        state.locationName,
+                        state.ammoLabel,
+                        state.distanceMeters,
+                    ),
                 color = TacTextMuted,
                 fontSize = FontSize.sp11,
             )
@@ -188,11 +199,12 @@ private fun ActiveSessionHeader(state: ActiveSessionUiModel, onBack: () -> Unit)
 @Composable
 private fun SessionStatsBar(state: ActiveSessionUiModel) {
     Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .background(TacBgCard)
-            .border(width = Dimen.dp1, color = TacBorder)
-            .padding(horizontal = Dimen.dp16, vertical = Dimen.dp8),
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .background(TacBgCard)
+                .border(width = Dimen.dp1, color = TacBorder)
+                .padding(horizontal = Dimen.dp16, vertical = Dimen.dp8),
         horizontalArrangement = Arrangement.SpaceEvenly,
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -210,7 +222,10 @@ private fun SessionStatsBar(state: ActiveSessionUiModel) {
 }
 
 @Composable
-private fun StatItem(value: String, label: String) {
+private fun StatItem(
+    value: String,
+    label: String,
+) {
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
         Text(
             text = value,
@@ -230,10 +245,11 @@ private fun StatItem(value: String, label: String) {
 @Composable
 private fun StatDivider() {
     Box(
-        modifier = Modifier
-            .width(Dimen.dp1)
-            .height(Dimen.dp26)
-            .background(TacBorder),
+        modifier =
+            Modifier
+                .width(Dimen.dp1)
+                .height(Dimen.dp26)
+                .background(TacBorder),
     )
 }
 
@@ -243,48 +259,52 @@ private fun CameraCorners() {
     val strokeWidth = Dimen.dp2
     Box(modifier = Modifier.fillMaxSize()) {
         Box(
-            modifier = Modifier
-                .size(cornerSize)
-                .align(Alignment.TopStart)
-                .padding(Dimen.dp8)
-                .border(
-                    width = strokeWidth,
-                    color = TacAccent,
-                    shape = RoundedCornerShape(topStart = Dimen.dp3),
-                ),
+            modifier =
+                Modifier
+                    .size(cornerSize)
+                    .align(Alignment.TopStart)
+                    .padding(Dimen.dp8)
+                    .border(
+                        width = strokeWidth,
+                        color = TacAccent,
+                        shape = RoundedCornerShape(topStart = Dimen.dp3),
+                    ),
         )
         Box(
-            modifier = Modifier
-                .size(cornerSize)
-                .align(Alignment.TopEnd)
-                .padding(Dimen.dp8)
-                .border(
-                    width = strokeWidth,
-                    color = TacAccent,
-                    shape = RoundedCornerShape(topEnd = Dimen.dp3),
-                ),
+            modifier =
+                Modifier
+                    .size(cornerSize)
+                    .align(Alignment.TopEnd)
+                    .padding(Dimen.dp8)
+                    .border(
+                        width = strokeWidth,
+                        color = TacAccent,
+                        shape = RoundedCornerShape(topEnd = Dimen.dp3),
+                    ),
         )
         Box(
-            modifier = Modifier
-                .size(cornerSize)
-                .align(Alignment.BottomStart)
-                .padding(Dimen.dp8)
-                .border(
-                    width = strokeWidth,
-                    color = TacAccent,
-                    shape = RoundedCornerShape(bottomStart = Dimen.dp3),
-                ),
+            modifier =
+                Modifier
+                    .size(cornerSize)
+                    .align(Alignment.BottomStart)
+                    .padding(Dimen.dp8)
+                    .border(
+                        width = strokeWidth,
+                        color = TacAccent,
+                        shape = RoundedCornerShape(bottomStart = Dimen.dp3),
+                    ),
         )
         Box(
-            modifier = Modifier
-                .size(cornerSize)
-                .align(Alignment.BottomEnd)
-                .padding(Dimen.dp8)
-                .border(
-                    width = strokeWidth,
-                    color = TacAccent,
-                    shape = RoundedCornerShape(bottomEnd = Dimen.dp3),
-                ),
+            modifier =
+                Modifier
+                    .size(cornerSize)
+                    .align(Alignment.BottomEnd)
+                    .padding(Dimen.dp8)
+                    .border(
+                        width = strokeWidth,
+                        color = TacAccent,
+                        shape = RoundedCornerShape(bottomEnd = Dimen.dp3),
+                    ),
         )
     }
 }
@@ -292,18 +312,20 @@ private fun CameraCorners() {
 @Composable
 private fun TargetRow(target: TargetEntry) {
     Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .background(TacBgCard, RoundedCornerShape(Dimen.dp8))
-            .border(Dimen.dp1, TacBorder, RoundedCornerShape(Dimen.dp8))
-            .padding(horizontal = Dimen.dp12, vertical = Dimen.dp8),
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .background(TacBgCard, RoundedCornerShape(Dimen.dp8))
+                .border(Dimen.dp1, TacBorder, RoundedCornerShape(Dimen.dp8))
+                .padding(horizontal = Dimen.dp12, vertical = Dimen.dp8),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(Dimen.dp12),
     ) {
         Box(
-            modifier = Modifier
-                .size(Dimen.dp32)
-                .background(TacBgElevated, RoundedCornerShape(Dimen.dp4)),
+            modifier =
+                Modifier
+                    .size(Dimen.dp32)
+                    .background(TacBgElevated, RoundedCornerShape(Dimen.dp4)),
             contentAlignment = Alignment.Center,
         ) {
             Text(
@@ -332,17 +354,19 @@ private fun TargetRow(target: TargetEntry) {
         }
         if (target.isAnalyzing) {
             Row(
-                modifier = Modifier
-                    .background(TacBgDeep, RoundedCornerShape(Dimen.dp4))
-                    .border(Dimen.dp1, TacAccent, RoundedCornerShape(Dimen.dp4))
-                    .padding(horizontal = Dimen.dp8, vertical = Dimen.dp4),
+                modifier =
+                    Modifier
+                        .background(TacBgDeep, RoundedCornerShape(Dimen.dp4))
+                        .border(Dimen.dp1, TacAccent, RoundedCornerShape(Dimen.dp4))
+                        .padding(horizontal = Dimen.dp8, vertical = Dimen.dp4),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(Dimen.dp4),
             ) {
                 Box(
-                    modifier = Modifier
-                        .size(Dimen.dp5)
-                        .background(TacAccent, CircleShape),
+                    modifier =
+                        Modifier
+                            .size(Dimen.dp5)
+                            .background(TacAccent, CircleShape),
                 )
                 Text(
                     text = stringResource(Res.string.active_session_analyzing),
@@ -367,12 +391,13 @@ private fun TargetRow(target: TargetEntry) {
 @Composable
 private fun FinishButton(onClick: () -> Unit) {
     Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .background(TacBgCard, RoundedCornerShape(Dimen.dp8))
-            .border(Dimen.dp1, TacBorder, RoundedCornerShape(Dimen.dp8))
-            .clickable(onClick = onClick)
-            .padding(vertical = Dimen.dp12),
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .background(TacBgCard, RoundedCornerShape(Dimen.dp8))
+                .border(Dimen.dp1, TacBorder, RoundedCornerShape(Dimen.dp8))
+                .clickable(onClick = onClick)
+                .padding(vertical = Dimen.dp12),
         horizontalArrangement = Arrangement.Center,
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -390,17 +415,18 @@ private fun FinishButton(onClick: () -> Unit) {
 private fun ActiveSessionScreenPreview() {
     RangeStatsTheme {
         ActiveSessionScreen(
-            state = ActiveSessionUiModel(
-                sessionId = 1L,
-                locationName = "Strzelnica Łódź",
-                ammoLabel = "9mm",
-                distanceMeters = 25,
-                elapsedTimeFormatted = "18:42",
-                targetCount = 3,
-                avgScore = 87f,
-                totalHits = 62,
-                totalMisses = 8,
-            ),
+            state =
+                ActiveSessionUiModel(
+                    sessionId = 1L,
+                    locationName = "Strzelnica Łódź",
+                    ammoLabel = "9mm",
+                    distanceMeters = 25,
+                    elapsedTimeFormatted = "18:42",
+                    targetCount = 3,
+                    avgScore = 87f,
+                    totalHits = 62,
+                    totalMisses = 8,
+                ),
             onAction = {},
         )
     }
@@ -411,18 +437,19 @@ private fun ActiveSessionScreenPreview() {
 private fun ActiveSessionScreenLoadingPreview() {
     RangeStatsTheme {
         ActiveSessionScreen(
-            state = ActiveSessionUiModel(
-                sessionId = 1L,
-                locationName = "Strzelnica Łódź",
-                ammoLabel = "9mm",
-                distanceMeters = 25,
-                elapsedTimeFormatted = "18:42",
-                targetCount = 3,
-                avgScore = 87f,
-                totalHits = 62,
-                totalMisses = 8,
-                isLoading = true,
-            ),
+            state =
+                ActiveSessionUiModel(
+                    sessionId = 1L,
+                    locationName = "Strzelnica Łódź",
+                    ammoLabel = "9mm",
+                    distanceMeters = 25,
+                    elapsedTimeFormatted = "18:42",
+                    targetCount = 3,
+                    avgScore = 87f,
+                    totalHits = 62,
+                    totalMisses = 8,
+                    isLoading = true,
+                ),
             onAction = {},
         )
     }

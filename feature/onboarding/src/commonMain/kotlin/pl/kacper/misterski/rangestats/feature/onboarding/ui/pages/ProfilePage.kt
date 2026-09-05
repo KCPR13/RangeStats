@@ -15,7 +15,6 @@ import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
-import pl.kacper.misterski.rangestats.core.ui.util.rememberSingleClick
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.TextStyle
@@ -26,6 +25,8 @@ import org.jetbrains.compose.resources.stringResource
 import pl.kacper.misterski.rangestats.core.domain.enums.UnitSystem
 import pl.kacper.misterski.rangestats.core.ui.component.TacButton
 import pl.kacper.misterski.rangestats.core.ui.component.TacStepper
+import pl.kacper.misterski.rangestats.core.ui.theme.Dimen
+import pl.kacper.misterski.rangestats.core.ui.theme.FontSize
 import pl.kacper.misterski.rangestats.core.ui.theme.PrecisionTrackShapes
 import pl.kacper.misterski.rangestats.core.ui.theme.RangeStatsTheme
 import pl.kacper.misterski.rangestats.core.ui.theme.TacAccent
@@ -34,9 +35,8 @@ import pl.kacper.misterski.rangestats.core.ui.theme.TacBgCard
 import pl.kacper.misterski.rangestats.core.ui.theme.TacBgDeep
 import pl.kacper.misterski.rangestats.core.ui.theme.TacBorder
 import pl.kacper.misterski.rangestats.core.ui.theme.TacTextMuted
-import pl.kacper.misterski.rangestats.core.ui.theme.Dimen
-import pl.kacper.misterski.rangestats.core.ui.theme.FontSize
 import pl.kacper.misterski.rangestats.core.ui.theme.TacTextPrimary
+import pl.kacper.misterski.rangestats.core.ui.util.rememberSingleClick
 import pl.kacper.misterski.rangestats.core.ui.util.singleClickable
 import pl.kacper.misterski.rangestats.feature.onboarding.ui.OnboardingAction
 import pl.kacper.misterski.rangestats.feature.onboarding.ui.OnboardingPage
@@ -62,10 +62,11 @@ internal fun ProfilePage(
     onAction: (OnboardingAction) -> Unit,
 ) {
     Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(horizontal = Dimen.dp20),
-        verticalArrangement = Arrangement.spacedBy(Dimen.dp16)
+        modifier =
+            Modifier
+                .fillMaxSize()
+                .padding(horizontal = Dimen.dp20),
+        verticalArrangement = Arrangement.spacedBy(Dimen.dp16),
     ) {
         Spacer(Modifier.height(Dimen.dp20))
 
@@ -87,16 +88,16 @@ internal fun ProfilePage(
             singleLine = true,
             decorationBox = { inner ->
                 Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clip(PrecisionTrackShapes.small)
-                        .background(TacBgCard)
-                        .border(
-                            Dimen.dp1,
-                            if (state.displayName.isNotEmpty()) TacAccent else TacBorder,
-                            PrecisionTrackShapes.small,
-                        )
-                        .padding(horizontal = Dimen.dp12, vertical = Dimen.dp12),
+                    modifier =
+                        Modifier
+                            .fillMaxWidth()
+                            .clip(PrecisionTrackShapes.small)
+                            .background(TacBgCard)
+                            .border(
+                                Dimen.dp1,
+                                if (state.displayName.isNotEmpty()) TacAccent else TacBorder,
+                                PrecisionTrackShapes.small,
+                            ).padding(horizontal = Dimen.dp12, vertical = Dimen.dp12),
                 ) {
                     if (state.displayName.isEmpty()) {
                         Text(
@@ -177,16 +178,16 @@ private fun UnitChip(
     modifier: Modifier = Modifier,
 ) {
     Box(
-        modifier = modifier
-            .clip(PrecisionTrackShapes.small)
-            .background(if (selected) TacAccentDim else TacBgCard)
-            .border(
-                width = Dimen.dp1,
-                color = if (selected) TacAccent else TacBorder,
-                shape = PrecisionTrackShapes.small,
-            )
-            .singleClickable { onClick() }
-            .padding(vertical = Dimen.dp8),
+        modifier =
+            modifier
+                .clip(PrecisionTrackShapes.small)
+                .background(if (selected) TacAccentDim else TacBgCard)
+                .border(
+                    width = Dimen.dp1,
+                    color = if (selected) TacAccent else TacBorder,
+                    shape = PrecisionTrackShapes.small,
+                ).singleClickable { onClick() }
+                .padding(vertical = Dimen.dp8),
         contentAlignment = Alignment.Center,
     ) {
         Text(
@@ -204,10 +205,11 @@ private fun ProfilePagePreview() {
     RangeStatsTheme {
         Box(modifier = Modifier.background(TacBgDeep)) {
             ProfilePage(
-                state = OnboardingUiModel(
-                    currentPage = OnboardingPage.PROFILE,
-                    displayName = "Operator"
-                ),
+                state =
+                    OnboardingUiModel(
+                        currentPage = OnboardingPage.PROFILE,
+                        displayName = "Operator",
+                    ),
                 onAction = {},
             )
         }

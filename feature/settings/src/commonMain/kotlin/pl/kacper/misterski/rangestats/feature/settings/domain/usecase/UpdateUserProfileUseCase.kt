@@ -11,7 +11,8 @@ class UpdateUserProfileUseCase(
     private val profileRepository: ProfileRepository,
     private val ioDispatcher: CoroutineDispatcher,
 ) {
-    operator fun invoke(profile: UserProfile): Flow<Unit> = flow {
-        emit(profileRepository.updateUserProfile(profile))
-    }.flowOn(ioDispatcher)
+    operator fun invoke(profile: UserProfile): Flow<Unit> =
+        flow {
+            emit(profileRepository.updateUserProfile(profile))
+        }.flowOn(ioDispatcher)
 }

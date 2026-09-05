@@ -32,22 +32,22 @@ fun App() {
         val navController = rememberNavController()
 
         LaunchedEffect(navController) {
-            navigator.commands.onEach { command ->
-                when (command) {
-                    is NavigatorCommand.NavigateTo ->
-                        navController.navigate(command.route.createRoute()) {
-                            command.options.popUpTo?.let { target ->
-                                popUpTo(target.route) { inclusive = command.options.popUpToInclusive }
+            navigator.commands
+                .onEach { command ->
+                    when (command) {
+                        is NavigatorCommand.NavigateTo ->
+                            navController.navigate(command.route.createRoute()) {
+                                command.options.popUpTo?.let { target ->
+                                    popUpTo(target.route) { inclusive = command.options.popUpToInclusive }
+                                }
+                                launchSingleTop = command.options.launchSingleTop
                             }
-                            launchSingleTop = command.options.launchSingleTop
-                        }
 
-                    NavigatorCommand.Back -> navController.navigateUp()
-                }
-
-            }.catch {
-                // TODO logging
-            }.collect()
+                        NavigatorCommand.Back -> navController.navigateUp()
+                    }
+                }.catch {
+                    // TODO logging
+                }.collect()
         }
 
         AnimatedLoader(isLoading = startDestination is AppStartDestination.Loading) {

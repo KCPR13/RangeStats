@@ -74,23 +74,24 @@ fun LicensesScreen(
     }
 }
 
-
 @Composable
 private fun LicensesHeader(onBack: () -> Unit) {
     Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .background(TacBgPanel)
-            .safeContentPadding(),
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .background(TacBgPanel)
+                .safeContentPadding(),
         horizontalArrangement = Arrangement.spacedBy(Dimen.dp12),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(
-            modifier = Modifier
-                .size(Dimen.dp32)
-                .background(TacBgCard, RoundedCornerShape(Dimen.dp4))
-                .border(Dimen.dp1, TacBorder, RoundedCornerShape(Dimen.dp4))
-                .clickable(onClick = onBack),
+            modifier =
+                Modifier
+                    .size(Dimen.dp32)
+                    .background(TacBgCard, RoundedCornerShape(Dimen.dp4))
+                    .border(Dimen.dp1, TacBorder, RoundedCornerShape(Dimen.dp4))
+                    .clickable(onClick = onBack),
             contentAlignment = Alignment.Center,
         ) {
             Text(text = stringResource(Res.string.common_nav_back), color = TacTextMuted, fontSize = FontSize.sp18)
@@ -106,14 +107,18 @@ private fun LicensesHeader(onBack: () -> Unit) {
 }
 
 @Composable
-private fun LibraryRow(library: LicensesUiModel.LibraryUiModel, onClick: () -> Unit) {
+private fun LibraryRow(
+    library: LicensesUiModel.LibraryUiModel,
+    onClick: () -> Unit,
+) {
     Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .background(TacBgCard, RoundedCornerShape(Dimen.dp8))
-            .border(Dimen.dp1, TacBorder, RoundedCornerShape(Dimen.dp8))
-            .clickable(onClick = onClick)
-            .padding(Dimen.dp14),
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .background(TacBgCard, RoundedCornerShape(Dimen.dp8))
+                .border(Dimen.dp1, TacBorder, RoundedCornerShape(Dimen.dp8))
+                .clickable(onClick = onClick)
+                .padding(Dimen.dp14),
         verticalArrangement = Arrangement.spacedBy(Dimen.dp8),
     ) {
         Column {
@@ -147,45 +152,50 @@ private fun LibraryRow(library: LicensesUiModel.LibraryUiModel, onClick: () -> U
 private fun LicensesScreenPreview() {
     RangeStatsTheme {
         LicensesScreen(
-            state = LicensesUiModel(
-                isLoading = false,
-                libraries = listOf(
-                    LicensesUiModel.LibraryUiModel(
-                        name = "Kotlin Coroutines",
-                        licenses = listOf(
-                            LicensesUiModel.LibraryUiModel.LicenseUiModel(
-                                name = "Apache-2.0",
-                                content = "Licensed under the Apache License, Version 2.0...",
+            state =
+                LicensesUiModel(
+                    isLoading = false,
+                    libraries =
+                        listOf(
+                            LicensesUiModel.LibraryUiModel(
+                                name = "Kotlin Coroutines",
+                                licenses =
+                                    listOf(
+                                        LicensesUiModel.LibraryUiModel.LicenseUiModel(
+                                            name = "Apache-2.0",
+                                            content = "Licensed under the Apache License, Version 2.0...",
+                                        ),
+                                    ),
+                                isExpanded = true,
+                            ),
+                            LicensesUiModel.LibraryUiModel(
+                                name = "Koin",
+                                licenses =
+                                    listOf(
+                                        LicensesUiModel.LibraryUiModel.LicenseUiModel(
+                                            name = "Apache-2.0",
+                                            content = "Licensed under the Apache License, Version 2.0...",
+                                        ),
+                                        LicensesUiModel.LibraryUiModel.LicenseUiModel(
+                                            name = "MIT",
+                                            content = "Permission is hereby granted, free of charge...",
+                                        ),
+                                    ),
+                                isExpanded = false,
+                            ),
+                            LicensesUiModel.LibraryUiModel(
+                                name = "Compose Multiplatform",
+                                licenses =
+                                    listOf(
+                                        LicensesUiModel.LibraryUiModel.LicenseUiModel(
+                                            name = "Apache-2.0",
+                                            content = null,
+                                        ),
+                                    ),
+                                isExpanded = false,
                             ),
                         ),
-                        isExpanded = true,
-                    ),
-                    LicensesUiModel.LibraryUiModel(
-                        name = "Koin",
-                        licenses = listOf(
-                            LicensesUiModel.LibraryUiModel.LicenseUiModel(
-                                name = "Apache-2.0",
-                                content = "Licensed under the Apache License, Version 2.0...",
-                            ),
-                            LicensesUiModel.LibraryUiModel.LicenseUiModel(
-                                name = "MIT",
-                                content = "Permission is hereby granted, free of charge...",
-                            ),
-                        ),
-                        isExpanded = false,
-                    ),
-                    LicensesUiModel.LibraryUiModel(
-                        name = "Compose Multiplatform",
-                        licenses = listOf(
-                            LicensesUiModel.LibraryUiModel.LicenseUiModel(
-                                name = "Apache-2.0",
-                                content = null,
-                            ),
-                        ),
-                        isExpanded = false,
-                    ),
                 ),
-            ),
             onAction = {},
         )
     }

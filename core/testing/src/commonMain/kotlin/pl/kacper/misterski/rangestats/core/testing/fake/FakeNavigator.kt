@@ -16,7 +16,10 @@ class FakeNavigator : Navigator {
     var backCallCount = 0
         private set
 
-    override fun navigateTo(route: AppRoutes, options: NavOptions) {
+    override fun navigateTo(
+        route: AppRoutes,
+        options: NavOptions,
+    ) {
         navigatedTo += route to options
     }
 
