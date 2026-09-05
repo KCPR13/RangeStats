@@ -9,7 +9,6 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.collect
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -17,17 +16,15 @@ import pl.kacper.misterski.rangestats.core.domain.Constants
 import pl.kacper.misterski.rangestats.core.domain.converter.UnitConverter
 import pl.kacper.misterski.rangestats.core.domain.enums.UnitSystem
 import pl.kacper.misterski.rangestats.core.domain.usecase.DeleteWeaponUseCase
-import pl.kacper.misterski.rangestats.core.domain.usecase.GetWeaponsUseCase
 import pl.kacper.misterski.rangestats.core.navigation.AppRoutes
 import pl.kacper.misterski.rangestats.core.navigation.Navigator
-import pl.kacper.misterski.rangestats.feature.settings.domain.usecase.GetUserProfileUseCase
+import pl.kacper.misterski.rangestats.feature.settings.domain.usecase.FetchSettingsDataUseCase
 import pl.kacper.misterski.rangestats.feature.settings.domain.usecase.UpdateUserProfileUseCase
 import pl.kacper.misterski.rangestats.feature.settings.ui.WeaponAddedNotifier
 import kotlin.time.Duration.Companion.milliseconds
 
 class SettingsViewModel(
-    private val getWeaponsUseCase: GetWeaponsUseCase,
-    private val getUserProfileUseCase: GetUserProfileUseCase,
+    private val fetchSettingsDataUseCase: FetchSettingsDataUseCase,
     private val updateUserProfileUseCase: UpdateUserProfileUseCase,
     private val deleteWeaponUseCase: DeleteWeaponUseCase,
     private val unitConverter: UnitConverter,
@@ -58,6 +55,7 @@ class SettingsViewModel(
             SettingsAction.OnStart -> fetchData()
             is SettingsAction.DeleteWeapon -> deleteWeapon(action.name)
             SettingsAction.AddWeapon -> navigator.navigateTo(AppRoutes.AddWeapon)
+            SettingsAction.OpenLicenses -> navigator.navigateTo(AppRoutes.Licenses)
             is SettingsAction.OnBottomNavigate -> navigator.navigateToBottomNav(action.destination)
         }
     }
@@ -65,21 +63,21 @@ class SettingsViewModel(
     private fun fetchData() {
         viewModelScope.launch {
             _uiModel.update { it.copy(isLoading = true) }
-            val profile = getUserProfileUseCase().catch { }.firstOrNull()
-            if (profile == null) {
+            val data = fetchSettingsDataUseCase().catch { }.firstOrNull()
+            if (data == null) {
                 _uiModel.update { it.copy(isLoading = false) }
                 return@launch
             }
-            val weapons = getWeaponsUseCase().catch { emit(emptyList()) }.first()
-            val distanceDisplay = profile.toDistanceDisplayUiModel(unitConverter)
-            val unitOptions = unitOptionsUiModel(profile.units)
+            val distanceDisplay = data.profile.toDistanceDisplayUiModel(unitConverter)
+            val unitOptions = unitOptionsUiModel(data.profile.units)
             _uiModel.update {
                 it.copy(
                     isLoading = false,
-                    profile = profile,
-                    weapons = weapons.map { weapon -> weapon.toUiModel() },
+                    profile = data.profile,
+                    weapons = data.weapons.map { weapon -> weapon.toUiModel() },
                     distanceDisplay = distanceDisplay,
                     unitOptions = unitOptions,
+                    appVersionLabel = data.appVersionLabel,
                 )
             }
         }
@@ -157,13 +155,8 @@ class SettingsViewModel(
     private fun deleteWeapon(name: String) {
         viewModelScope.launch {
             deleteWeaponUseCase(name).catch { }.collect()
-            loadWeapons()
+            fetchData()
         }
-    }
-
-    private suspend fun loadWeapons() {
-        val weapons = getWeaponsUseCase().catch { emit(emptyList()) }.first().map { weapon -> weapon.toUiModel() }
-        _uiModel.update { it.copy(weapons = weapons) }
     }
 
     companion object {

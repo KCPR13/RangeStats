@@ -22,6 +22,7 @@ data class SettingsUiModel(
     val distanceEdit: DistanceEditUiModel = DistanceEditUiModel(),
     val distanceDisplay: DistanceDisplayUiModel = DistanceDisplayUiModel(),
     val unitOptions: List<TacSegmentedToggleOptionUiModel> = emptyList(),
+    val appVersionLabel: String = "",
 ) {
     data class WeaponUiModel(
         val name: String,

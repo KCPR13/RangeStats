@@ -25,4 +25,9 @@
     <string name="weapon_badge_revolver">Rewolwer</string>
     <string name="weapon_badge_shotgun">Strzelba</string>
     <string name="weapon_badge_rifle">Karabin</string>
+    <string name="settings_section_about">O aplikacji</string>
+    <string name="settings_version_label">Wersja aplikacji</string>
+    <string name="settings_licenses_label">Licencje</string>
+    <string name="common_nav_back">‹</string>
+    <string name="licenses_title">LICENCJE</string>
 </resources>

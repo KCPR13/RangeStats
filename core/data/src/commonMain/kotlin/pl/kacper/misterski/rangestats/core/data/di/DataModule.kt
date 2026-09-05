@@ -4,6 +4,8 @@ import androidx.sqlite.driver.bundled.BundledSQLiteDriver
 import org.koin.dsl.module
 import pl.kacper.misterski.rangestats.core.data.database.AppDatabase
 import pl.kacper.misterski.rangestats.core.data.database.getDatabaseBuilder
+import pl.kacper.misterski.rangestats.core.data.datasource.appinfo.AppInfoDataSource
+import pl.kacper.misterski.rangestats.core.data.datasource.appinfo.createAppInfoDataSource
 import pl.kacper.misterski.rangestats.core.data.datasource.permission.PermissionDataSource
 import pl.kacper.misterski.rangestats.core.data.datasource.permission.createPermissionDataSource
 import pl.kacper.misterski.rangestats.core.data.datasource.session.SessionDataSource
@@ -39,6 +41,7 @@ val dataModule =
         single<VisionDataSource> { VisionDataSourceImpl(get()) }
         single<UserPrefsDataSource> { UserPrefsDataSourceImpl(createDataStore()) }
         single<PermissionDataSource> { createPermissionDataSource() }
+        single<AppInfoDataSource> { createAppInfoDataSource() }
         single { HttpClientFactory.create() }
         single { AnthropicVisionApiService(get(), getProperty("anthropic.api.key", "")) }
         // TODO add key

@@ -17,6 +17,7 @@ plugins {
     alias(libs.plugins.detekt) apply false
     alias(libs.plugins.ktlint) apply false
     alias(libs.plugins.testBalloon) apply false
+    alias(libs.plugins.aboutlibraries) apply false
 }
 
 subprojects {

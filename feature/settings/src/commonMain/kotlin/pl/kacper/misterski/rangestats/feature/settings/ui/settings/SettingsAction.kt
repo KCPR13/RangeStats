@@ -13,5 +13,6 @@ sealed class SettingsAction {
     data class UnitSystemChanged(val index: Int) : SettingsAction()
     data class DeleteWeapon(val name: String) : SettingsAction()
     data object AddWeapon : SettingsAction()
+    data object OpenLicenses : SettingsAction()
     data class OnBottomNavigate(val destination: BottomNavDestination) : SettingsAction()
 }

@@ -5,6 +5,7 @@ plugins {
     alias(libs.plugins.composeCompiler)
     alias(libs.plugins.android.lint)
     alias(libs.plugins.testBalloon)
+    alias(libs.plugins.aboutlibraries)
 }
 
 kotlin {
@@ -60,6 +61,7 @@ kotlin {
                 implementation(libs.bundles.koin.compose)
                 implementation(libs.navigation.compose)
                 implementation(libs.material.icons.extended)
+                implementation(libs.aboutlibraries.core)
             }
         }
 
@@ -102,3 +104,19 @@ kotlin {
 dependencies {
     androidRuntimeClasspath(libs.compose.uiTooling)
 }
+
+aboutLibraries {
+    export {
+        outputFile = file("src/commonMain/composeResources/files/aboutlibraries.json")
+        prettyPrint = true
+    }
+}
+
+tasks.named("prepareComposeResourcesTaskForCommonMain") {
+    dependsOn("exportLibraryDefinitions")
+}
+
+tasks.named("copyNonXmlValueResourcesForCommonMain") {
+    dependsOn("exportLibraryDefinitions")
+}
+

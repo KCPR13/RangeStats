@@ -2,6 +2,7 @@ package pl.kacper.misterski.rangestats.feature.settings.ui.settings
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -16,7 +17,10 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -54,10 +58,13 @@ import pl.kacper.misterski.rangestats.core.ui.theme.TacTextSecondary
 import rangestats.feature.settings.generated.resources.Res
 import rangestats.feature.settings.generated.resources.settings_add_weapon
 import rangestats.feature.settings.generated.resources.settings_distance_label
+import rangestats.feature.settings.generated.resources.settings_licenses_label
+import rangestats.feature.settings.generated.resources.settings_section_about
 import rangestats.feature.settings.generated.resources.settings_section_defaults
 import rangestats.feature.settings.generated.resources.settings_section_weapons
 import rangestats.feature.settings.generated.resources.settings_title
 import rangestats.feature.settings.generated.resources.settings_units_label
+import rangestats.feature.settings.generated.resources.settings_version_label
 
 @Composable
 fun SettingsScreen(
@@ -95,6 +102,11 @@ fun SettingsScreen(
                     )
                     HorizontalDivider(color = TacBorder, thickness = Dimen.dp1)
                     DefaultSessionSection(model = model, onAction = onAction)
+                    HorizontalDivider(color = TacBorder, thickness = Dimen.dp1)
+                    AboutSection(
+                        appVersionLabel = model.appVersionLabel,
+                        onOpenLicenses = { onAction(SettingsAction.OpenLicenses) },
+                    )
                 }
             }
         }
@@ -259,7 +271,72 @@ private fun UnitsRow(
 }
 
 @Composable
-private fun SectionLabel(text: String) {
+private fun AboutSection(
+    appVersionLabel: String,
+    onOpenLicenses: () -> Unit,
+) {
+    Column(verticalArrangement = Arrangement.spacedBy(Dimen.dp8)) {
+        SectionLabel(text = stringResource(Res.string.settings_section_about))
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .background(TacBgCard, RoundedCornerShape(Dimen.dp8))
+                .border(Dimen.dp1, TacBorder, RoundedCornerShape(Dimen.dp8))
+                .padding(Dimen.dp14),
+            verticalArrangement = Arrangement.spacedBy(Dimen.dp14),
+        ) {
+            VersionRow(appVersionLabel = appVersionLabel)
+            HorizontalDivider(color = TacBorder, thickness = Dimen.dp1)
+            LicensesRow(onClick = onOpenLicenses)
+        }
+    }
+}
+
+@Composable
+private fun VersionRow(appVersionLabel: String) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            text = stringResource(Res.string.settings_version_label),
+            color = TacTextMuted,
+            fontSize = FontSize.sp12,
+        )
+        Text(
+            text = appVersionLabel,
+            color = TacTextMuted,
+            fontSize = FontSize.sp12,
+        )
+    }
+}
+
+@Composable
+private fun LicensesRow(onClick: () -> Unit) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable(onClick = onClick),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            text = stringResource(Res.string.settings_licenses_label),
+            color = TacTextSecondary,
+            fontSize = FontSize.sp12,
+        )
+        Icon(
+            imageVector = Icons.Default.ChevronRight,
+            contentDescription = null,
+            tint = TacTextMuted,
+            modifier = Modifier.size(Dimen.dp18),
+        )
+    }
+}
+
+@Composable
+internal fun SectionLabel(text: String) {
     Text(
         text = text.uppercase(),
         color = TacTextMuted,
@@ -286,6 +363,7 @@ private fun SettingsScreenPreview() {
                         "5.56mm"
                     ),
                 ),
+                appVersionLabel = "1.0 (1)",
             ),
             onAction = {},
             onAddWeapon = {},

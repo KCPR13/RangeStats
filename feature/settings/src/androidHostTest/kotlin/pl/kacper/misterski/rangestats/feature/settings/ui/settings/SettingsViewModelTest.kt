@@ -10,14 +10,15 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import pl.kacper.misterski.rangestats.core.domain.converter.UnitConverter
 import pl.kacper.misterski.rangestats.core.domain.enums.UnitSystem
+import pl.kacper.misterski.rangestats.core.navigation.AppRoutes
 import pl.kacper.misterski.rangestats.core.domain.models.UserProfile
 import pl.kacper.misterski.rangestats.core.testing.fake.FakeNavigator
 import pl.kacper.misterski.rangestats.core.testing.fake.FakeWeaponRepository
 import pl.kacper.misterski.rangestats.core.testing.testDispatcher
 import pl.kacper.misterski.rangestats.core.domain.usecase.DeleteWeaponUseCase
-import pl.kacper.misterski.rangestats.core.domain.usecase.GetWeaponsUseCase
+import pl.kacper.misterski.rangestats.feature.settings.domain.usecase.FakeAppInfoRepository
 import pl.kacper.misterski.rangestats.feature.settings.domain.usecase.FakeProfileRepository
-import pl.kacper.misterski.rangestats.feature.settings.domain.usecase.GetUserProfileUseCase
+import pl.kacper.misterski.rangestats.feature.settings.domain.usecase.FetchSettingsDataUseCase
 import pl.kacper.misterski.rangestats.feature.settings.domain.usecase.UpdateUserProfileUseCase
 import pl.kacper.misterski.rangestats.feature.settings.ui.WeaponAddedNotifier
 import kotlin.test.AfterTest
@@ -41,15 +42,20 @@ class SettingsViewModelTest {
         Dispatchers.resetMain()
     }
 
-    private fun viewModel(initial: UserProfile): SettingsViewModel {
+    private fun viewModel(initial: UserProfile, navigator: FakeNavigator = FakeNavigator()): SettingsViewModel {
         val repository = FakeProfileRepository().apply { profile = initial }
+        val fetchSettingsDataUseCase = FetchSettingsDataUseCase(
+            profileRepository = repository,
+            weaponRepository = FakeWeaponRepository(),
+            appInfoRepository = FakeAppInfoRepository(),
+            ioDispatcher = testDispatcher,
+        )
         return SettingsViewModel(
-            getWeaponsUseCase = GetWeaponsUseCase(FakeWeaponRepository(), testDispatcher),
-            getUserProfileUseCase = GetUserProfileUseCase(repository, testDispatcher),
+            fetchSettingsDataUseCase = fetchSettingsDataUseCase,
             updateUserProfileUseCase = UpdateUserProfileUseCase(repository, testDispatcher),
             deleteWeaponUseCase = DeleteWeaponUseCase(FakeWeaponRepository(), testDispatcher),
             unitConverter = UnitConverter(),
-            navigator = FakeNavigator(),
+            navigator = navigator,
             weaponAddedNotifier = WeaponAddedNotifier(),
         )
     }
@@ -132,5 +138,23 @@ class SettingsViewModelTest {
         vm.onAction(SettingsAction.IncrementDistance)
 
         assertEquals(300, vm.uiModel.value.profile.defaultDistanceMeters)
+    }
+
+    @Test
+    fun `on start loads app version label`() = runTest {
+        val vm = viewModel(UserProfile("U", UnitSystem.METRIC, 25))
+        vm.onAction(SettingsAction.OnStart)
+
+        assertEquals("1.0 (1)", vm.uiModel.value.appVersionLabel)
+    }
+
+    @Test
+    fun `open licenses navigates to licenses route`() = runTest {
+        val navigator = FakeNavigator()
+        val vm = viewModel(UserProfile("U", UnitSystem.METRIC, 25), navigator = navigator)
+
+        vm.onAction(SettingsAction.OpenLicenses)
+
+        assertEquals(AppRoutes.Licenses, navigator.navigatedTo.single().first)
     }
 }
