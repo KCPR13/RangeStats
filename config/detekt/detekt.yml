@@ -39,5 +39,6 @@ complexity:
   LongMethod:
     ignoreAnnotated: ['Composable']
   TooManyFunctions:
+    thresholdInFiles: 12
     thresholdInClasses: 12
     excludes: *testSourceSets

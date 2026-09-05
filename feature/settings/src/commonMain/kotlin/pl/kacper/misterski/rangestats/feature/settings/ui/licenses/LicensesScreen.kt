@@ -53,7 +53,10 @@ fun LicensesScreen(
     TacScaffold(
         topBar = { LicensesHeader(onBack = { onAction(LicensesAction.Back) }) },
     ) { padding ->
-        AnimatedLoader(isLoading = state.isLoading, Modifier.padding(top = padding.calculateTopPadding(), bottom = padding.calculateBottomPadding())) {
+        AnimatedLoader(
+            isLoading = state.isLoading,
+            modifier = Modifier.padding(top = padding.calculateTopPadding(), bottom = padding.calculateBottomPadding()),
+        ) {
             LazyColumn(
                 contentPadding = PaddingValues(horizontal = Dimen.dp16),
                 modifier =
