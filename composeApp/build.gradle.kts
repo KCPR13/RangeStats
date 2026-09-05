@@ -45,6 +45,7 @@ kotlin {
             implementation(projects.core.ui)
             implementation(projects.core.data)
             implementation(projects.core.navigation)
+            implementation(projects.core.logging)
             implementation(projects.feature.session)
             implementation(projects.feature.history)
             implementation(projects.feature.ballistics)
