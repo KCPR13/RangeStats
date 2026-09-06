@@ -37,11 +37,15 @@ class AppViewModel(
                     )
                 },
                 onFailure = { throwable ->
-                    logger.e(TAG, "loadStartDestination", throwable)
+                    logException(TAG, "loadStartDestination", throwable)
                     AppStartDestination.Ready(AppRoutes.Onboarding.route)
                 },
             )
         }
+    }
+
+    fun logException(tag: String, message: String, throwable: Throwable) {
+        logger.e(tag, message, throwable)
     }
 
     private companion object {

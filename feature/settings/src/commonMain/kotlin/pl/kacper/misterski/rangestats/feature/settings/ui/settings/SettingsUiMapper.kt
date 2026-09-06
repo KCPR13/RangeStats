@@ -33,8 +33,7 @@ private fun UnitSystem.toLabelRes(): StringResource =
         UnitSystem.IMPERIAL -> Res.string.settings_imperial
     }
 
-//TODO why this method is suspend?
-suspend fun Weapon.toUiModel(): SettingsUiModel.WeaponUiModel =
+fun Weapon.toUiModel(): SettingsUiModel.WeaponUiModel =
     SettingsUiModel.WeaponUiModel(
         name = this.name,
         icon = this.type.toUiModel(),

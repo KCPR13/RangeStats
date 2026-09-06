@@ -45,8 +45,8 @@ fun App() {
 
                         NavigatorCommand.Back -> navController.navigateUp()
                     }
-                }.catch {
-                    // TODO logging
+                }.catch { error ->
+                    viewModel.logException("App", "commands", error)
                 }.collect()
         }
 
