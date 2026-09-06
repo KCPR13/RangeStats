@@ -13,6 +13,7 @@ import pl.kacper.misterski.rangestats.core.domain.enums.UnitSystem
 import pl.kacper.misterski.rangestats.core.domain.models.UserProfile
 import pl.kacper.misterski.rangestats.core.domain.usecase.DeleteWeaponUseCase
 import pl.kacper.misterski.rangestats.core.navigation.AppRoutes
+import pl.kacper.misterski.rangestats.core.testing.fake.FakeLogger
 import pl.kacper.misterski.rangestats.core.testing.fake.FakeNavigator
 import pl.kacper.misterski.rangestats.core.testing.fake.FakeWeaponRepository
 import pl.kacper.misterski.rangestats.core.testing.testDispatcher
@@ -60,6 +61,7 @@ class SettingsViewModelTest {
             unitConverter = UnitConverter(),
             navigator = navigator,
             weaponAddedNotifier = WeaponAddedNotifier(),
+            logger = FakeLogger(),
         )
     }
 

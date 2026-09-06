@@ -11,6 +11,7 @@ import kotlinx.datetime.TimeZone
 import kotlinx.datetime.number
 import kotlinx.datetime.toLocalDateTime
 import pl.kacper.misterski.rangestats.core.domain.models.Session
+import pl.kacper.misterski.rangestats.core.logging.Logger
 import pl.kacper.misterski.rangestats.core.navigation.AppRoutes
 import pl.kacper.misterski.rangestats.core.navigation.Navigator
 import pl.kacper.misterski.rangestats.feature.history.domain.usecase.GetSessionsUseCase
@@ -19,6 +20,7 @@ import kotlin.time.Instant
 class HistoryViewModel(
     private val getSessionsUseCase: GetSessionsUseCase,
     private val navigator: Navigator,
+    private val logger: Logger,
 ) : ViewModel() {
     private val _uiModel = MutableStateFlow(HistoryUiModel())
     val uiModel: StateFlow<HistoryUiModel> = _uiModel.asStateFlow()
@@ -36,18 +38,24 @@ class HistoryViewModel(
 
     private fun load() {
         viewModelScope.launch {
-            getSessionsUseCase()
-                .onSuccess { sessions ->
-                    _uiModel.update {
-                        it.copy(
+            val result = getSessionsUseCase()
+            _uiModel.update { model ->
+                result.fold(
+                    onSuccess = { sessions ->
+                        model.copy(
                             isLoading = false,
                             sessions =
                                 sessions
                                     .sortedByDescending { s -> s.startedAt }
                                     .map { s -> s.toListItem() },
                         )
-                    }
-                }.onFailure { _uiModel.update { it.copy(isLoading = false) } }
+                    },
+                    onFailure = { throwable ->
+                        logger.e(TAG, "load", throwable)
+                        model.copy(isLoading = false)
+                    },
+                )
+            }
         }
     }
 
@@ -67,5 +75,9 @@ class HistoryViewModel(
                 .fromEpochMilliseconds(millis)
                 .toLocalDateTime(TimeZone.currentSystemDefault())
         return "%02d.%02d.%d".format(date.day, date.month.number, date.year)
+    }
+
+    private companion object {
+        const val TAG = "HistoryViewModel"
     }
 }

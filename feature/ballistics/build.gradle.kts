@@ -54,6 +54,7 @@ kotlin {
                 implementation(projects.core.ui)
                 implementation(projects.core.data)
                 implementation(projects.core.navigation)
+                implementation(projects.core.logging)
                 implementation(libs.bundles.compose)
                 implementation(libs.bundles.lifecycle)
                 implementation(libs.bundles.koin.compose)

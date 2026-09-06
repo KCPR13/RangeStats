@@ -9,13 +9,14 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.collect
-import kotlinx.coroutines.flow.firstOrNull
+import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import pl.kacper.misterski.rangestats.core.domain.Constants
 import pl.kacper.misterski.rangestats.core.domain.converter.UnitConverter
 import pl.kacper.misterski.rangestats.core.domain.enums.UnitSystem
 import pl.kacper.misterski.rangestats.core.domain.usecase.DeleteWeaponUseCase
+import pl.kacper.misterski.rangestats.core.logging.Logger
 import pl.kacper.misterski.rangestats.core.navigation.AppRoutes
 import pl.kacper.misterski.rangestats.core.navigation.Navigator
 import pl.kacper.misterski.rangestats.feature.settings.domain.usecase.FetchSettingsDataUseCase
@@ -30,6 +31,7 @@ class SettingsViewModel(
     private val unitConverter: UnitConverter,
     private val navigator: Navigator,
     private val weaponAddedNotifier: WeaponAddedNotifier,
+    private val logger: Logger,
 ) : ViewModel() {
     private val _uiModel = MutableStateFlow(SettingsUiModel())
     val uiModel: StateFlow<SettingsUiModel> = _uiModel.asStateFlow()
@@ -62,23 +64,24 @@ class SettingsViewModel(
     private fun fetchData() {
         viewModelScope.launch {
             _uiModel.update { it.copy(isLoading = true) }
-            val data = fetchSettingsDataUseCase().catch { }.firstOrNull()
-            if (data == null) {
-                _uiModel.update { it.copy(isLoading = false) }
-                return@launch
-            }
-            val distanceDisplay = data.profile.toDistanceDisplayUiModel(unitConverter)
-            val unitOptions = unitOptionsUiModel(data.profile.units)
-            _uiModel.update {
-                it.copy(
-                    isLoading = false,
-                    profile = data.profile,
-                    weapons = data.weapons.map { weapon -> weapon.toUiModel() },
-                    distanceDisplay = distanceDisplay,
-                    unitOptions = unitOptions,
-                    appVersionLabel = data.appVersionLabel,
-                )
-            }
+            fetchSettingsDataUseCase()
+                .onEach { data ->
+                    val distanceDisplay = data.profile.toDistanceDisplayUiModel(unitConverter)
+                    val unitOptions = unitOptionsUiModel(data.profile.units)
+                    _uiModel.update {
+                        it.copy(
+                            isLoading = false,
+                            profile = data.profile,
+                            weapons = data.weapons.map { weapon -> weapon.toUiModel() },
+                            distanceDisplay = distanceDisplay,
+                            unitOptions = unitOptions,
+                            appVersionLabel = data.appVersionLabel,
+                        )
+                    }
+                }.catch { throwable ->
+                    logger.e(TAG, "fetchData", throwable)
+                    _uiModel.update { it.copy(isLoading = false) }
+                }.collect()
         }
     }
 
@@ -144,7 +147,9 @@ class SettingsViewModel(
         persistDistanceJob =
             viewModelScope.launch {
                 delay(PERSIST_DEBOUNCE_MS.milliseconds)
-                updateUserProfileUseCase(updatedProfile).catch { }.collect()
+                updateUserProfileUseCase(updatedProfile)
+                    .catch { throwable -> logger.e(TAG, "applyDistance", throwable) }
+                    .collect()
             }
     }
 
@@ -157,18 +162,23 @@ class SettingsViewModel(
             _uiModel.update {
                 it.copy(profile = updatedProfile, distanceDisplay = updatedDisplay, unitOptions = unitOptions)
             }
-            updateUserProfileUseCase(updatedProfile).catch { }.collect()
+            updateUserProfileUseCase(updatedProfile)
+                .catch { throwable -> logger.e(TAG, "updateUnits", throwable) }
+                .collect()
         }
     }
 
     private fun deleteWeapon(name: String) {
         viewModelScope.launch {
-            deleteWeaponUseCase(name).catch { }.collect()
+            deleteWeaponUseCase(name)
+                .catch { throwable -> logger.e(TAG, "deleteWeapon", throwable) }
+                .collect()
             fetchData()
         }
     }
 
-    companion object {
-        private const val PERSIST_DEBOUNCE_MS = 300L
+    private companion object {
+        const val TAG = "SettingsViewModel"
+        const val PERSIST_DEBOUNCE_MS = 300L
     }
 }

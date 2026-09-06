@@ -8,6 +8,7 @@ import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import pl.kacper.misterski.rangestats.core.testing.fake.FakeLogger
 import pl.kacper.misterski.rangestats.core.testing.fake.FakeNavigator
 import pl.kacper.misterski.rangestats.core.testing.testDispatcher
 import pl.kacper.misterski.rangestats.feature.settings.domain.usecase.FakeLicensesRepository
@@ -37,6 +38,7 @@ class LicensesViewModelTest {
     ) = LicensesViewModel(
         getLicensesUseCase = GetLicensesUseCase(repository, testDispatcher),
         navigator = navigator,
+        logger = FakeLogger(),
     )
 
     @Test

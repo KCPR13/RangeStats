@@ -6,15 +6,18 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.catch
-import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.collect
+import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import pl.kacper.misterski.rangestats.core.logging.Logger
 import pl.kacper.misterski.rangestats.core.navigation.Navigator
 import pl.kacper.misterski.rangestats.feature.settings.domain.usecase.GetLicensesUseCase
 
 class LicensesViewModel(
     private val getLicensesUseCase: GetLicensesUseCase,
     private val navigator: Navigator,
+    private val logger: Logger,
 ) : ViewModel() {
     private val _uiModel = MutableStateFlow(LicensesUiModel())
     val uiModel: StateFlow<LicensesUiModel> = _uiModel.asStateFlow()
@@ -30,10 +33,15 @@ class LicensesViewModel(
     private fun fetchData() {
         viewModelScope.launch {
             _uiModel.update { it.copy(isLoading = true) }
-            val libraries = getLicensesUseCase().catch { emit(emptyList()) }.first()
-            _uiModel.update {
-                it.copy(isLoading = false, libraries = libraries.map { library -> library.toUiModel() })
-            }
+            getLicensesUseCase()
+                .onEach { libraries ->
+                    _uiModel.update {
+                        it.copy(isLoading = false, libraries = libraries.map { library -> library.toUiModel() })
+                    }
+                }.catch { throwable ->
+                    logger.e(TAG, "fetchData", throwable)
+                    _uiModel.update { it.copy(isLoading = false, libraries = emptyList()) }
+                }.collect()
         }
     }
 
@@ -45,5 +53,9 @@ class LicensesViewModel(
                 }
             model.copy(libraries = updated)
         }
+    }
+
+    private companion object {
+        const val TAG = "LicensesViewModel"
     }
 }

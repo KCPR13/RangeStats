@@ -6,11 +6,13 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.catch
-import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import pl.kacper.misterski.rangestats.core.logging.Logger
 import pl.kacper.misterski.rangestats.core.navigation.Navigator
 import pl.kacper.misterski.rangestats.feature.ballistics.domain.exceptions.InvalidBallisticsInputException
 import pl.kacper.misterski.rangestats.feature.ballistics.domain.model.BallisticsInput
@@ -27,6 +29,7 @@ class BallisticsViewModel(
     private val calculateTrajectoryUseCase: CalculateTrajectoryUseCase,
     private val ballisticsInputValidator: BallisticsInputValidator,
     private val navigator: Navigator,
+    private val logger: Logger,
 ) : ViewModel() {
     private val _uiModel = MutableStateFlow(BallisticsUiModel())
     val uiModel: StateFlow<BallisticsUiModel> =
@@ -98,11 +101,20 @@ class BallisticsViewModel(
 
     private fun loadPresets() {
         viewModelScope.launch {
-            domainPresets = getCaliberPresetsUseCase().catch { emit(emptyList()) }.first()
-            val bcModelOptions = bcModelOptionsUiModel(_uiModel.value.bcModel)
-            _uiModel.update {
-                it.copy(presets = domainPresets.toPresetItems(selectedPresetName), bcModelOptions = bcModelOptions)
-            }
+            getCaliberPresetsUseCase()
+                .onEach { presets -> applyPresets(presets) }
+                .catch { throwable ->
+                    logger.e(TAG, "loadPresets", throwable)
+                    applyPresets(emptyList())
+                }.collect()
+        }
+    }
+
+    private suspend fun applyPresets(presets: List<CaliberPreset>) {
+        domainPresets = presets
+        val bcModelOptions = bcModelOptionsUiModel(_uiModel.value.bcModel)
+        _uiModel.update {
+            it.copy(presets = domainPresets.toPresetItems(selectedPresetName), bcModelOptions = bcModelOptions)
         }
     }
 
@@ -139,15 +151,7 @@ class BallisticsViewModel(
         val input = buildInput(state) ?: return
         viewModelScope.launch {
             calculateTrajectoryUseCase(input)
-                .catch { e ->
-                    val errorRes =
-                        if (e is InvalidBallisticsInputException) {
-                            e.toMessageRes()
-                        } else {
-                            Res.string.ballistics_error_generic
-                        }
-                    _uiModel.update { it.copy(calculationErrorRes = errorRes, result = null) }
-                }.collect { result ->
+                .onEach { result ->
                     _uiModel.update {
                         it.copy(
                             result = result.toUiModel(),
@@ -155,7 +159,16 @@ class BallisticsViewModel(
                             calculationErrorRes = null,
                         )
                     }
-                }
+                }.catch { e ->
+                    logger.e(TAG, "calculate", e)
+                    val errorRes =
+                        if (e is InvalidBallisticsInputException) {
+                            e.toMessageRes()
+                        } else {
+                            Res.string.ballistics_error_generic
+                        }
+                    _uiModel.update { it.copy(calculationErrorRes = errorRes, result = null) }
+                }.collect()
         }
     }
 
@@ -189,4 +202,8 @@ class BallisticsViewModel(
                     bcModel = state.bcModel,
                 ) != null,
         )
+
+    private companion object {
+        const val TAG = "BallisticsViewModel"
+    }
 }

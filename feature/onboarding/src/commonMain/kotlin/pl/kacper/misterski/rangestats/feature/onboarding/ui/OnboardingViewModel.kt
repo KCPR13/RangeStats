@@ -6,13 +6,15 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.catch
-import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.collect
+import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import pl.kacper.misterski.rangestats.core.domain.enums.AppPermission
 import pl.kacper.misterski.rangestats.core.domain.enums.PermissionStatus
 import pl.kacper.misterski.rangestats.core.domain.models.UserProfile
 import pl.kacper.misterski.rangestats.core.domain.usecase.GetWeaponsUseCase
+import pl.kacper.misterski.rangestats.core.logging.Logger
 import pl.kacper.misterski.rangestats.core.navigation.AppRoutes
 import pl.kacper.misterski.rangestats.core.navigation.NavOptions
 import pl.kacper.misterski.rangestats.core.navigation.Navigator
@@ -24,6 +26,7 @@ class OnboardingViewModel(
     private val checkPermissionStatusUseCase: CheckPermissionStatusUseCase,
     private val getWeaponsUseCase: GetWeaponsUseCase,
     private val navigator: Navigator,
+    private val logger: Logger,
 ) : ViewModel() {
     private val _uiModel = MutableStateFlow(OnboardingUiModel())
     val uiModel: StateFlow<OnboardingUiModel> = _uiModel.asStateFlow()
@@ -108,8 +111,13 @@ class OnboardingViewModel(
 
     private fun loadWeapons() {
         viewModelScope.launch {
-            val weapons = getWeaponsUseCase().catch { emit(emptyList()) }.first()
-            _uiModel.update { it.copy(weapons = weapons.map { weapon -> weapon.toUiModel() }) }
+            getWeaponsUseCase()
+                .onEach { weapons ->
+                    _uiModel.update { it.copy(weapons = weapons.map { weapon -> weapon.toUiModel() }) }
+                }.catch { throwable ->
+                    logger.e(TAG, "loadWeapons", throwable)
+                    _uiModel.update { it.copy(weapons = emptyList()) }
+                }.collect()
         }
     }
 
@@ -144,7 +152,8 @@ class OnboardingViewModel(
         }
     }
 
-    companion object {
-        private const val DISTANCE_STEP_IN_METERS = 5
+    private companion object {
+        const val TAG = "OnboardingViewModel"
+        const val DISTANCE_STEP_IN_METERS = 5
     }
 }
