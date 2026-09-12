@@ -33,6 +33,9 @@ compottie = "2.2.4"
 testBalloon = "1.0.1-K2.4.0"
 robolectric = "4.16.1"
 aboutLibraries = "15.2.0"
+firebaseBom = "34.17.0"
+googleServices = "4.4.4"
+firebaseCrashlyticsGradle = "3.0.0"
 
 [libraries]
 kotlin-test = { module = "org.jetbrains.kotlin:kotlin-test", version.ref = "kotlin" }
@@ -84,6 +87,9 @@ compottie = { module = "io.github.alexzhirkevich:compottie", version.ref = "comp
 testBalloon-framework-core = { module = "de.infix.testBalloon:testBalloon-framework-core", version.ref = "testBalloon" }
 robolectric = { module = "org.robolectric:robolectric", version.ref = "robolectric" }
 aboutlibraries-core = { module = "com.mikepenz:aboutlibraries-core", version.ref = "aboutLibraries" }
+firebase-bom = { module = "com.google.firebase:firebase-bom", version.ref = "firebaseBom" }
+firebase-crashlytics = { module = "com.google.firebase:firebase-crashlytics" }
+firebase-analytics = { module = "com.google.firebase:firebase-analytics" }
 
 [bundles]
 compose = [
@@ -139,4 +145,6 @@ detekt = { id = "io.gitlab.arturbosch.detekt", version.ref = "detekt" }
 ktlint = { id = "org.jlleitschuh.gradle.ktlint", version.ref = "ktlint-gradle" }
 testBalloon = { id = "de.infix.testBalloon", version.ref = "testBalloon" }
 aboutlibraries = { id = "com.mikepenz.aboutlibraries.plugin", version.ref = "aboutLibraries" }
+googleServices = { id = "com.google.gms.google-services", version.ref = "googleServices" }
+firebaseCrashlytics = { id = "com.google.firebase.crashlytics", version.ref = "firebaseCrashlyticsGradle" }
 

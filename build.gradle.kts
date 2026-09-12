@@ -18,6 +18,8 @@ plugins {
     alias(libs.plugins.ktlint) apply false
     alias(libs.plugins.testBalloon) apply false
     alias(libs.plugins.aboutlibraries) apply false
+    alias(libs.plugins.googleServices) apply false
+    alias(libs.plugins.firebaseCrashlytics) apply false
 }
 
 subprojects {

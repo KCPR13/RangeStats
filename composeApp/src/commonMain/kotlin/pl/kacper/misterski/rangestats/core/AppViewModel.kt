@@ -7,6 +7,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import pl.kacper.misterski.rangestats.core.analytics.AnalyticsTracker
 import pl.kacper.misterski.rangestats.core.logging.Logger
 import pl.kacper.misterski.rangestats.core.navigation.AppRoutes
 import pl.kacper.misterski.rangestats.feature.onboarding.domain.usecase.IsOnboardingCompletedUseCase
@@ -15,12 +16,14 @@ import kotlin.time.Duration.Companion.milliseconds
 class AppViewModel(
     private val isOnboardingCompletedUseCase: IsOnboardingCompletedUseCase,
     private val logger: Logger,
+    analyticsTracker: AnalyticsTracker,
 ) : ViewModel() {
     private val _startDestination =
         MutableStateFlow<AppStartDestination>(AppStartDestination.Loading)
     val startDestination = _startDestination.asStateFlow()
 
     init {
+        analyticsTracker.logEvent(EVENT_APP_OPEN)
         viewModelScope.launch {
             delay(MIN_LOADING_DELAY_MS.milliseconds)
             loadStartDestination()
@@ -51,5 +54,6 @@ class AppViewModel(
     private companion object {
         const val TAG = "AppViewModel"
         const val MIN_LOADING_DELAY_MS = 1000L
+        const val EVENT_APP_OPEN = "app_open" // TODO move to constanct ANALITICSKEYS?
     }
 }

@@ -2,6 +2,7 @@ package pl.kacper.misterski.rangestats.di
 
 import org.koin.core.context.startKoin
 import org.koin.dsl.KoinAppDeclaration
+import pl.kacper.misterski.rangestats.core.analytics.di.analyticsModule
 import pl.kacper.misterski.rangestats.core.data.di.dataModule
 import pl.kacper.misterski.rangestats.core.domain.di.dispatcherModule
 import pl.kacper.misterski.rangestats.core.domain.di.useCaseModule
@@ -21,6 +22,7 @@ fun initializeKoin(config: KoinAppDeclaration? = null) {
             dispatcherModule,
             useCaseModule,
             loggingModule,
+            analyticsModule,
             navigationModule,
             appModule,
             onboardingModule,
