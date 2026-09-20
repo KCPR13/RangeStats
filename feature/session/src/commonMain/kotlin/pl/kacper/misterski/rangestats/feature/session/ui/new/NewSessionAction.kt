@@ -3,6 +3,8 @@ package pl.kacper.misterski.rangestats.feature.session.ui.new
 import pl.kacper.misterski.rangestats.core.domain.enums.TargetType
 
 sealed class NewSessionAction {
+    data object OnStart : NewSessionAction()
+
     data class LocationChanged(
         val name: String,
     ) : NewSessionAction()

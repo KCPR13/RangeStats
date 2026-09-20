@@ -1,5 +1,6 @@
 package pl.kacper.misterski.rangestats.feature.session.ui.new
 
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavGraphBuilder
@@ -11,6 +12,10 @@ fun NavGraphBuilder.newSession() {
     composable(route = AppRoutes.NewSession.route) {
         val viewModel = koinViewModel<NewSessionViewModel>()
         val state by viewModel.uiModel.collectAsStateWithLifecycle()
+
+        LaunchedEffect(Unit) {
+            viewModel.onAction(NewSessionAction.OnStart)
+        }
 
         NewSessionScreen(
             state = state,

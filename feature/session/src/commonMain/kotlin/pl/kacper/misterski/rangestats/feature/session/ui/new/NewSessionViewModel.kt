@@ -5,23 +5,31 @@ import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.collect
+import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import pl.kacper.misterski.rangestats.core.domain.Constants
+import pl.kacper.misterski.rangestats.core.domain.usecase.GetWeaponsUseCase
+import pl.kacper.misterski.rangestats.core.logging.Logger
 import pl.kacper.misterski.rangestats.core.navigation.AppRoutes
 import pl.kacper.misterski.rangestats.core.navigation.NavOptions
 import pl.kacper.misterski.rangestats.core.navigation.Navigator
 import pl.kacper.misterski.rangestats.feature.session.domain.usecase.StartSessionUseCase
 
 class NewSessionViewModel(
+    private val getWeaponsUseCase: GetWeaponsUseCase,
     private val startSessionUseCase: StartSessionUseCase,
     private val navigator: Navigator,
+    private val logger: Logger,
 ) : ViewModel() {
     private val _uiModel = MutableStateFlow(NewSessionUiModel())
     val uiModel: StateFlow<NewSessionUiModel> = _uiModel.asStateFlow()
 
     fun onAction(action: NewSessionAction) {
         when (action) {
+            NewSessionAction.OnStart -> fetchWeapons()
             is NewSessionAction.LocationChanged -> updateLocation(action.name)
             is NewSessionAction.WeaponSelected -> selectWeapon(action.weaponName)
             NewSessionAction.IncrementDistance -> changeDistance(Constants.SESSION_DISTANCE_STEP)
@@ -29,6 +37,17 @@ class NewSessionViewModel(
             is NewSessionAction.TargetTypeSelected -> _uiModel.update { it.copy(targetType = action.type) }
             NewSessionAction.StartSession -> startNewSession()
             NewSessionAction.Back -> navigator.back()
+        }
+    }
+
+    private fun fetchWeapons() {
+        viewModelScope.launch {
+            getWeaponsUseCase()
+                .onEach { weapons ->
+                    _uiModel.update { it.copy(weapons = weapons.map { weapon -> weapon.toUiModel() }) }
+                }.catch { throwable ->
+                    logger.e(TAG, "fetchWeapons", throwable)
+                }.collect()
         }
     }
 
@@ -69,5 +88,9 @@ class NewSessionViewModel(
                 _uiModel.update { it.copy(isLoading = false) }
             }
         }
+    }
+
+    private companion object {
+        const val TAG = "NewSessionViewModel"
     }
 }
