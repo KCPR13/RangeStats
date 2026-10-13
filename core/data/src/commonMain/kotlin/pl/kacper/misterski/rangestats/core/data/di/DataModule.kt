@@ -6,8 +6,12 @@ import pl.kacper.misterski.rangestats.core.data.database.AppDatabase
 import pl.kacper.misterski.rangestats.core.data.database.getDatabaseBuilder
 import pl.kacper.misterski.rangestats.core.data.datasource.appinfo.AppInfoDataSource
 import pl.kacper.misterski.rangestats.core.data.datasource.appinfo.createAppInfoDataSource
+import pl.kacper.misterski.rangestats.core.data.datasource.location.LocationDataSource
+import pl.kacper.misterski.rangestats.core.data.datasource.location.createLocationDataSource
 import pl.kacper.misterski.rangestats.core.data.datasource.permission.PermissionDataSource
 import pl.kacper.misterski.rangestats.core.data.datasource.permission.createPermissionDataSource
+import pl.kacper.misterski.rangestats.core.data.datasource.range.RangeDataSource
+import pl.kacper.misterski.rangestats.core.data.datasource.range.RangeDataSourceImpl
 import pl.kacper.misterski.rangestats.core.data.datasource.session.SessionDataSource
 import pl.kacper.misterski.rangestats.core.data.datasource.session.SessionDataSourceImpl
 import pl.kacper.misterski.rangestats.core.data.datasource.userprefs.UserPrefsDataSource
@@ -37,10 +41,14 @@ val dataModule =
             )
         }
         single<WeaponDataSource> { WeaponDataSourceImpl(get<AppDatabase>().weaponDao()) }
+        single<RangeDataSource> {
+            RangeDataSourceImpl(get<AppDatabase>().rangeDao(), get<AppDatabase>().queriedCellDao())
+        }
         single<WeaponRepository> { WeaponRepositoryImpl(get()) }
         single<VisionDataSource> { VisionDataSourceImpl(get()) }
         single<UserPrefsDataSource> { UserPrefsDataSourceImpl(createDataStore()) }
         single<PermissionDataSource> { createPermissionDataSource() }
+        single<LocationDataSource> { createLocationDataSource() }
         single<AppInfoDataSource> { createAppInfoDataSource() }
         single { HttpClientFactory.create() }
         single { AnthropicVisionApiService(get(), getProperty("anthropic.api.key", "")) }
