@@ -12,6 +12,8 @@ import pl.kacper.misterski.rangestats.core.data.datasource.permission.Permission
 import pl.kacper.misterski.rangestats.core.data.datasource.permission.createPermissionDataSource
 import pl.kacper.misterski.rangestats.core.data.datasource.range.RangeDataSource
 import pl.kacper.misterski.rangestats.core.data.datasource.range.RangeDataSourceImpl
+import pl.kacper.misterski.rangestats.core.data.datasource.range.RangeRemoteDataSource
+import pl.kacper.misterski.rangestats.core.data.datasource.range.RangeRemoteDataSourceImpl
 import pl.kacper.misterski.rangestats.core.data.datasource.session.SessionDataSource
 import pl.kacper.misterski.rangestats.core.data.datasource.session.SessionDataSourceImpl
 import pl.kacper.misterski.rangestats.core.data.datasource.userprefs.UserPrefsDataSource
@@ -23,7 +25,11 @@ import pl.kacper.misterski.rangestats.core.data.datastore.UserPrefsDataSourceImp
 import pl.kacper.misterski.rangestats.core.data.datastore.createDataStore
 import pl.kacper.misterski.rangestats.core.data.ktor.HttpClientFactory
 import pl.kacper.misterski.rangestats.core.data.remote.AnthropicVisionApiService
+import pl.kacper.misterski.rangestats.core.data.remote.OverpassApiService
+import pl.kacper.misterski.rangestats.core.data.remote.OverpassQueryBuilder
+import pl.kacper.misterski.rangestats.core.data.repository.PermissionRepositoryImpl
 import pl.kacper.misterski.rangestats.core.data.repository.WeaponRepositoryImpl
+import pl.kacper.misterski.rangestats.core.domain.repository.PermissionRepository
 import pl.kacper.misterski.rangestats.core.domain.repository.WeaponRepository
 
 val dataModule =
@@ -44,13 +50,17 @@ val dataModule =
         single<RangeDataSource> {
             RangeDataSourceImpl(get<AppDatabase>().rangeDao(), get<AppDatabase>().queriedCellDao())
         }
+        single<RangeRemoteDataSource> { RangeRemoteDataSourceImpl(get()) }
         single<WeaponRepository> { WeaponRepositoryImpl(get()) }
+        single<PermissionRepository> { PermissionRepositoryImpl(get()) }
         single<VisionDataSource> { VisionDataSourceImpl(get()) }
         single<UserPrefsDataSource> { UserPrefsDataSourceImpl(createDataStore()) }
         single<PermissionDataSource> { createPermissionDataSource() }
         single<LocationDataSource> { createLocationDataSource() }
         single<AppInfoDataSource> { createAppInfoDataSource() }
         single { HttpClientFactory.create() }
+        single { OverpassQueryBuilder() }
+        single { OverpassApiService(get(), get()) }
         single { AnthropicVisionApiService(get(), getProperty("anthropic.api.key", "")) }
         // TODO add key
     }

@@ -5,9 +5,7 @@ import pl.kacper.misterski.rangestats.core.domain.enums.TargetType
 sealed class NewSessionAction {
     data object OnStart : NewSessionAction()
 
-    data class LocationChanged(
-        val name: String,
-    ) : NewSessionAction()
+    data object LocationClicked : NewSessionAction()
 
     data class WeaponSelected(
         val weaponName: String,

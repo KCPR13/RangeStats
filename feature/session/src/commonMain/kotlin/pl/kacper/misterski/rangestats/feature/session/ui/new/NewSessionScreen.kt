@@ -35,11 +35,11 @@ import pl.kacper.misterski.rangestats.core.ui.component.TacButton
 import pl.kacper.misterski.rangestats.core.ui.component.TacChip
 import pl.kacper.misterski.rangestats.core.ui.component.TacScaffold
 import pl.kacper.misterski.rangestats.core.ui.component.TacStepper
-import pl.kacper.misterski.rangestats.core.ui.component.TacTextField
 import pl.kacper.misterski.rangestats.core.ui.component.WeaponIcon
 import pl.kacper.misterski.rangestats.core.ui.theme.Dimen
 import pl.kacper.misterski.rangestats.core.ui.theme.FontSize
 import pl.kacper.misterski.rangestats.core.ui.theme.LetterSpacing
+import pl.kacper.misterski.rangestats.core.ui.theme.PrecisionTrackShapes
 import pl.kacper.misterski.rangestats.core.ui.theme.RangeStatsTheme
 import pl.kacper.misterski.rangestats.core.ui.theme.TacAccent
 import pl.kacper.misterski.rangestats.core.ui.theme.TacBgCard
@@ -47,6 +47,7 @@ import pl.kacper.misterski.rangestats.core.ui.theme.TacBgElevated
 import pl.kacper.misterski.rangestats.core.ui.theme.TacBgPanel
 import pl.kacper.misterski.rangestats.core.ui.theme.TacBorder
 import pl.kacper.misterski.rangestats.core.ui.theme.TacTextMuted
+import pl.kacper.misterski.rangestats.core.ui.theme.TacTextPrimary
 import pl.kacper.misterski.rangestats.core.ui.theme.TacTextSecondary
 import rangestats.feature.session.generated.resources.Res
 import rangestats.feature.session.generated.resources.common_checkmark
@@ -82,11 +83,9 @@ fun NewSessionScreen(
             verticalArrangement = Arrangement.spacedBy(Dimen.dp14),
         ) {
             SectionItem(label = stringResource(Res.string.new_session_location_label)) {
-                TacTextField(
-                    value = state.locationName,
-                    onValueChange = { onAction(NewSessionAction.LocationChanged(it)) },
-                    placeholder = stringResource(Res.string.new_session_location_placeholder),
-                    modifier = Modifier.fillMaxWidth(),
+                LocationField(
+                    locationName = state.locationName,
+                    onClick = { onAction(NewSessionAction.LocationClicked) },
                 )
             }
             HorizontalDivider(color = TacBorder, thickness = Dimen.dp1)
@@ -188,6 +187,28 @@ private fun SectionItem(
             letterSpacing = LetterSpacing.em12,
         )
         content()
+    }
+}
+
+@Composable
+private fun LocationField(
+    locationName: String,
+    onClick: () -> Unit,
+) {
+    Box(
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .background(TacBgCard, PrecisionTrackShapes.small)
+                .border(Dimen.dp1, TacBorder, PrecisionTrackShapes.small)
+                .clickable(onClick = onClick)
+                .padding(horizontal = Dimen.dp16, vertical = Dimen.dp16),
+    ) {
+        Text(
+            text = locationName.ifBlank { stringResource(Res.string.new_session_location_placeholder) },
+            color = if (locationName.isBlank()) TacTextMuted else TacTextPrimary,
+            fontSize = FontSize.sp16,
+        )
     }
 }
 

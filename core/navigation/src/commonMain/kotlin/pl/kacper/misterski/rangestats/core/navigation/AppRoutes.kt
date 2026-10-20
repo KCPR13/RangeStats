@@ -21,6 +21,8 @@ sealed class AppRoutes(
 
     data object Licenses : AppRoutes("licenses")
 
+    data object RangePicker : AppRoutes("range_picker")
+
     data class ActiveSession(
         val sessionId: Long,
     ) : AppRoutes("active_session/{sessionId}") {

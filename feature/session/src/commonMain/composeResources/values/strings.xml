@@ -55,4 +55,25 @@
     <string name="active_session_header_meta_format">%1$s · %2$s · %3$dm</string>
     <string name="active_session_target_label_format">Target #%1$d</string>
     <string name="active_session_target_meta_format">%1$d hits · %2$d misses</string>
+    <string name="range_picker_title">Choose a range</string>
+    <string name="range_picker_search_placeholder">Search range...</string>
+    <string name="range_picker_recent_label">Recently used</string>
+    <string name="range_picker_nearby_label">Nearby</string>
+    <string name="range_picker_search_results_label">Search results</string>
+    <string name="range_picker_search_no_results">No matching ranges</string>
+    <string name="range_picker_nearby_empty">No ranges within 50 km</string>
+    <string name="range_picker_location_unavailable">Couldn\'t determine your location</string>
+    <string name="range_picker_location_permission_info">Allow location access to see nearby ranges</string>
+    <string name="range_picker_location_permission_denied">Location access is blocked — enable it in system settings</string>
+    <string name="range_picker_location_enable">Enable location</string>
+    <string name="range_picker_refresh_failed">Couldn\'t refresh nearby ranges</string>
+    <string name="range_picker_retry">Retry</string>
+    <string name="range_picker_manual_hint">Don\'t see your range?</string>
+    <string name="range_picker_manual_add">Add manually</string>
+    <string name="range_picker_manual_dialog_title">Add range</string>
+    <string name="range_picker_manual_dialog_placeholder">Range name</string>
+    <string name="range_picker_manual_dialog_confirm">Add</string>
+    <string name="range_picker_manual_dialog_cancel">Cancel</string>
+    <string name="range_picker_distance_m_format">%1$s m</string>
+    <string name="range_picker_distance_km_format">%1$s km</string>
 </resources>

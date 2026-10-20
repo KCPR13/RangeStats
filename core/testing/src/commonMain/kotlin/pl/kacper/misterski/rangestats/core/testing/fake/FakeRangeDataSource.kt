@@ -36,6 +36,15 @@ class FakeRangeDataSource : RangeDataSource {
         }
     }
 
+    override suspend fun markAsUsed(
+        id: String,
+        timestamp: Long,
+    ) {
+        rangesFlow.update { current ->
+            current.map { if (it.id == id) it.copy(lastUsedAt = timestamp) else it }
+        }
+    }
+
     override suspend fun getQueriedCell(cellId: String): QueriedCellEntity? =
         queriedCells.firstOrNull { it.cellId == cellId }
 

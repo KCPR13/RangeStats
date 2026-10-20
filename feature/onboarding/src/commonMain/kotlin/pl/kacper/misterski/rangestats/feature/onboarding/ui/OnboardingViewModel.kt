@@ -13,12 +13,12 @@ import kotlinx.coroutines.launch
 import pl.kacper.misterski.rangestats.core.domain.enums.AppPermission
 import pl.kacper.misterski.rangestats.core.domain.enums.PermissionStatus
 import pl.kacper.misterski.rangestats.core.domain.models.UserProfile
+import pl.kacper.misterski.rangestats.core.domain.usecase.CheckPermissionStatusUseCase
 import pl.kacper.misterski.rangestats.core.domain.usecase.GetWeaponsUseCase
 import pl.kacper.misterski.rangestats.core.logging.Logger
 import pl.kacper.misterski.rangestats.core.navigation.AppRoutes
 import pl.kacper.misterski.rangestats.core.navigation.NavOptions
 import pl.kacper.misterski.rangestats.core.navigation.Navigator
-import pl.kacper.misterski.rangestats.feature.onboarding.domain.usecase.CheckPermissionStatusUseCase
 import pl.kacper.misterski.rangestats.feature.onboarding.domain.usecase.CompleteOnboardingUseCase
 
 class OnboardingViewModel(

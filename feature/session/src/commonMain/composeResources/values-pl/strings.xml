@@ -55,4 +55,25 @@
     <string name="active_session_header_meta_format">%1$s · %2$s · %3$dm</string>
     <string name="active_session_target_label_format">Tarcza #%1$d</string>
     <string name="active_session_target_meta_format">%1$d trafień · %2$d pudła</string>
+    <string name="range_picker_title">Wybierz strzelnicę</string>
+    <string name="range_picker_search_placeholder">Szukaj strzelnicy...</string>
+    <string name="range_picker_recent_label">Ostatnio używane</string>
+    <string name="range_picker_nearby_label">W pobliżu</string>
+    <string name="range_picker_search_results_label">Wyniki wyszukiwania</string>
+    <string name="range_picker_search_no_results">Brak pasujących strzelnic</string>
+    <string name="range_picker_nearby_empty">Brak strzelnic w promieniu 50 km</string>
+    <string name="range_picker_location_unavailable">Nie udało się ustalić lokalizacji</string>
+    <string name="range_picker_location_permission_info">Włącz dostęp do lokalizacji, aby zobaczyć strzelnice w pobliżu</string>
+    <string name="range_picker_location_permission_denied">Dostęp do lokalizacji jest zablokowany — włącz go w ustawieniach systemu</string>
+    <string name="range_picker_location_enable">Włącz lokalizację</string>
+    <string name="range_picker_refresh_failed">Nie udało się odświeżyć strzelnic w pobliżu</string>
+    <string name="range_picker_retry">Spróbuj ponownie</string>
+    <string name="range_picker_manual_hint">Nie widzisz swojej strzelnicy?</string>
+    <string name="range_picker_manual_add">Dodaj ręcznie</string>
+    <string name="range_picker_manual_dialog_title">Dodaj strzelnicę</string>
+    <string name="range_picker_manual_dialog_placeholder">Nazwa strzelnicy</string>
+    <string name="range_picker_manual_dialog_confirm">Dodaj</string>
+    <string name="range_picker_manual_dialog_cancel">Anuluj</string>
+    <string name="range_picker_distance_m_format">%1$s m</string>
+    <string name="range_picker_distance_km_format">%1$s km</string>
 </resources>

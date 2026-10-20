@@ -17,10 +17,12 @@ import pl.kacper.misterski.rangestats.core.navigation.AppRoutes
 import pl.kacper.misterski.rangestats.core.navigation.NavOptions
 import pl.kacper.misterski.rangestats.core.navigation.Navigator
 import pl.kacper.misterski.rangestats.feature.session.domain.usecase.StartSessionUseCase
+import pl.kacper.misterski.rangestats.feature.session.ui.RangeSelectedNotifier
 
 class NewSessionViewModel(
     private val getWeaponsUseCase: GetWeaponsUseCase,
     private val startSessionUseCase: StartSessionUseCase,
+    private val rangeSelectedNotifier: RangeSelectedNotifier,
     private val navigator: Navigator,
     private val logger: Logger,
 ) : ViewModel() {
@@ -29,8 +31,11 @@ class NewSessionViewModel(
 
     fun onAction(action: NewSessionAction) {
         when (action) {
-            NewSessionAction.OnStart -> fetchWeapons()
-            is NewSessionAction.LocationChanged -> updateLocation(action.name)
+            NewSessionAction.OnStart -> {
+                fetchWeapons()
+                observeRangeSelection()
+            }
+            NewSessionAction.LocationClicked -> navigator.navigateTo(AppRoutes.RangePicker)
             is NewSessionAction.WeaponSelected -> selectWeapon(action.weaponName)
             NewSessionAction.IncrementDistance -> changeDistance(Constants.SESSION_DISTANCE_STEP)
             NewSessionAction.DecrementDistance -> changeDistance(-Constants.SESSION_DISTANCE_STEP)
@@ -47,6 +52,16 @@ class NewSessionViewModel(
                     _uiModel.update { it.copy(weapons = weapons.map { weapon -> weapon.toUiModel() }) }
                 }.catch { throwable ->
                     logger.e(TAG, "fetchWeapons", throwable)
+                }.collect()
+        }
+    }
+
+    private fun observeRangeSelection() {
+        viewModelScope.launch {
+            rangeSelectedNotifier.onRangeSelected
+                .onEach { name -> updateLocation(name) }
+                .catch { throwable ->
+                    logger.e(TAG, "observeRangeSelection", throwable)
                 }.collect()
         }
     }

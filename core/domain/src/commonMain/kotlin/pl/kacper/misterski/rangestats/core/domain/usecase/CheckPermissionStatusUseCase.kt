@@ -1,8 +1,8 @@
-package pl.kacper.misterski.rangestats.feature.onboarding.domain.usecase
+package pl.kacper.misterski.rangestats.core.domain.usecase
 
 import pl.kacper.misterski.rangestats.core.domain.enums.AppPermission
 import pl.kacper.misterski.rangestats.core.domain.enums.PermissionStatus
-import pl.kacper.misterski.rangestats.feature.onboarding.domain.repository.PermissionRepository
+import pl.kacper.misterski.rangestats.core.domain.repository.PermissionRepository
 
 class CheckPermissionStatusUseCase(
     private val permissionRepository: PermissionRepository,

@@ -7,6 +7,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import pl.kacper.misterski.rangestats.core.analytics.AnalyticsEvents
 import pl.kacper.misterski.rangestats.core.analytics.AnalyticsTracker
 import pl.kacper.misterski.rangestats.core.logging.Logger
 import pl.kacper.misterski.rangestats.core.navigation.AppRoutes
@@ -23,7 +24,7 @@ class AppViewModel(
     val startDestination = _startDestination.asStateFlow()
 
     init {
-        analyticsTracker.logEvent(EVENT_APP_OPEN)
+        analyticsTracker.logEvent(AnalyticsEvents.APP_OPEN)
         viewModelScope.launch {
             delay(MIN_LOADING_DELAY_MS.milliseconds)
             loadStartDestination()
@@ -47,13 +48,16 @@ class AppViewModel(
         }
     }
 
-    fun logException(tag: String, message: String, throwable: Throwable) {
+    fun logException(
+        tag: String,
+        message: String,
+        throwable: Throwable,
+    ) {
         logger.e(tag, message, throwable)
     }
 
     private companion object {
         const val TAG = "AppViewModel"
         const val MIN_LOADING_DELAY_MS = 1000L
-        const val EVENT_APP_OPEN = "app_open" // TODO move to constanct ANALITICSKEYS?
     }
 }

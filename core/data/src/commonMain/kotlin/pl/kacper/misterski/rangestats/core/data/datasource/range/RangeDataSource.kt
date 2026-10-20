@@ -13,6 +13,11 @@ interface RangeDataSource {
 
     suspend fun upsertAllRemote(entities: List<RangeEntity>)
 
+    suspend fun markAsUsed(
+        id: String,
+        timestamp: Long,
+    )
+
     suspend fun getQueriedCell(cellId: String): QueriedCellEntity?
 
     suspend fun upsertQueriedCell(entity: QueriedCellEntity)

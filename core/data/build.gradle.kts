@@ -5,6 +5,7 @@ plugins {
     alias(libs.plugins.android.lint)
     alias(libs.plugins.ksp)
     alias(libs.plugins.androidx.room)
+    alias(libs.plugins.testBalloon)
 }
 
 room {
@@ -67,6 +68,8 @@ kotlin {
         commonTest {
             dependencies {
                 implementation(libs.kotlin.test)
+                implementation(libs.testBalloon.framework.core)
+                implementation(libs.ktor.client.mock)
             }
         }
 

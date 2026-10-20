@@ -18,6 +18,12 @@ interface RangeDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsert(entity: RangeEntity)
 
+    @Query("UPDATE ${RangeEntity.TABLE_NAME} SET lastUsedAt = :timestamp WHERE id = :id")
+    suspend fun markAsUsed(
+        id: String,
+        timestamp: Long,
+    )
+
     @Query(
         """
         INSERT INTO ${RangeEntity.TABLE_NAME} (id, name, lat, lon, source, lastUsedAt, createdAt)

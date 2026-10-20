@@ -6,7 +6,10 @@ import com.google.firebase.analytics.FirebaseAnalytics
 internal class FirebaseAnalyticsTracker(
     private val analytics: FirebaseAnalytics,
 ) : AnalyticsTracker {
-    override fun logEvent(name: String, params: Map<String, Any>) {
+    override fun logEvent(
+        name: String,
+        params: Map<String, Any>,
+    ) {
         val bundle =
             Bundle().apply {
                 params.forEach { (key, value) ->

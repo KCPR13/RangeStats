@@ -22,6 +22,13 @@ class RangeDataSourceImpl(
         rangeDao.upsertAllRemote(entities)
     }
 
+    override suspend fun markAsUsed(
+        id: String,
+        timestamp: Long,
+    ) {
+        rangeDao.markAsUsed(id, timestamp)
+    }
+
     override suspend fun getQueriedCell(cellId: String): QueriedCellEntity? = queriedCellDao.getByCellId(cellId)
 
     override suspend fun upsertQueriedCell(entity: QueriedCellEntity) {

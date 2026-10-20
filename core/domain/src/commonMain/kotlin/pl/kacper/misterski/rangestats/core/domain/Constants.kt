@@ -7,4 +7,6 @@ object Constants {
     const val SESSION_DISTANCE_STEP = 1
     const val SESSION_DISTANCE_MIN = 5
     const val SESSION_DISTANCE_MAX = 300
+    const val METERS_IN_KM = 1000.0
+    const val DISTANCE_KM_DECIMAL_FACTOR = 10.0
 }
