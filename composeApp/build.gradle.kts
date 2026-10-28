@@ -4,6 +4,7 @@ plugins {
     alias(libs.plugins.composeCompiler)
     alias(libs.plugins.kotlinxSerialization)
     alias(libs.plugins.kmpLibrary)
+    alias(libs.plugins.roborazzi)
 }
 
 kotlin {
@@ -22,6 +23,11 @@ kotlin {
                 .get()
                 .toInt()
         experimentalProperties["android.experimental.kmp.enableAndroidResources"] = true
+
+        withHostTestBuilder {
+        }.configure {
+            isIncludeAndroidResources = true
+        }
     }
 
     listOf(
@@ -61,5 +67,24 @@ kotlin {
         commonTest.dependencies {
             implementation(libs.kotlin.test)
         }
+        getByName("androidHostTest") {
+            dependencies {
+                implementation(libs.junit)
+                implementation(libs.robolectric)
+                implementation(libs.roborazzi)
+                implementation(libs.roborazzi.compose)
+                implementation(libs.composablePreviewScanner.android)
+            }
+        }
     }
+}
+
+val screensOutputDir = rootProject.layout.projectDirectory.dir("docs/screens/app")
+
+roborazzi {
+    outputDir.set(screensOutputDir)
+}
+
+tasks.withType<Test>().configureEach {
+    systemProperty("screens.outputDir", screensOutputDir.asFile.absolutePath)
 }

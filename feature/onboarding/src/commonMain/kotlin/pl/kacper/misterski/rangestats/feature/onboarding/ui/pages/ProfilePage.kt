@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -109,7 +110,12 @@ internal fun ProfilePage(
                     inner()
                 }
             },
-            textStyle = TextStyle(color = TacTextPrimary, fontSize = FontSize.sp13),
+            textStyle =
+                TextStyle(
+                    color = TacTextPrimary,
+                    fontSize = FontSize.sp13,
+                    fontFamily = MaterialTheme.typography.bodyLarge.fontFamily,
+                ),
         )
 
         SectionLabel(stringResource(Res.string.onboarding_label_units))

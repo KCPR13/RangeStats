@@ -6,6 +6,10 @@ plugins {
     alias(libs.plugins.android.lint)
 }
 
+compose.resources {
+    publicResClass = true
+}
+
 kotlin {
     android {
         namespace = "pl.kacper.misterski.rangestats.feature.onboarding"

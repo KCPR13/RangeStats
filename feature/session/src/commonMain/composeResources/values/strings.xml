@@ -39,7 +39,7 @@
     <string name="summary_share">Share result</string>
     <string name="common_nav_back">‹</string>
     <string name="common_checkmark">✓</string>
-    <string name="common_percent_format">%1$d%%</string>
+    <string name="common_percent_format">%1$d%</string>
     <string name="dashboard_app_logo">RS</string>
     <string name="dashboard_total_suffix"> total</string>
     <string name="dashboard_empty_dash">—</string>
@@ -62,13 +62,13 @@
     <string name="range_picker_search_results_label">Search results</string>
     <string name="range_picker_search_no_results">No matching ranges</string>
     <string name="range_picker_nearby_empty">No ranges within 50 km</string>
-    <string name="range_picker_location_unavailable">Couldn\'t determine your location</string>
+    <string name="range_picker_location_unavailable">Couldn't determine your location</string>
     <string name="range_picker_location_permission_info">Allow location access to see nearby ranges</string>
     <string name="range_picker_location_permission_denied">Location access is blocked — enable it in system settings</string>
     <string name="range_picker_location_enable">Enable location</string>
-    <string name="range_picker_refresh_failed">Couldn\'t refresh nearby ranges</string>
+    <string name="range_picker_refresh_failed">Couldn't refresh nearby ranges</string>
     <string name="range_picker_retry">Retry</string>
-    <string name="range_picker_manual_hint">Don\'t see your range?</string>
+    <string name="range_picker_manual_hint">Don't see your range?</string>
     <string name="range_picker_manual_add">Add manually</string>
     <string name="range_picker_manual_dialog_title">Add range</string>
     <string name="range_picker_manual_dialog_placeholder">Range name</string>

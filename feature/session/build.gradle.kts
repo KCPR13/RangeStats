@@ -7,6 +7,10 @@ plugins {
     alias(libs.plugins.testBalloon)
 }
 
+compose.resources {
+    publicResClass = true
+}
+
 kotlin {
     android {
         namespace = "pl.kacper.misterski.rangestats.feature.session"

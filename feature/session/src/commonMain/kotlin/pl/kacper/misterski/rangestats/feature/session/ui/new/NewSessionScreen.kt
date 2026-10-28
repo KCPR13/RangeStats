@@ -245,7 +245,7 @@ private fun WeaponRow(
             Modifier
                 .fillMaxWidth()
                 .background(
-                    if (selected) TacBgCard else TacBgCard,
+                    TacBgCard,
                     RoundedCornerShape(Dimen.dp8),
                 ).border(
                     Dimen.dp1,

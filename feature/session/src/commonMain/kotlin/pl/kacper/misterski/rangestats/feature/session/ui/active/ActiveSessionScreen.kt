@@ -22,6 +22,11 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawWithCache
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import org.jetbrains.compose.resources.stringResource
@@ -255,58 +260,54 @@ private fun StatDivider() {
 
 @Composable
 private fun CameraCorners() {
-    val cornerSize = Dimen.dp16
-    val strokeWidth = Dimen.dp2
     Box(modifier = Modifier.fillMaxSize()) {
-        Box(
-            modifier =
-                Modifier
-                    .size(cornerSize)
-                    .align(Alignment.TopStart)
-                    .padding(Dimen.dp8)
-                    .border(
-                        width = strokeWidth,
-                        color = TacAccent,
-                        shape = RoundedCornerShape(topStart = Dimen.dp3),
-                    ),
-        )
-        Box(
-            modifier =
-                Modifier
-                    .size(cornerSize)
-                    .align(Alignment.TopEnd)
-                    .padding(Dimen.dp8)
-                    .border(
-                        width = strokeWidth,
-                        color = TacAccent,
-                        shape = RoundedCornerShape(topEnd = Dimen.dp3),
-                    ),
-        )
-        Box(
-            modifier =
-                Modifier
-                    .size(cornerSize)
-                    .align(Alignment.BottomStart)
-                    .padding(Dimen.dp8)
-                    .border(
-                        width = strokeWidth,
-                        color = TacAccent,
-                        shape = RoundedCornerShape(bottomStart = Dimen.dp3),
-                    ),
-        )
-        Box(
-            modifier =
-                Modifier
-                    .size(cornerSize)
-                    .align(Alignment.BottomEnd)
-                    .padding(Dimen.dp8)
-                    .border(
-                        width = strokeWidth,
-                        color = TacAccent,
-                        shape = RoundedCornerShape(bottomEnd = Dimen.dp3),
-                    ),
-        )
+        CameraCorner(modifier = Modifier.align(Alignment.TopStart), rotationDegrees = 0f)
+        CameraCorner(modifier = Modifier.align(Alignment.TopEnd), rotationDegrees = 90f)
+        CameraCorner(modifier = Modifier.align(Alignment.BottomEnd), rotationDegrees = 180f)
+        CameraCorner(modifier = Modifier.align(Alignment.BottomStart), rotationDegrees = 270f)
     }
+}
+
+@Composable
+private fun CameraCorner(
+    modifier: Modifier,
+    rotationDegrees: Float,
+) {
+    Box(
+        modifier =
+            modifier
+                .padding(Dimen.dp8)
+                .size(Dimen.dp16)
+                .drawWithCache {
+                    val strokePx = Dimen.dp2.toPx()
+                    val halfStroke = strokePx / 2
+                    val arcRadius = Dimen.dp3.toPx() - halfStroke
+                    val extent = size.width
+                    val path =
+                        Path().apply {
+                            moveTo(halfStroke, extent)
+                            lineTo(halfStroke, halfStroke + arcRadius)
+                            arcTo(
+                                rect =
+                                    Rect(
+                                        left = halfStroke,
+                                        top = halfStroke,
+                                        right = halfStroke + arcRadius * 2,
+                                        bottom = halfStroke + arcRadius * 2,
+                                    ),
+                                startAngleDegrees = 180f,
+                                sweepAngleDegrees = 90f,
+                                forceMoveTo = false,
+                            )
+                            lineTo(extent, halfStroke)
+                        }
+                    onDrawBehind {
+                        rotate(degrees = rotationDegrees) {
+                            drawPath(path = path, color = TacAccent, style = Stroke(width = strokePx))
+                        }
+                    }
+                },
+    )
 }
 
 @Composable

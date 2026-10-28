@@ -16,7 +16,7 @@ fun OnboardingTitle(text: String) {
         color = TacTextPrimary,
         fontSize = FontSize.sp32,
         fontWeight = FontWeight.SemiBold,
-        lineHeight = LineHeight.sp40,
+        lineHeight = LineHeight.sp49,
     )
 }
 

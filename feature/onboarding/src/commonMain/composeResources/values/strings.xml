@@ -4,7 +4,7 @@
     <string name="onboarding_feature_profile">Profile and weapon arsenal</string>
     <string name="onboarding_feature_ai">AI target analysis</string>
     <string name="onboarding_feature_stats">Stats and progress</string>
-    <string name="onboarding_btn_start">Let\'s start</string>
+    <string name="onboarding_btn_start">Let's start</string>
 
     <string name="onboarding_camera_title">Camera\naccess</string>
     <string name="onboarding_camera_desc">Camera access is required to photograph targets and enable automatic AI analysis. Photos are never sent anywhere without your consent.</string>
@@ -38,7 +38,7 @@
     <string name="onboarding_arsenal_add_weapon">Add weapon</string>
     <string name="onboarding_arsenal_add_icon">+</string>
     <string name="onboarding_placeholder_name">Operator</string>
-    <string name="onboarding_camera_required_desc">You can\'t use RangeStats without this permission.</string>
+    <string name="onboarding_camera_required_desc">You can't use RangeStats without this permission.</string>
     <string name="onboarding_camera_permanently_denied_desc">This permission has been permanently denied. Enable camera access in the app settings.</string>
     <string name="onboarding_btn_open_settings">Open settings</string>
 </resources>

@@ -32,6 +32,8 @@ datastore = "1.2.1"
 compottie = "2.2.4"
 testBalloon = "1.0.1-K2.4.0"
 robolectric = "4.16.1"
+roborazzi = "1.76.0"
+composablePreviewScanner = "0.9.3"
 aboutLibraries = "15.2.0"
 firebaseBom = "34.17.0"
 googleServices = "4.4.4"
@@ -87,6 +89,9 @@ datastore-preferences-core = { module = "androidx.datastore:datastore-preference
 compottie = { module = "io.github.alexzhirkevich:compottie", version.ref = "compottie" }
 testBalloon-framework-core = { module = "de.infix.testBalloon:testBalloon-framework-core", version.ref = "testBalloon" }
 robolectric = { module = "org.robolectric:robolectric", version.ref = "robolectric" }
+roborazzi = { module = "io.github.takahirom.roborazzi:roborazzi", version.ref = "roborazzi" }
+roborazzi-compose = { module = "io.github.takahirom.roborazzi:roborazzi-compose", version.ref = "roborazzi" }
+composablePreviewScanner-android = { module = "io.github.sergio-sastre.ComposablePreviewScanner:android", version.ref = "composablePreviewScanner" }
 aboutlibraries-core = { module = "com.mikepenz:aboutlibraries-core", version.ref = "aboutLibraries" }
 firebase-bom = { module = "com.google.firebase:firebase-bom", version.ref = "firebaseBom" }
 firebase-crashlytics = { module = "com.google.firebase:firebase-crashlytics" }
@@ -145,6 +150,7 @@ android-lint = { id = "com.android.lint", version.ref = "agp" }
 detekt = { id = "io.gitlab.arturbosch.detekt", version.ref = "detekt" }
 ktlint = { id = "org.jlleitschuh.gradle.ktlint", version.ref = "ktlint-gradle" }
 testBalloon = { id = "de.infix.testBalloon", version.ref = "testBalloon" }
+roborazzi = { id = "io.github.takahirom.roborazzi", version.ref = "roborazzi" }
 aboutlibraries = { id = "com.mikepenz.aboutlibraries.plugin", version.ref = "aboutLibraries" }
 googleServices = { id = "com.google.gms.google-services", version.ref = "googleServices" }
 firebaseCrashlytics = { id = "com.google.firebase.crashlytics", version.ref = "firebaseCrashlyticsGradle" }

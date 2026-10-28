@@ -39,7 +39,7 @@
     <string name="summary_share">Udostępnij wynik</string>
     <string name="common_nav_back">‹</string>
     <string name="common_checkmark">✓</string>
-    <string name="common_percent_format">%1$d%%</string>
+    <string name="common_percent_format">%1$d%</string>
     <string name="dashboard_app_logo">RS</string>
     <string name="dashboard_total_suffix"> łącznie</string>
     <string name="dashboard_empty_dash">—</string>

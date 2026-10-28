@@ -25,3 +25,5 @@ node_modules/
 /.claude/worktrees/
 feature/settings/src/commonMain/composeResources/files/aboutlibraries.json
 /androidApp/google-services.json
+/docs/
+/.claude/
