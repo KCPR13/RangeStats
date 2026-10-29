@@ -15,5 +15,4 @@ object LineHeight {
     val sp19: TextUnit = 19.sp
     val sp20: TextUnit = 20.sp
     val sp24: TextUnit = 24.sp
-    val sp49: TextUnit = 49.sp
 }
