@@ -7,6 +7,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.unit.sp
 import org.jetbrains.compose.resources.Font
 import pl.kacper.misterski.rangestats.core.ui.Res
@@ -40,6 +41,11 @@ private fun shareTechMonoFamily() =
 fun rangeStatsTypography(): Typography {
     val oswald = oswaldFamily()
     val ibmPlexSans = ibmPlexSansFamily()
+    val oswaldLineHeightStyle =
+        LineHeightStyle(
+            alignment = LineHeightStyle.Alignment.Center,
+            trim = LineHeightStyle.Trim.None,
+        )
 
     return Typography(
         // Display — Oswald (hero headlines, large stats)
@@ -50,6 +56,7 @@ fun rangeStatsTypography(): Typography {
                 fontSize = 57.sp,
                 lineHeight = 64.sp,
                 letterSpacing = (-0.25).sp,
+                lineHeightStyle = oswaldLineHeightStyle,
             ),
         displayMedium =
             TextStyle(
@@ -57,6 +64,7 @@ fun rangeStatsTypography(): Typography {
                 fontWeight = FontWeight.SemiBold,
                 fontSize = 45.sp,
                 lineHeight = 52.sp,
+                lineHeightStyle = oswaldLineHeightStyle,
             ),
         displaySmall =
             TextStyle(
@@ -64,6 +72,7 @@ fun rangeStatsTypography(): Typography {
                 fontWeight = FontWeight.Normal,
                 fontSize = 36.sp,
                 lineHeight = 44.sp,
+                lineHeightStyle = oswaldLineHeightStyle,
             ),
         // Headline — Oswald
         headlineLarge =
@@ -71,7 +80,8 @@ fun rangeStatsTypography(): Typography {
                 fontFamily = oswald,
                 fontWeight = FontWeight.SemiBold,
                 fontSize = 32.sp,
-                lineHeight = 40.sp,
+                lineHeight = 48.sp,
+                lineHeightStyle = oswaldLineHeightStyle,
             ),
         headlineMedium =
             TextStyle(
@@ -79,6 +89,7 @@ fun rangeStatsTypography(): Typography {
                 fontWeight = FontWeight.SemiBold,
                 fontSize = 28.sp,
                 lineHeight = 36.sp,
+                lineHeightStyle = oswaldLineHeightStyle,
             ),
         headlineSmall =
             TextStyle(
@@ -86,6 +97,7 @@ fun rangeStatsTypography(): Typography {
                 fontWeight = FontWeight.Normal,
                 fontSize = 24.sp,
                 lineHeight = 32.sp,
+                lineHeightStyle = oswaldLineHeightStyle,
             ),
         // Title — Oswald (titleLarge) / IBM Plex Sans (medium/small)
         titleLarge =
@@ -94,6 +106,7 @@ fun rangeStatsTypography(): Typography {
                 fontWeight = FontWeight.Normal,
                 fontSize = 22.sp,
                 lineHeight = 28.sp,
+                lineHeightStyle = oswaldLineHeightStyle,
             ),
         titleMedium =
             TextStyle(

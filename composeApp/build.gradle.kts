@@ -79,7 +79,7 @@ kotlin {
     }
 }
 
-val screensOutputDir = rootProject.layout.projectDirectory.dir("docs/screens/app")
+val screensOutputDir = rootProject.layout.projectDirectory.dir("docs/screens")
 
 roborazzi {
     outputDir.set(screensOutputDir)
