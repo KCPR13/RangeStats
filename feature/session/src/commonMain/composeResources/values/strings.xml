@@ -49,7 +49,6 @@
     <string name="new_session_distance_label_format">%1$d m</string>
     <string name="summary_location_today_format">%1$s · today</string>
     <string name="summary_session_meta_format">%1$s · %2$dm · %3$d min</string>
-    <string name="active_session_target_icon">⬡</string>
     <string name="active_session_shot_icon">⊙</string>
     <string name="active_session_targets_added_format">%1$d added</string>
     <string name="active_session_header_meta_format">%1$s · %2$s · %3$dm</string>

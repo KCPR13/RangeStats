@@ -18,6 +18,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -29,6 +30,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
+import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import pl.kacper.misterski.rangestats.core.ui.component.AnimatedLoader
 import pl.kacper.misterski.rangestats.core.ui.theme.Dimen
@@ -54,13 +56,13 @@ import rangestats.feature.session.generated.resources.active_session_stat_avg_sc
 import rangestats.feature.session.generated.resources.active_session_stat_hits
 import rangestats.feature.session.generated.resources.active_session_stat_misses
 import rangestats.feature.session.generated.resources.active_session_stat_targets
-import rangestats.feature.session.generated.resources.active_session_target_icon
 import rangestats.feature.session.generated.resources.active_session_target_label_format
 import rangestats.feature.session.generated.resources.active_session_target_meta_format
 import rangestats.feature.session.generated.resources.active_session_targets_added_format
 import rangestats.feature.session.generated.resources.active_session_title
 import rangestats.feature.session.generated.resources.common_nav_back
 import rangestats.feature.session.generated.resources.common_percent_format
+import rangestats.feature.session.generated.resources.ic_hexagon
 
 @Composable
 fun ActiveSessionScreen(
@@ -91,10 +93,11 @@ fun ActiveSessionScreen(
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.spacedBy(Dimen.dp8),
                 ) {
-                    Text(
-                        text = stringResource(Res.string.active_session_target_icon),
-                        color = TacTextMuted,
-                        fontSize = FontSize.sp32,
+                    Icon(
+                        painter = painterResource(Res.drawable.ic_hexagon),
+                        contentDescription = null,
+                        tint = TacTextMuted,
+                        modifier = Modifier.size(Dimen.dp32),
                     )
                     Text(
                         text = stringResource(Res.string.active_session_camera_hint),
