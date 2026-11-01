@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>active_session_screen</title>
+<style>
+@font-face { font-family: "IBM Plex Sans"; font-weight: 400; src: url("../../../core/ui/src/commonMain/composeResources/font/ibm_plex_sans_regular.ttf") format("truetype"); }
+@font-face { font-family: "IBM Plex Sans"; font-weight: 500; src: url("../../../core/ui/src/commonMain/composeResources/font/ibm_plex_sans_medium.ttf") format("truetype"); }
+@font-face { font-family: "Oswald"; font-weight: 400; src: url("../../../core/ui/src/commonMain/composeResources/font/oswald_regular.ttf") format("truetype"); }
+@font-face { font-family: "Oswald"; font-weight: 600; src: url("../../../core/ui/src/commonMain/composeResources/font/oswald_semibold.ttf") format("truetype"); }
+@font-face { font-family: "Share Tech Mono"; font-weight: 400; src: url("../../../core/ui/src/commonMain/composeResources/font/share_tech_mono_regular.ttf") format("truetype"); }
+
+:root {
+  --tac-bg-deep: #0A0C0E;
+  --tac-bg-panel: #111418;
+  --tac-bg-card: #181C22;
+  --tac-bg-elevated: #1E242C;
+  --tac-border: #2A3040;
+  --tac-accent: #D4A843;
+  --tac-text-primary: #F0F4F8;
+  --tac-text-secondary: #A0AEBF;
+  --tac-text-muted: #5A6A7E;
+
+  --dp-0: 0px;
+  --dp-1: 1px;
+  --dp-2: 2px;
+  --dp-3: 3px;
+  --dp-4: 4px;
+  --dp-5: 5px;
+  --dp-8: 8px;
+  --dp-12: 12px;
+  --dp-14: 14px;
+  --dp-16: 16px;
+  --dp-26: 26px;
+  --dp-32: 32px;
+  --dp-100: 100px;
+
+  --sp-9: 9px;
+  --sp-10: 10px;
+  --sp-11: 11px;
+  --sp-16: 16px;
+  --sp-18: 18px;
+  --sp-32: 32px;
+
+  --em-6: 0.06em;
+  --em-12: 0.12em;
+  --em-10: 0.10em;
+
+  --body-large-line-height: 24px;
+  --body-large-letter-spacing: 0.5px;
+
+  --font-plex: "IBM Plex Sans", monospace;
+}
+
+* { box-sizing: border-box; margin: var(--dp-0); padding: var(--dp-0); }
+
+html, body {
+  width: 412px;
+  height: 915px;
+  overflow: hidden;
+  background: var(--tac-bg-deep);
+}
+
+body {
+  display: flex; flex-direction: column;
+  font-family: var(--font-plex);
+  font-size: var(--sp-16);
+  line-height: var(--body-large-line-height);
+  letter-spacing: var(--body-large-letter-spacing);
+  font-weight: 400;
+  color: var(--tac-text-primary);
+}
+
+.t { display: block; white-space: nowrap; }
+
+.header {
+  flex: none;
+  background: var(--tac-bg-panel);
+  padding: var(--dp-12) var(--dp-16);
+  display: flex; align-items: center; gap: var(--dp-12);
+}
+.back {
+  width: var(--dp-32); height: var(--dp-32); flex: none;
+  background: var(--tac-bg-card);
+  box-shadow: inset 0 0 0 var(--dp-1) var(--tac-border);
+  border-radius: var(--dp-4);
+  display: flex; align-items: center; justify-content: center;
+}
+.back .t { color: var(--tac-text-muted); font-size: var(--sp-18); }
+.header-text { flex: 1 1 0; min-width: var(--dp-0); }
+.header-title {
+  color: var(--tac-accent); font-size: var(--sp-11); font-weight: 500;
+  letter-spacing: var(--em-12);
+}
+.header-meta { color: var(--tac-text-muted); font-size: var(--sp-11); }
+.header-time { color: var(--tac-text-muted); font-size: var(--sp-10); }
+
+.stats-bar {
+  flex: none;
+  background: var(--tac-bg-card);
+  box-shadow: inset 0 0 0 var(--dp-1) var(--tac-border);
+  padding: var(--dp-8) var(--dp-16);
+  display: flex; justify-content: space-evenly; align-items: center;
+}
+.stat { display: flex; flex-direction: column; align-items: center; }
+.stat-value { color: var(--tac-accent); font-size: var(--sp-16); font-weight: 500; line-height: normal; }
+.stat-label { color: var(--tac-text-muted); font-size: var(--sp-9); }
+.stat-divider { width: var(--dp-1); height: var(--dp-26); background: var(--tac-border); flex: none; }
+
+.camera-wrap { flex: none; padding: var(--dp-14) var(--dp-16); }
+.camera {
+  position: relative;
+  height: var(--dp-100);
+  background: var(--tac-bg-deep);
+  box-shadow: inset 0 0 0 var(--dp-1) var(--tac-border);
+  border-radius: var(--dp-8);
+  display: flex; align-items: center; justify-content: center;
+}
+.corner { position: absolute; width: var(--dp-16); height: var(--dp-16); border: 0 solid var(--tac-accent); }
+.corner-tl { top: var(--dp-8); left: var(--dp-8); border-top-width: var(--dp-2); border-left-width: var(--dp-2); border-top-left-radius: var(--dp-3); }
+.corner-tr { top: var(--dp-8); right: var(--dp-8); border-top-width: var(--dp-2); border-right-width: var(--dp-2); border-top-right-radius: var(--dp-3); }
+.corner-bl { bottom: var(--dp-8); left: var(--dp-8); border-bottom-width: var(--dp-2); border-left-width: var(--dp-2); border-bottom-left-radius: var(--dp-3); }
+.corner-br { bottom: var(--dp-8); right: var(--dp-8); border-bottom-width: var(--dp-2); border-right-width: var(--dp-2); border-bottom-right-radius: var(--dp-3); }
+.camera-content { display: flex; flex-direction: column; align-items: center; gap: var(--dp-8); }
+.camera-icon { color: var(--tac-text-muted); width: var(--dp-32); height: var(--dp-32); flex: none; display: block; }
+.camera-hint { color: var(--tac-text-muted); font-size: var(--sp-10); letter-spacing: var(--em-6); }
+
+.prev {
+  flex: none;
+  padding: var(--dp-0) var(--dp-16);
+  display: flex; justify-content: space-between; align-items: center;
+}
+.prev-title { color: var(--tac-text-muted); font-size: var(--sp-9); letter-spacing: var(--em-12); }
+.prev-count { color: var(--tac-text-muted); font-size: var(--sp-10); }
+
+.list { flex: 1 1 0; min-height: var(--dp-0); margin-top: var(--dp-8); padding: var(--dp-0) var(--dp-16); }
+
+.finish-wrap { flex: none; padding: var(--dp-16); }
+.finish {
+  background: var(--tac-bg-card);
+  box-shadow: inset 0 0 0 var(--dp-1) var(--tac-border);
+  border-radius: var(--dp-8);
+  padding: var(--dp-12) var(--dp-0);
+  display: flex; justify-content: center; align-items: center;
+}
+.finish .t { color: var(--tac-text-muted); font-size: var(--sp-11); letter-spacing: var(--em-10); }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="back"><span class="t">‹</span></div>
+  <div class="header-text">
+    <span class="t header-title">Active session</span>
+    <span class="t header-meta">Strzelnica Łódź · 9mm · 25m</span>
+  </div>
+  <span class="t header-time">18:42</span>
+</div>
+
+<div class="stats-bar">
+  <div class="stat"><span class="t stat-value">3</span><span class="t stat-label">Targets</span></div>
+  <div class="stat-divider"></div>
+  <div class="stat"><span class="t stat-value">87%</span><span class="t stat-label">Avg. score</span></div>
+  <div class="stat-divider"></div>
+  <div class="stat"><span class="t stat-value">62</span><span class="t stat-label">Hits</span></div>
+  <div class="stat-divider"></div>
+  <div class="stat"><span class="t stat-value">8</span><span class="t stat-label">Misses</span></div>
+</div>
+
+<div class="camera-wrap">
+  <div class="camera">
+    <div class="corner corner-tl"></div>
+    <div class="corner corner-tr"></div>
+    <div class="corner corner-bl"></div>
+    <div class="corner corner-br"></div>
+    <div class="camera-content">
+      <svg class="camera-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.125" stroke-linejoin="round"><path d="M12 4L18.93 8L18.93 16L12 20L5.07 16L5.07 8Z"/></svg>
+      <span class="t camera-hint">Take a photo of the target</span>
+    </div>
+  </div>
+</div>
+
+<div class="prev">
+  <span class="t prev-title">Previous targets</span>
+  <span class="t prev-count">3 added</span>
+</div>
+
+<div class="list"></div>
+
+<div class="finish-wrap">
+  <div class="finish"><span class="t">Finish session</span></div>
+</div>
+
+</body>
+</html>

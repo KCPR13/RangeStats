@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>RangeStats screen flow</title>
+<style>
+@font-face { font-family: "IBM Plex Sans"; font-weight: 400; src: url("../../core/ui/src/commonMain/composeResources/font/ibm_plex_sans_regular.ttf") format("truetype"); }
+@font-face { font-family: "IBM Plex Sans"; font-weight: 500; src: url("../../core/ui/src/commonMain/composeResources/font/ibm_plex_sans_medium.ttf") format("truetype"); }
+@font-face { font-family: "Oswald"; font-weight: 400; src: url("../../core/ui/src/commonMain/composeResources/font/oswald_regular.ttf") format("truetype"); }
+@font-face { font-family: "Oswald"; font-weight: 600; src: url("../../core/ui/src/commonMain/composeResources/font/oswald_semibold.ttf") format("truetype"); }
+@font-face { font-family: "Share Tech Mono"; font-weight: 400; src: url("../../core/ui/src/commonMain/composeResources/font/share_tech_mono_regular.ttf") format("truetype"); }
+
+:root {
+  --tac-bg-deep: #0A0C0E;
+  --tac-bg-panel: #111418;
+  --tac-bg-card: #181C22;
+  --tac-bg-elevated: #1E242C;
+  --tac-border: #2A3040;
+  --tac-border-bright: #3D4A5C;
+  --tac-accent: #D4A843;
+  --tac-accent-dim: #8A6B28;
+  --tac-on-accent: #0A0C0E;
+  --tac-red: #E53E3E;
+  --tac-green: #38A169;
+  --tac-blue: #3182CE;
+  --tac-text-primary: #F0F4F8;
+  --tac-text-secondary: #A0AEBF;
+  --tac-text-muted: #5A6A7E;
+
+  --flow-module-onboarding: var(--tac-blue);
+  --flow-module-session: var(--tac-green);
+  --flow-module-history: #9F7AEA;
+  --flow-module-ballistics: #ED8936;
+  --flow-module-settings: #38B2AC;
+
+  --dp-4: 4px;
+  --dp-8: 8px;
+  --dp-12: 12px;
+  --dp-16: 16px;
+  --dp-24: 24px;
+  --sp-10: 10px;
+  --sp-11: 11px;
+  --sp-12: 12px;
+  --sp-13: 13px;
+  --sp-20: 20px;
+
+  --font-plex: "IBM Plex Sans", sans-serif;
+  --font-oswald: "Oswald", sans-serif;
+  --font-mono: "Share Tech Mono", monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 100%; height: 100%; overflow: hidden; background: var(--tac-bg-deep); color: var(--tac-text-primary); font-family: var(--font-plex); font-size: var(--sp-13); }
+body { display: flex; flex-direction: column; }
+
+.bar {
+  background: var(--tac-bg-panel);
+  border-bottom: 1px solid var(--tac-border);
+  padding: var(--dp-8) var(--dp-16);
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--dp-8) var(--dp-24);
+  flex: 0 0 auto;
+  z-index: 10;
+}
+.title { font-family: var(--font-oswald); font-weight: 600; font-size: var(--sp-20); color: var(--tac-accent); letter-spacing: 0.12em; }
+.group { display: flex; align-items: center; gap: var(--dp-8); }
+.group-label { font-size: var(--sp-10); letter-spacing: 0.12em; color: var(--tac-text-muted); text-transform: uppercase; }
+.counter { font-family: var(--font-mono); font-size: var(--sp-13); color: var(--tac-text-secondary); }
+.counter b { color: var(--tac-text-primary); font-weight: 400; }
+.counter small { font-size: var(--sp-11); color: var(--tac-text-muted); }
+.counter.warn b { color: var(--tac-red); }
+.chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 3px 10px; border-radius: var(--dp-4);
+  border: 1px solid var(--chip, var(--tac-border-bright));
+  background: var(--tac-bg-elevated); color: var(--tac-text-primary);
+  font-family: var(--font-plex); font-size: var(--sp-12); cursor: pointer; user-select: none;
+}
+.chip.off { opacity: 0.35; }
+.chip .dot { width: 8px; height: 8px; border-radius: 2px; background: var(--chip, var(--tac-text-muted)); }
+button.chip:hover, label.chip:hover { border-color: var(--tac-accent); }
+.legend-item { display: inline-flex; align-items: center; gap: 6px; font-size: var(--sp-12); color: var(--tac-text-secondary); }
+.legend-item svg { width: 36px; height: 8px; }
+.tab-tag { font-size: var(--sp-10); font-weight: 500; letter-spacing: 0.1em; padding: 1px 6px; border-radius: 3px; border: 1px solid var(--tac-accent); background: var(--tac-bg-deep); color: var(--tac-accent); }
+
+#viewport { position: relative; flex: 1 1 auto; overflow: hidden; cursor: grab; touch-action: none; }
+#viewport.dragging { cursor: grabbing; }
+#world { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+#edges { position: absolute; z-index: 2; left: 0; top: 0; overflow: visible; pointer-events: none; }
+
+.panel { position: absolute; z-index: 0; background: var(--tac-bg-panel); border: 1px solid var(--tac-border); border-radius: 12px; }
+.sec-head {
+  position: absolute; z-index: 1; font-family: var(--font-oswald); font-weight: 600; font-size: var(--sp-20);
+  letter-spacing: 0.12em; color: var(--tac-text-secondary); text-transform: uppercase; white-space: nowrap;
+}
+
+.card {
+  position: absolute; z-index: 1;
+  background: var(--tac-bg-card);
+  border: 2px solid var(--mod);
+  border-radius: 8px;
+  padding: 10px;
+  cursor: pointer;
+  transition: opacity 0.15s, box-shadow 0.15s;
+}
+.card:hover, .card.hl { box-shadow: 0 0 0 2px var(--tac-accent); }
+.card.start { box-shadow: 0 0 0 2px var(--tac-green); }
+.card.off { opacity: 0.15; }
+.card.mini { border-radius: 6px; padding: 7px; }
+.thumb { position: relative; overflow: hidden; background: var(--tac-bg-deep); border-radius: 4px; border: 1px solid var(--tac-border); }
+.thumb iframe { position: absolute; left: 0; top: 0; width: 412px; height: 915px; border: 0; transform-origin: 0 0; pointer-events: none; background: var(--tac-bg-deep); }
+.meta { margin-top: 8px; overflow: hidden; }
+.meta .t-title { font-weight: 500; font-size: var(--sp-13); color: var(--tac-text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.meta .t-sub { font-family: var(--font-mono); font-size: var(--sp-11); color: var(--tac-text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.meta .t-mod { font-size: var(--sp-10); letter-spacing: 0.12em; color: var(--mod); text-transform: uppercase; }
+.card.mini .meta { margin-top: 5px; }
+.card.mini .t-title { font-size: var(--sp-10); }
+.badge-start { position: absolute; top: -10px; left: 10px; background: var(--tac-green); color: var(--tac-on-accent); font-size: var(--sp-10); font-weight: 500; letter-spacing: 0.1em; padding: 1px 6px; border-radius: 3px; }
+.badge-tab { position: absolute; top: -10px; right: 10px; border: 1px solid var(--tac-accent); background: var(--tac-bg-deep); color: var(--tac-accent); font-size: var(--sp-10); font-weight: 500; letter-spacing: 0.1em; padding: 1px 6px; border-radius: 3px; }
+
+.edge path { fill: none; stroke-width: 2; transition: opacity 0.15s; }
+.edge.both path { stroke: var(--tac-accent); }
+.edge.html path { stroke: var(--tac-text-secondary); stroke-dasharray: 7 5; }
+.edge.code path { stroke: var(--tac-red); stroke-dasharray: 7 5; }
+.edge.tab path { stroke-width: 1.2; opacity: 0.45; }
+.edge text { font-family: var(--font-plex); font-size: 12px; font-weight: 500; paint-order: stroke; stroke: var(--tac-bg-panel); stroke-width: 4px; stroke-linejoin: round; text-anchor: middle; }
+.edge.both text { fill: var(--tac-accent); }
+.edge.html text { fill: var(--tac-text-secondary); }
+.edge.code text { fill: var(--tac-red); }
+.edge.tab text { display: none; }
+.edge.tab { display: none; }
+#edges.show-tab-edges .edge.tab { display: inline; }
+.edge.off { opacity: 0.05; }
+#edges.hovering .edge { opacity: 0.08; }
+#edges.hovering .edge.hl { opacity: 1; }
+#edges.hovering .edge.hl path { stroke-width: 3; opacity: 1; }
+#edges.hovering .edge.hl text { display: block; }
+.marker-both { fill: var(--tac-accent); }
+.marker-html { fill: var(--tac-text-secondary); }
+.marker-code { fill: var(--tac-red); }
+
+.hint { font-size: var(--sp-11); color: var(--tac-text-muted); }
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <span class="title">SCREEN FLOW</span>
+  <div class="group">
+    <span class="counter">Screens <b id="c-screens">0</b></span>
+    <span class="counter">Transitions <b id="c-trans">0</b> <small id="c-trans-detail"></small></span>
+    <span class="counter warn">Discrepancies <b id="c-disc">0</b></span>
+  </div>
+  <div class="group"><span class="group-label">Module</span><span id="chips" class="group"></span></div>
+  <div class="group">
+    <span class="legend-item"><svg viewBox="0 0 36 8"><line x1="0" y1="4" x2="36" y2="4" stroke="#D4A843" stroke-width="2"/></svg>HTML + code</span>
+    <span class="legend-item"><svg viewBox="0 0 36 8"><line x1="0" y1="4" x2="36" y2="4" stroke="#A0AEBF" stroke-width="2" stroke-dasharray="7 5"/></svg>HTML only</span>
+    <span class="legend-item"><svg viewBox="0 0 36 8"><line x1="0" y1="4" x2="36" y2="4" stroke="#E53E3E" stroke-width="2" stroke-dasharray="7 5"/></svg>code only</span>
+    <span class="legend-item"><span class="tab-tag">TAB</span>: reachable from the tab bar on every tab screen</span>
+  </div>
+  <div class="group">
+    <label class="chip"><input type="checkbox" id="tab-edges"> Show tab edges</label>
+    <button class="chip" id="fit" type="button">Fit view</button>
+    <span class="hint">Drag to pan, scroll to zoom, click a card to open it</span>
+  </div>
+</div>
+
+<div id="viewport">
+  <div id="world"></div>
+</div>
+
+<script type="application/json" id="flow-data">
+{
+  "start": "onboarding_screen",
+  "screens": [
+    { "id": "welcome_page", "module": "onboarding", "file": "onboarding/welcome_page.html", "title": "Onboarding: welcome page", "group": "onboarding", "route": "AppRoutes.Onboarding", "stateOf": "onboarding_screen", "inRow": true },
+    { "id": "onboarding_screen", "module": "onboarding", "file": "onboarding/onboarding_screen.html", "title": "Onboarding (full screen, welcome)", "group": "onboarding", "route": "AppRoutes.Onboarding", "hidden": true, "startOn": "welcome_page" },
+    { "id": "camera_page", "module": "onboarding", "file": "onboarding/camera_page.html", "title": "Onboarding: camera page", "group": "onboarding", "route": "AppRoutes.Onboarding", "stateOf": "onboarding_screen", "inRow": true },
+    { "id": "camera_page_permanently_denied", "module": "onboarding", "file": "onboarding/camera_page_permanently_denied.html", "title": "Onboarding: camera denied", "group": "onboarding", "route": "AppRoutes.Onboarding", "stateOf": "onboarding_screen", "below": "camera_page" },
+    { "id": "location_page", "module": "onboarding", "file": "onboarding/location_page.html", "title": "Onboarding: location page", "group": "onboarding", "route": "AppRoutes.Onboarding", "stateOf": "onboarding_screen", "inRow": true },
+    { "id": "profile_page", "module": "onboarding", "file": "onboarding/profile_page.html", "title": "Onboarding: profile page", "group": "onboarding", "route": "AppRoutes.Onboarding", "stateOf": "onboarding_screen", "inRow": true },
+    { "id": "arsenal_page", "module": "onboarding", "file": "onboarding/arsenal_page.html", "title": "Onboarding: arsenal page", "group": "onboarding", "route": "AppRoutes.Onboarding", "stateOf": "onboarding_screen", "inRow": true },
+
+    { "id": "dashboard_screen", "module": "session", "file": "session/dashboard_screen.html", "title": "Dashboard", "group": "home", "route": "AppRoutes.Dashboard", "tab": true },
+
+    { "id": "new_session_screen", "module": "session", "file": "session/new_session_screen.html", "title": "New session", "group": "new_session", "route": "AppRoutes.NewSession", "tab": true },
+    { "id": "range_picker_content", "module": "session", "file": "session/range_picker_content.html", "title": "Range picker (sheet)", "group": "new_session", "route": "AppRoutes.RangePicker" },
+    { "id": "range_picker_no_permission", "module": "session", "file": "session/range_picker_no_permission.html", "title": "Range picker (no permission)", "group": "new_session", "route": "AppRoutes.RangePicker", "stateOf": "range_picker_content" },
+    { "id": "active_session_screen", "module": "session", "file": "session/active_session_screen.html", "title": "Active session", "group": "new_session", "route": "AppRoutes.ActiveSession" },
+    { "id": "active_session_screen_loading", "module": "session", "file": "session/active_session_screen_loading.html", "title": "Active session (loading)", "group": "new_session", "route": "AppRoutes.ActiveSession", "stateOf": "active_session_screen" },
+    { "id": "session_summary_screen", "module": "session", "file": "session/session_summary_screen.html", "title": "Session summary", "group": "new_session", "route": "AppRoutes.SessionSummary" },
+
+    { "id": "history_screen", "module": "history", "file": "history/history_screen.html", "title": "Session history", "group": "history", "route": "AppRoutes.History", "tab": true },
+    { "id": "session_detail_screen", "module": "history", "file": "history/session_detail_screen.html", "title": "Session details", "group": "history", "route": "AppRoutes.SessionDetail" },
+
+    { "id": "ballistics_screen_empty", "module": "ballistics", "file": "ballistics/ballistics_screen_empty.html", "title": "Ballistics calculator", "group": "ballistics", "route": "AppRoutes.Ballistics", "tab": true },
+    { "id": "ballistics_screen_with_result", "module": "ballistics", "file": "ballistics/ballistics_screen_with_result.html", "title": "Ballistics calculator (result)", "group": "ballistics", "route": "AppRoutes.Ballistics", "stateOf": "ballistics_screen_empty" },
+
+    { "id": "settings_screen", "module": "settings", "file": "settings/settings_screen.html", "title": "Settings", "group": "settings", "route": "AppRoutes.Settings", "tab": true },
+    { "id": "add_weapon_sheet_content", "module": "settings", "file": "settings/add_weapon_sheet_content.html", "title": "Add weapon (sheet)", "group": "settings", "route": "AppRoutes.AddWeapon" },
+    { "id": "licenses_screen", "module": "settings", "file": "settings/licenses_screen.html", "title": "Licenses", "group": "settings", "route": "AppRoutes.Licenses" }
+  ],
+  "transitions": [
+    { "from": "dashboard_screen", "to": "history_screen", "trigger": "Tap: History tab", "type": "tab", "source": "both" },
+    { "from": "dashboard_screen", "to": "new_session_screen", "trigger": "Tap: + button", "type": "tab", "source": "both" },
+    { "from": "dashboard_screen", "to": "ballistics_screen_empty", "trigger": "Tap: Ballistics tab", "type": "tab", "source": "both" },
+    { "from": "dashboard_screen", "to": "settings_screen", "trigger": "Tap: Settings tab", "type": "tab", "source": "both" },
+
+    { "from": "history_screen", "to": "dashboard_screen", "trigger": "Tap: Home tab", "type": "tab", "source": "both" },
+    { "from": "history_screen", "to": "new_session_screen", "trigger": "Tap: + button", "type": "tab", "source": "both" },
+    { "from": "history_screen", "to": "ballistics_screen_empty", "trigger": "Tap: Ballistics tab", "type": "tab", "source": "both" },
+    { "from": "history_screen", "to": "settings_screen", "trigger": "Tap: Settings tab", "type": "tab", "source": "both" },
+
+    { "from": "ballistics_screen_empty", "to": "dashboard_screen", "trigger": "Tap: Home tab", "type": "tab", "source": "both" },
+    { "from": "ballistics_screen_empty", "to": "history_screen", "trigger": "Tap: History tab", "type": "tab", "source": "both" },
+    { "from": "ballistics_screen_empty", "to": "new_session_screen", "trigger": "Tap: + button", "type": "tab", "source": "both" },
+    { "from": "ballistics_screen_empty", "to": "settings_screen", "trigger": "Tap: Settings tab", "type": "tab", "source": "both" },
+
+    { "from": "settings_screen", "to": "dashboard_screen", "trigger": "Tap: Home tab", "type": "tab", "source": "both" },
+    { "from": "settings_screen", "to": "history_screen", "trigger": "Tap: History tab", "type": "tab", "source": "both" },
+    { "from": "settings_screen", "to": "new_session_screen", "trigger": "Tap: + button", "type": "tab", "source": "both" },
+    { "from": "settings_screen", "to": "ballistics_screen_empty", "trigger": "Tap: Ballistics tab", "type": "tab", "source": "both" },
+
+    { "from": "welcome_page", "to": "camera_page", "trigger": "Let's start", "type": "page", "source": "both" },
+    { "from": "camera_page", "to": "location_page", "trigger": "Allow camera", "type": "page", "source": "both" },
+    { "from": "location_page", "to": "profile_page", "trigger": "Allow location / Not now", "type": "page", "source": "both" },
+    { "from": "profile_page", "to": "arsenal_page", "trigger": "Next", "type": "page", "source": "both" },
+    { "from": "arsenal_page", "to": "add_weapon_sheet_content", "trigger": "Add weapon", "type": "modal", "source": "both" },
+    { "from": "arsenal_page", "to": "dashboard_screen", "trigger": "Done", "type": "replace", "source": "both" },
+
+    { "from": "dashboard_screen", "to": "history_screen", "trigger": "Tap: History link", "type": "push", "source": "both" },
+    { "from": "new_session_screen", "to": "range_picker_content", "trigger": "Tap: Location row", "type": "modal", "source": "both" },
+    { "from": "new_session_screen", "to": "active_session_screen", "trigger": "Tap: Start session", "type": "replace", "source": "both" },
+    { "from": "new_session_screen", "to": "settings_screen", "trigger": "Link: Add a new weapon in settings", "type": "push", "source": "both" },
+    { "from": "active_session_screen", "to": "session_summary_screen", "trigger": "Tap: Finish session", "type": "replace", "source": "both" },
+    { "from": "session_summary_screen", "to": "dashboard_screen", "trigger": "Tap: Save session", "type": "pop", "source": "both" },
+    { "from": "history_screen", "to": "session_detail_screen", "trigger": "Tap: session row", "type": "push", "source": "both" },
+    { "from": "settings_screen", "to": "add_weapon_sheet_content", "trigger": "Tap: Add weapon", "type": "modal", "source": "both" },
+    { "from": "settings_screen", "to": "licenses_screen", "trigger": "Tap: Licenses row", "type": "push", "source": "both" }
+  ]
+}
+</script>
+
+<script>
+(function () {
+  var DATA = JSON.parse(document.getElementById('flow-data').textContent);
+  Promise.resolve(DATA).then(init);
+
+  var SVGNS = 'http://www.w3.org/2000/svg';
+  var SECTIONS = [
+    { id: 'onboarding', title: 'Onboarding' },
+    { id: 'home', title: 'Home' },
+    { id: 'new_session', title: 'New session' },
+    { id: 'history', title: 'History' },
+    { id: 'ballistics', title: 'Ballistics' },
+    { id: 'settings', title: 'Settings' }
+  ];
+  var CARD_W = 208, THUMB_W = 184, CARD_PAD = 12, META_H = 52;
+  var THUMB_H = Math.round(THUMB_W * 915 / 412);
+  var CARD_H = CARD_PAD * 2 + THUMB_H + 8 + META_H;
+  var MINI_W = 100, MINI_THUMB_W = 84, MINI_PAD = 8, MINI_META_H = 30;
+  var MINI_THUMB_H = Math.round(MINI_THUMB_W * 915 / 412);
+  var MINI_H = MINI_PAD * 2 + MINI_THUMB_H + 5 + MINI_META_H;
+  var STEP = CARD_W + 170, LEFT = 240, TOP = 20, HEAD_H = 70, PANEL_PAD = 20, PANEL_BELOW = 40, ROW_PITCH = 150, LANE0 = 66, LANE_STEP = 22, ARROW_DX = 170, MID_Y = 120;
+
+  var view = { x: 20, y: 20, k: 1 };
+  var moved = 0;
+  var cards = {};
+  var edgeEls = [];
+  var activeModules = {};
+
+  function el(tag, cls, parent) {
+    var e = document.createElement(tag);
+    if (cls) { e.className = cls; }
+    if (parent) { parent.appendChild(e); }
+    return e;
+  }
+  function sv(tag, attrs, parent) {
+    var e = document.createElementNS(SVGNS, tag);
+    for (var k in attrs) { e.setAttribute(k, attrs[k]); }
+    if (parent) { parent.appendChild(e); }
+    return e;
+  }
+  function isRowNode(s) { return !s.hidden && (!(s.stateOf || s.below) || !!s.inRow); }
+  function parentOf(s) { return s.below || s.stateOf; }
+
+  function init(data) {
+    var variantsOf = {};
+    data.screens.forEach(function (s) {
+      if (!s.hidden && !isRowNode(s)) { (variantsOf[parentOf(s)] = variantsOf[parentOf(s)] || []).push(s); }
+    });
+
+    var tabCount = data.transitions.filter(function (t) { return t.type === 'tab'; }).length;
+    var pageCount = data.transitions.filter(function (t) { return t.type === 'page'; }).length;
+    var disc = data.transitions.filter(function (t) { return t.source !== 'both'; }).length;
+    var startCard = data.start;
+    data.screens.forEach(function (s) { if (s.id === data.start && s.startOn) { startCard = s.startOn; } });
+    document.getElementById('c-screens').textContent = data.screens.filter(function (s) { return !s.hidden; }).length;
+    document.getElementById('c-trans').textContent = data.transitions.length;
+    document.getElementById('c-trans-detail').textContent = '(' + tabCount + ' tab, ' + pageCount + ' page)';
+    document.getElementById('c-disc').textContent = disc;
+
+    var world = document.getElementById('world');
+    var pos = {};
+    var rows = [];
+    var y0 = TOP;
+    var maxRight = 0;
+
+    SECTIONS.forEach(function (sec, si) {
+      var members = data.screens.filter(function (s) { return s.group === sec.id; });
+      var rowNodes = members.filter(isRowNode);
+      var cardY = y0 + HEAD_H;
+      var bottom = cardY + CARD_H;
+      rowNodes.forEach(function (s, i) {
+        var x = LEFT + i * STEP;
+        pos[s.id] = { x: x, y: cardY, w: CARD_W, h: CARD_H, row: si, idx: i };
+        makeCard(world, s, x, cardY, false, startCard === s.id, s.id);
+        (variantsOf[s.id] || []).forEach(function (v, j) {
+          var vx = x + (j % 2) * (MINI_W + 8);
+          var vy = cardY + CARD_H + 10 + Math.floor(j / 2) * (MINI_H + 8);
+          makeCard(world, v, vx, vy, true, startCard === v.id, s.id);
+          bottom = Math.max(bottom, vy + MINI_H);
+        });
+      });
+      var right = LEFT + (rowNodes.length - 1) * STEP + CARD_W + PANEL_PAD;
+      maxRight = Math.max(maxRight, right);
+      var panel = el('div', 'panel', world);
+      panel.style.left = (LEFT - PANEL_PAD) + 'px';
+      panel.style.top = y0 + 'px';
+      panel.style.width = (right - LEFT + PANEL_PAD) + 'px';
+      panel.style.height = (bottom + PANEL_BELOW - y0) + 'px';
+      var h = el('div', 'sec-head', world);
+      h.textContent = sec.title;
+      h.style.left = LEFT + 'px';
+      h.style.top = (y0 + 14) + 'px';
+      rows.push({ top: y0, bottom: bottom, lanes: 0 });
+      y0 = bottom + ROW_PITCH;
+    });
+
+    var worldW = maxRight + 200;
+    var worldH = rows[rows.length - 1].bottom + PANEL_BELOW + 60;
+    var svg = sv('svg', { id: 'edges', width: worldW, height: worldH }, world);
+    var defs = sv('defs', {}, svg);
+    ['both', 'html', 'code'].forEach(function (src) {
+      var m = sv('marker', { id: 'arrow-' + src, viewBox: '0 0 10 10', refX: '9', refY: '5', markerWidth: '8', markerHeight: '8', orient: 'auto-start-reverse' }, defs);
+      sv('path', { d: 'M0,0 L10,5 L0,10 z', 'class': 'marker-' + src }, m);
+    });
+
+    drawEdges(svg, data, pos, rows, maxRight);
+    buildChips(data);
+    wireView();
+    fit(worldW, worldH);
+  }
+
+  function makeCard(world, s, x, y, mini, isStart, primaryId) {
+    var c = el('div', 'card' + (mini ? ' mini' : '') + (isStart ? ' start' : ''), world);
+    c.style.left = x + 'px';
+    c.style.top = y + 'px';
+    c.style.width = (mini ? MINI_W : CARD_W) + 'px';
+    c.style.setProperty('--mod', 'var(--flow-module-' + s.module + ')');
+    c.dataset.module = s.module;
+    c.dataset.primary = primaryId;
+    var tw = mini ? MINI_THUMB_W : THUMB_W;
+    var th = mini ? MINI_THUMB_H : THUMB_H;
+    var thumb = el('div', 'thumb', c);
+    thumb.style.width = tw + 'px';
+    thumb.style.height = th + 'px';
+    var f = el('iframe', '', thumb);
+    f.src = s.file;
+    f.setAttribute('tabindex', '-1');
+    f.setAttribute('scrolling', 'no');
+    f.style.transform = 'scale(' + (tw / 412) + ')';
+    var meta = el('div', 'meta', c);
+    el('div', 't-title', meta).textContent = s.title;
+    if (!mini) {
+      el('div', 't-mod', meta).textContent = s.module;
+      el('div', 't-sub', meta).textContent = s.file.split('/').pop();
+    } else {
+      el('div', 't-sub', meta).textContent = s.id.replace(/_page$/, '').replace('camera_page_', '');
+    }
+    if (isStart) { el('div', 'badge-start', c).textContent = 'START'; }
+    if (s.tab) { el('div', 'badge-tab', c).textContent = 'TAB'; }
+    c.title = s.id + ' (' + (s.route || 'no route') + ')';
+    c.addEventListener('click', function () {
+      if (moved > 4) { return; }
+      window.open(new URL(s.file, location.href).href, '_blank');
+    });
+    c.addEventListener('mouseenter', function () { highlight(primaryId); });
+    c.addEventListener('mouseleave', function () { highlight(null); });
+    cards[s.id] = c;
+  }
+
+  function polyline(pts) {
+    return 'M' + pts.map(function (p) { return p.x + ',' + p.y; }).join(' L');
+  }
+
+  function drawEdges(svg, data, pos, rows, maxRight) {
+    var labels = [];
+    var specs = [];
+    var tabIdx = 0;
+
+    data.transitions.forEach(function (t) {
+      var a = pos[t.from], b = pos[t.to];
+      var spec = { t: t, a: a, b: b };
+      if (t.type === 'tab') { spec.kind = 'tab'; }
+      else if (a.row === b.row && b.idx === a.idx + 1) { spec.kind = 'straight'; }
+      else if (a.row === b.row) { spec.kind = 'skip'; }
+      else if (Math.abs(b.row - a.row) === 1) { spec.kind = b.row > a.row ? 'down' : 'up'; }
+      else { spec.kind = 'corridor'; spec.side = a.idx === 0 ? 'left' : 'right'; }
+      specs.push(spec);
+    });
+
+    ['left', 'right'].forEach(function (side) {
+      specs.filter(function (s) { return s.kind === 'corridor' && s.side === side; })
+        .sort(function (p, q) { return q.a.row - p.a.row; })
+        .forEach(function (s, i) {
+          s.cx = side === 'left' ? LEFT - 60 - i * 36 : maxRight + 40 + i * 36;
+        });
+    });
+
+    function lane(g) {
+      var y = rows[g].bottom + LANE0 + rows[g].lanes * LANE_STEP;
+      rows[g].lanes++;
+      return y;
+    }
+
+    specs.forEach(function (s) {
+      var t = s.t, a = s.a, b = s.b, pts, lx, ly;
+      if (s.kind === 'tab') {
+        var k = tabIdx++;
+        var y1 = a.y + 30 + (k % 4) * 14, y2 = b.y + 30 + ((k + 2) % 4) * 14;
+        var bx = a.x - 40 - k * 5;
+        s.d = 'M' + a.x + ',' + y1 + ' C' + bx + ',' + y1 + ' ' + bx + ',' + y2 + ' ' + b.x + ',' + y2;
+        lx = bx; ly = (y1 + y2) / 2;
+      } else if (s.kind === 'straight') {
+        var ys = a.y + MID_Y;
+        pts = [{ x: a.x + a.w, y: ys }, { x: b.x, y: ys }];
+        lx = (a.x + a.w + b.x) / 2; ly = ys - 8;
+      } else if (s.kind === 'skip') {
+        var lb = rows[a.row].bottom + 18;
+        pts = [{ x: a.x + ARROW_DX, y: a.y + a.h }, { x: a.x + ARROW_DX, y: lb }, { x: b.x + ARROW_DX, y: lb }, { x: b.x + ARROW_DX, y: b.y + b.h }];
+        lx = (a.x + b.x) / 2 + ARROW_DX; ly = lb - 6;
+      } else if (s.kind === 'down') {
+        var ld = lane(a.row);
+        pts = [{ x: a.x + ARROW_DX, y: a.y + a.h }, { x: a.x + ARROW_DX, y: ld }, { x: b.x + ARROW_DX, y: ld }, { x: b.x + ARROW_DX, y: b.y }];
+        lx = (a.x + b.x) / 2 + ARROW_DX; ly = ld - 6;
+      } else if (s.kind === 'up') {
+        var lu = lane(b.row);
+        pts = [{ x: a.x + ARROW_DX, y: a.y }, { x: a.x + ARROW_DX, y: lu }, { x: b.x + ARROW_DX, y: lu }, { x: b.x + ARROW_DX, y: b.y + b.h }];
+        lx = (a.x + b.x) / 2 + ARROW_DX; ly = lu - 6;
+      } else {
+        var lc = lane(b.row - 1);
+        var sx = s.side === 'left' ? a.x : a.x + a.w;
+        var sy = a.y + MID_Y;
+        pts = [{ x: sx, y: sy }, { x: s.cx, y: sy }, { x: s.cx, y: lc }, { x: b.x + ARROW_DX, y: lc }, { x: b.x + ARROW_DX, y: b.y }];
+        lx = (s.cx + b.x + ARROW_DX) / 2; ly = lc - 6;
+      }
+
+      var cls = 'edge ' + t.source + ' ' + t.type + (t.type === 'tab' ? ' tabedge' : '');
+      var g = sv('g', { 'class': cls }, svg);
+      sv('path', { d: s.d || polyline(pts), 'marker-end': 'url(#arrow-' + t.source + ')' }, g);
+      var label = t.trigger + (t.source === 'html' ? ' [HTML only]' : t.source === 'code' ? ' [code only]' : '');
+      var tx = sv('text', { x: lx, y: ly }, g);
+      tx.textContent = label;
+      if (t.type !== 'tab') { labels.push({ tx: tx, x: lx, y: ly, w: label.length * 6.4 }); }
+      sv('title', {}, g).textContent = t.from + ' -> ' + t.to + ' (' + t.type + ', ' + t.source + ')';
+      edgeEls.push({ g: g, from: t.from, to: t.to });
+    });
+
+    var placed = [];
+    labels.sort(function (p, q) { return p.y - q.y; }).forEach(function (l) {
+      var moving = true, guard = 0;
+      while (moving && guard++ < 60) {
+        moving = false;
+        for (var i = 0; i < placed.length; i++) {
+          var o = placed[i];
+          if (Math.abs(o.x - l.x) < (o.w + l.w) / 2 && Math.abs(o.y - l.y) < 15) { l.y = o.y + 15; moving = true; }
+        }
+      }
+      l.tx.setAttribute('y', l.y);
+      placed.push(l);
+    });
+  }
+
+  function highlight(id) {
+    var svg = document.getElementById('edges');
+    if (!svg) { return; }
+    if (id === null) {
+      svg.classList.remove('hovering');
+      edgeEls.forEach(function (e) { e.g.classList.remove('hl'); });
+      return;
+    }
+    svg.classList.add('hovering');
+    edgeEls.forEach(function (e) {
+      e.g.classList.toggle('hl', e.from === id || e.to === id);
+    });
+  }
+
+  function buildChips(data) {
+    var box = document.getElementById('chips');
+    var mods = [];
+    data.screens.forEach(function (s) { if (mods.indexOf(s.module) < 0) { mods.push(s.module); } });
+    mods.forEach(function (m) {
+      activeModules[m] = true;
+      var b = el('button', 'chip', box);
+      b.type = 'button';
+      b.style.setProperty('--chip', 'var(--flow-module-' + m + ')');
+      el('span', 'dot', b);
+      b.appendChild(document.createTextNode(m));
+      b.addEventListener('click', function () {
+        activeModules[m] = !activeModules[m];
+        b.classList.toggle('off', !activeModules[m]);
+        applyFilter();
+      });
+    });
+    var scr = {};
+    data.screens.forEach(function (s) { scr[s.id] = s; });
+    function applyFilter() {
+      Object.keys(cards).forEach(function (id) {
+        cards[id].classList.toggle('off', !activeModules[cards[id].dataset.module]);
+      });
+      edgeEls.forEach(function (e) {
+        var on = activeModules[scr[e.from].module] && activeModules[scr[e.to].module];
+        e.g.classList.toggle('off', !on);
+      });
+    }
+    document.getElementById('tab-edges').addEventListener('change', function (ev) {
+      document.getElementById('edges').classList.toggle('show-tab-edges', ev.target.checked);
+    });
+  }
+
+  function apply() {
+    document.getElementById('world').style.transform = 'translate(' + view.x + 'px,' + view.y + 'px) scale(' + view.k + ')';
+  }
+
+  function fit(w, h) {
+    var vp = document.getElementById('viewport');
+    var k = Math.min((vp.clientWidth - 40) / w, (vp.clientHeight - 40) / h);
+    view.k = Math.max(0.05, Math.min(1, k));
+    view.x = Math.max(20, (vp.clientWidth - w * view.k) / 2);
+    view.y = 20;
+    apply();
+    document.getElementById('fit').onclick = function () { fit(w, h); };
+  }
+
+  function wireView() {
+    var vp = document.getElementById('viewport');
+    var drag = null;
+    vp.addEventListener('pointerdown', function (e) {
+      if (e.button !== 0) { return; }
+      drag = { x: e.clientX, y: e.clientY, vx: view.x, vy: view.y };
+      moved = 0;
+    });
+    window.addEventListener('pointermove', function (e) {
+      if (!drag) { return; }
+      var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      moved = Math.max(moved, Math.sqrt(dx * dx + dy * dy));
+      if (moved > 4) {
+        vp.classList.add('dragging');
+        view.x = drag.vx + dx;
+        view.y = drag.vy + dy;
+        apply();
+      }
+    });
+    window.addEventListener('pointerup', function () {
+      drag = null;
+      vp.classList.remove('dragging');
+      setTimeout(function () { moved = 0; }, 0);
+    });
+    vp.addEventListener('wheel', function (e) {
+      e.preventDefault();
+      var r = vp.getBoundingClientRect();
+      var mx = e.clientX - r.left, my = e.clientY - r.top;
+      var f = e.deltaY < 0 ? 1.12 : 1 / 1.12;
+      var nk = Math.max(0.05, Math.min(3, view.k * f));
+      var real = nk / view.k;
+      view.x = mx - (mx - view.x) * real;
+      view.y = my - (my - view.y) * real;
+      view.k = nk;
+      apply();
+    }, { passive: false });
+  }
+})();
+</script>
+</body>
+</html>

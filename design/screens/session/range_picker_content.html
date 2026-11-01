@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>range_picker_content</title>
+<style>
+@font-face { font-family: "IBM Plex Sans"; font-weight: 400; src: url("../../../core/ui/src/commonMain/composeResources/font/ibm_plex_sans_regular.ttf") format("truetype"); }
+@font-face { font-family: "IBM Plex Sans"; font-weight: 500; src: url("../../../core/ui/src/commonMain/composeResources/font/ibm_plex_sans_medium.ttf") format("truetype"); }
+
+:root {
+  --tac-bg-panel: #111418;
+  --tac-bg-card: #181C22;
+  --tac-bg-elevated: #1E242C;
+  --tac-border: #2A3040;
+  --tac-accent: #D4A843;
+  --tac-red: #E53E3E;
+  --tac-text-primary: #F0F4F8;
+  --tac-text-secondary: #A0AEBF;
+  --tac-text-muted: #5A6A7E;
+
+  --dp-0: 0px;
+  --dp-1: 1px;
+  --dp-4: 4px;
+  --dp-8: 8px;
+  --dp-12: 12px;
+  --dp-14: 14px;
+  --dp-16: 16px;
+  --dp-20: 20px;
+  --dp-24: 24px;
+  --dp-56: 56px;
+
+  --sp-10: 10px;
+  --sp-11: 11px;
+  --sp-12: 12px;
+  --sp-13: 13px;
+  --sp-16: 16px;
+
+  --letter-spacing-em12: 0.12em;
+  --body-large-line-height: 24px;
+  --body-large-letter-spacing: 0.5px;
+
+  --font-plex: "IBM Plex Sans", monospace;
+}
+
+* { box-sizing: border-box; margin: var(--dp-0); padding: var(--dp-0); }
+
+html, body {
+  width: 412px;
+  height: 915px;
+  overflow: hidden;
+  background: var(--tac-bg-panel);
+}
+
+body {
+  position: relative;
+  font-family: var(--font-plex);
+  font-size: var(--sp-16);
+  line-height: var(--body-large-line-height);
+  letter-spacing: var(--body-large-letter-spacing);
+  font-weight: 400;
+  color: var(--tac-text-primary);
+}
+
+.t { display: block; white-space: nowrap; }
+
+.sheet {
+  height: 915px;
+  padding: var(--dp-0) var(--dp-20);
+  display: flex; flex-direction: column; gap: var(--dp-16);
+}
+
+.header { display: flex; justify-content: space-between; align-items: center; }
+.title { color: var(--tac-accent); font-size: var(--sp-11); font-weight: 500; letter-spacing: var(--letter-spacing-em12); }
+.close {
+  width: var(--dp-24); height: var(--dp-24);
+  background: var(--tac-bg-elevated); border-radius: var(--dp-4);
+  display: flex; align-items: center; justify-content: center;
+}
+.close .t { color: var(--tac-text-muted); font-size: var(--sp-12); }
+
+.search {
+  height: var(--dp-56);
+  background: var(--tac-bg-card);
+  box-shadow: inset 0 0 0 var(--dp-1) var(--tac-border);
+  border-radius: var(--dp-4);
+  padding: var(--dp-0) var(--dp-16);
+  display: flex; align-items: center;
+  color: var(--tac-text-muted); font-size: var(--sp-16);
+}
+
+.list { flex: 1; display: flex; flex-direction: column; gap: var(--dp-8); overflow: hidden; }
+
+.section-label { color: var(--tac-text-muted); font-size: var(--sp-10); letter-spacing: var(--letter-spacing-em12); }
+.info { color: var(--tac-text-secondary); font-size: var(--sp-13); }
+.link { color: var(--tac-accent); font-size: var(--sp-13); font-weight: 500; }
+.divider { height: var(--dp-1); background: var(--tac-border); flex: none; }
+
+.range-row {
+  background: var(--tac-bg-card);
+  box-shadow: inset 0 0 0 var(--dp-1) var(--tac-border);
+  border-radius: var(--dp-8);
+  padding: var(--dp-12) var(--dp-14);
+  display: flex; align-items: center; gap: var(--dp-12);
+}
+.range-name { flex: 1; color: var(--tac-text-primary); font-size: var(--sp-13); font-weight: 500; }
+
+.banner {
+  box-shadow: inset 0 0 0 var(--dp-1) var(--tac-red);
+  border-radius: var(--dp-8);
+  padding: var(--dp-8) var(--dp-14);
+  display: flex; align-items: center; gap: var(--dp-12);
+}
+.banner-text { flex: 1; color: var(--tac-text-secondary); font-size: var(--sp-12); }
+
+.manual {
+  padding-bottom: var(--dp-16);
+  display: flex; justify-content: space-between; align-items: center;
+}
+.manual-hint { color: var(--tac-text-muted); font-size: var(--sp-12); }
+</style>
+</head>
+<body>
+
+<div class="sheet">
+  <div class="header">
+    <span class="t title">Choose a range</span>
+    <div class="close"><span class="t">x</span></div>
+  </div>
+  <div class="search"><span class="t">Search range...</span></div>
+  <div class="list">
+    <span class="t section-label">RECENTLY USED</span>
+    <div class="range-row"><span class="t range-name">Strzelnica pod lasem</span></div>
+    <div class="divider"></div>
+    <span class="t section-label">NEARBY</span>
+    <div class="banner">
+      <span class="t banner-text">Couldn't refresh nearby ranges</span>
+      <span class="t link">Retry</span>
+    </div>
+    <div class="range-row"><span class="t range-name">Strzelnica LOK Łódź</span></div>
+    <div class="range-row"><span class="t range-name">Tor Wschód</span></div>
+  </div>
+  <div class="divider"></div>
+  <div class="manual">
+    <span class="t manual-hint">Don't see your range?</span>
+    <span class="t link">Add manually</span>
+  </div>
+</div>
+
+</body>
+</html>

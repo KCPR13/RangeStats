@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>session_summary_screen</title>
+<style>
+@font-face { font-family: "IBM Plex Sans"; font-weight: 400; src: url("../../../core/ui/src/commonMain/composeResources/font/ibm_plex_sans_regular.ttf") format("truetype"); }
+@font-face { font-family: "IBM Plex Sans"; font-weight: 500; src: url("../../../core/ui/src/commonMain/composeResources/font/ibm_plex_sans_medium.ttf") format("truetype"); }
+@font-face { font-family: "Oswald"; font-weight: 400; src: url("../../../core/ui/src/commonMain/composeResources/font/oswald_regular.ttf") format("truetype"); }
+@font-face { font-family: "Oswald"; font-weight: 600; src: url("../../../core/ui/src/commonMain/composeResources/font/oswald_semibold.ttf") format("truetype"); }
+@font-face { font-family: "Share Tech Mono"; font-weight: 400; src: url("../../../core/ui/src/commonMain/composeResources/font/share_tech_mono_regular.ttf") format("truetype"); }
+
+:root {
+  --tac-bg-deep: #0A0C0E;
+  --tac-bg-panel: #111418;
+  --tac-bg-card: #181C22;
+  --tac-border: #2A3040;
+  --tac-accent: #D4A843;
+  --tac-on-accent: #0A0C0E;
+  --tac-red: #E53E3E;
+  --tac-text-primary: #F0F4F8;
+  --tac-text-muted: #5A6A7E;
+
+  --dp-0: 0px;
+  --dp-1: 1px;
+  --dp-2: 2px;
+  --dp-4: 4px;
+  --dp-5: 5px;
+  --dp-8: 8px;
+  --dp-12: 12px;
+  --dp-14: 14px;
+  --dp-16: 16px;
+  --dp-18: 18px;
+  --dp-20: 20px;
+  --dp-24: 24px;
+  --dp-32: 32px;
+  --dp-56: 56px;
+
+  --sp-9: 9px;
+  --sp-10: 10px;
+  --sp-11: 11px;
+  --sp-13: 13px;
+  --sp-16: 16px;
+  --sp-18: 18px;
+  --sp-48: 48px;
+
+  --em-10: 0.10em;
+  --em-12: 0.12em;
+  --em-14: 0.14em;
+
+  --body-large-line-height: 24px;
+  --body-large-letter-spacing: 0.5px;
+  --label-large-line-height: 20px;
+  --label-large-letter-spacing: 0.1px;
+
+  --font-plex: "IBM Plex Sans", monospace;
+}
+
+* { box-sizing: border-box; margin: var(--dp-0); padding: var(--dp-0); }
+
+html, body {
+  width: 412px;
+  height: 915px;
+  overflow: hidden;
+  background: var(--tac-bg-deep);
+}
+
+body {
+  display: flex; flex-direction: column;
+  font-family: var(--font-plex);
+  font-size: var(--sp-16);
+  line-height: var(--body-large-line-height);
+  letter-spacing: var(--body-large-letter-spacing);
+  font-weight: 400;
+  color: var(--tac-text-primary);
+}
+
+.t { display: block; white-space: nowrap; }
+
+.header {
+  flex: none;
+  background: var(--tac-bg-panel);
+  padding: var(--dp-12) var(--dp-20);
+  display: flex; align-items: center; gap: var(--dp-12);
+}
+.back {
+  width: var(--dp-32); height: var(--dp-32); flex: none;
+  background: var(--tac-bg-card);
+  box-shadow: inset 0 0 0 var(--dp-1) var(--tac-border);
+  border-radius: var(--dp-4);
+  display: flex; align-items: center; justify-content: center;
+}
+.back .t { color: var(--tac-text-muted); font-size: var(--sp-18); }
+.header-title {
+  color: var(--tac-accent); font-size: var(--sp-11); font-weight: 500;
+  letter-spacing: var(--em-12);
+}
+.header-sub { color: var(--tac-text-muted); font-size: var(--sp-13); }
+
+.hero {
+  flex: none;
+  background: var(--tac-bg-card);
+  box-shadow: inset 0 0 0 var(--dp-1) var(--tac-border);
+  padding: var(--dp-16) var(--dp-0);
+  display: flex; flex-direction: column; align-items: center;
+}
+.hero-score {
+  color: var(--tac-accent); font-size: var(--sp-48); font-weight: 700;
+  line-height: normal;
+}
+.hero-label { color: var(--tac-text-muted); font-size: var(--sp-9); letter-spacing: var(--em-14); }
+.hero-meta { color: var(--tac-text-muted); font-size: var(--sp-10); margin-top: var(--dp-4); }
+
+.body {
+  flex: 1 1 0; min-height: var(--dp-0);
+  padding: var(--dp-16) var(--dp-20);
+  display: flex; flex-direction: column; gap: var(--dp-14);
+}
+
+.stats { display: flex; gap: var(--dp-8); }
+.stat {
+  flex: 1 1 0;
+  background: var(--tac-bg-card);
+  box-shadow: inset 0 0 0 var(--dp-1) var(--tac-border);
+  border-radius: var(--dp-8);
+  padding: var(--dp-8) var(--dp-0);
+  display: flex; flex-direction: column; align-items: center;
+}
+.stat-value { color: var(--tac-text-primary); font-size: var(--sp-16); font-weight: 500; line-height: normal; }
+.stat-label { color: var(--tac-text-muted); font-size: var(--sp-9); }
+
+.divider { height: var(--dp-1); background: var(--tac-border); flex: none; }
+
+.zones { display: flex; flex-direction: column; gap: var(--dp-14); }
+.zones-title { color: var(--tac-text-muted); font-size: var(--sp-10); letter-spacing: var(--em-12); }
+.zone-rows { display: flex; flex-direction: column; gap: var(--dp-5); }
+.zone-row { display: flex; align-items: center; gap: var(--dp-8); }
+.zone-label, .zone-count { color: var(--tac-text-muted); font-size: var(--sp-10); text-align: right; }
+.zone-label { width: var(--dp-18); flex: none; }
+.zone-count { width: var(--dp-24); flex: none; }
+.zone-track {
+  flex: 1 1 0; height: var(--dp-5);
+  background: var(--tac-border);
+  border-radius: var(--dp-2);
+}
+.zone-fill { height: var(--dp-5); background: var(--tac-accent); border-radius: var(--dp-2); }
+.zone-row.miss .zone-label, .zone-row.miss .zone-count { color: var(--tac-red); }
+.zone-row.miss .zone-fill { background: var(--tac-red); }
+
+.save {
+  flex: none;
+  height: var(--dp-56);
+  padding: var(--dp-12) var(--dp-24);
+  background: var(--tac-accent);
+  color: var(--tac-on-accent);
+  border-radius: var(--dp-8);
+  display: flex; align-items: center; justify-content: center;
+  font-size: var(--sp-18); font-weight: 500;
+  line-height: var(--label-large-line-height);
+  letter-spacing: var(--label-large-letter-spacing);
+}
+
+.share {
+  flex: none;
+  background: var(--tac-bg-card);
+  box-shadow: inset 0 0 0 var(--dp-1) var(--tac-border);
+  border-radius: var(--dp-8);
+  padding: var(--dp-12) var(--dp-0);
+  display: flex; justify-content: center;
+}
+.share .t { color: var(--tac-text-muted); font-size: var(--sp-11); letter-spacing: var(--em-10); }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="back"><span class="t">‹</span></div>
+  <div>
+    <span class="t header-title">Session summary</span>
+    <span class="t header-sub">Strzelnica Łódź · today</span>
+  </div>
+</div>
+
+<div class="hero">
+  <span class="t hero-score">89%</span>
+  <span class="t hero-label">Final score</span>
+  <span class="t hero-meta">9mm · 25m · 22 min</span>
+</div>
+
+<div class="body">
+  <div class="stats">
+    <div class="stat"><span class="t stat-value">3</span><span class="t stat-label">Targets</span></div>
+    <div class="stat"><span class="t stat-value">62</span><span class="t stat-label">Hits</span></div>
+    <div class="stat"><span class="t stat-value">8</span><span class="t stat-label">Misses</span></div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="zones">
+    <span class="t zones-title">Zone distribution</span>
+    <div class="zone-rows">
+      <div class="zone-row"><span class="t zone-label">X</span><div class="zone-track"><div class="zone-fill" style="width: 0%;"></div></div><span class="t zone-count">0</span></div>
+      <div class="zone-row"><span class="t zone-label">10</span><div class="zone-track"><div class="zone-fill" style="width: 100%;"></div></div><span class="t zone-count">18</span></div>
+      <div class="zone-row"><span class="t zone-label">9</span><div class="zone-track"><div class="zone-fill" style="width: 78%;"></div></div><span class="t zone-count">14</span></div>
+      <div class="zone-row"><span class="t zone-label">8</span><div class="zone-track"><div class="zone-fill" style="width: 56%;"></div></div><span class="t zone-count">10</span></div>
+      <div class="zone-row"><span class="t zone-label">7</span><div class="zone-track"><div class="zone-fill" style="width: 33%;"></div></div><span class="t zone-count">6</span></div>
+      <div class="zone-row"><span class="t zone-label">6</span><div class="zone-track"><div class="zone-fill" style="width: 22%;"></div></div><span class="t zone-count">4</span></div>
+      <div class="zone-row miss"><span class="t zone-label">✕</span><div class="zone-track"><div class="zone-fill" style="width: 44%;"></div></div><span class="t zone-count">8</span></div>
+    </div>
+  </div>
+
+  <div class="save">Save session</div>
+
+  <div class="share"><span class="t">Share result</span></div>
+</div>
+
+</body>
+</html>

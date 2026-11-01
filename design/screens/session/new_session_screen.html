@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>new_session_screen</title>
+<style>
+@font-face { font-family: "IBM Plex Sans"; font-weight: 400; src: url("../../../core/ui/src/commonMain/composeResources/font/ibm_plex_sans_regular.ttf") format("truetype"); }
+@font-face { font-family: "IBM Plex Sans"; font-weight: 500; src: url("../../../core/ui/src/commonMain/composeResources/font/ibm_plex_sans_medium.ttf") format("truetype"); }
+@font-face { font-family: "Oswald"; font-weight: 400; src: url("../../../core/ui/src/commonMain/composeResources/font/oswald_regular.ttf") format("truetype"); }
+@font-face { font-family: "Oswald"; font-weight: 600; src: url("../../../core/ui/src/commonMain/composeResources/font/oswald_semibold.ttf") format("truetype"); }
+@font-face { font-family: "Share Tech Mono"; font-weight: 400; src: url("../../../core/ui/src/commonMain/composeResources/font/share_tech_mono_regular.ttf") format("truetype"); }
+
+:root {
+  --tac-bg-deep: #0A0C0E;
+  --tac-bg-panel: #111418;
+  --tac-bg-card: #181C22;
+  --tac-bg-elevated: #1E242C;
+  --tac-border: #2A3040;
+  --tac-accent: #D4A843;
+  --tac-accent-dim: #8A6B28;
+  --tac-on-accent: #0A0C0E;
+  --tac-text-primary: #F0F4F8;
+  --tac-text-secondary: #A0AEBF;
+  --tac-text-muted: #5A6A7E;
+
+  --dp-0: 0px;
+  --dp-1: 1px;
+  --dp-2: 2px;
+  --dp-3: 3px;
+  --dp-4: 4px;
+  --dp-7: 7px;
+  --dp-8: 8px;
+  --dp-12: 12px;
+  --dp-14: 14px;
+  --dp-16: 16px;
+  --dp-24: 24px;
+  --dp-32: 32px;
+  --dp-38: 38px;
+  --dp-40: 40px;
+  --dp-56: 56px;
+  --dp-72: 72px;
+
+  --sp-9: 9px;
+  --sp-10: 10px;
+  --sp-11: 11px;
+  --sp-13: 13px;
+  --sp-14: 14px;
+  --sp-16: 16px;
+  --sp-18: 18px;
+  --sp-20: 20px;
+
+  --em-12: 0.12em;
+
+  --body-large-line-height: 24px;
+  --body-large-letter-spacing: 0.5px;
+  --label-large-line-height: 20px;
+  --label-large-letter-spacing: 0.1px;
+
+  --font-plex: "IBM Plex Sans", monospace;
+}
+
+* { box-sizing: border-box; margin: var(--dp-0); padding: var(--dp-0); }
+
+html, body {
+  width: 412px;
+  height: 915px;
+  overflow: hidden;
+  background: var(--tac-bg-deep);
+}
+
+body {
+  position: relative;
+  font-family: var(--font-plex);
+  font-size: var(--sp-16);
+  line-height: var(--body-large-line-height);
+  letter-spacing: var(--body-large-letter-spacing);
+  font-weight: 400;
+  color: var(--tac-text-primary);
+}
+
+.t { display: block; white-space: nowrap; }
+
+.header {
+  background: var(--tac-bg-panel);
+  display: flex; align-items: center;
+  gap: var(--dp-12);
+}
+.back {
+  width: var(--dp-32); height: var(--dp-32); flex: none;
+  background: var(--tac-bg-card);
+  box-shadow: inset 0 0 0 var(--dp-1) var(--tac-border);
+  border-radius: var(--dp-4);
+  display: flex; align-items: center; justify-content: center;
+}
+.back .t { color: var(--tac-text-muted); font-size: var(--sp-18); }
+.header-title {
+  color: var(--tac-accent); font-size: var(--sp-11); font-weight: 500;
+  letter-spacing: var(--em-12);
+}
+.header-subtitle { color: var(--tac-text-muted); font-size: var(--sp-13); }
+
+.content {
+  display: flex; flex-direction: column; gap: var(--dp-14);
+}
+
+.divider { height: var(--dp-1); background: var(--tac-border); flex: none; }
+
+.section { display: flex; flex-direction: column; gap: var(--dp-8); }
+.section-label {
+  color: var(--tac-text-muted); font-size: var(--sp-10);
+  letter-spacing: var(--em-12);
+}
+
+.location {
+  background: var(--tac-bg-card);
+  box-shadow: inset 0 0 0 var(--dp-1) var(--tac-border);
+  border-radius: var(--dp-4);
+  padding: var(--dp-16);
+}
+.location .t { color: var(--tac-text-primary); font-size: var(--sp-16); }
+
+.weapons { display: flex; flex-direction: column; gap: var(--dp-8); }
+.weapon-row {
+  display: flex; align-items: center; gap: var(--dp-12);
+  background: var(--tac-bg-card);
+  box-shadow: inset 0 0 0 var(--dp-1) var(--tac-border);
+  border-radius: var(--dp-8);
+  padding: var(--dp-12) var(--dp-14);
+}
+.weapon-icon-box {
+  width: var(--dp-38); height: var(--dp-38); flex: none;
+  background: var(--tac-bg-elevated);
+  border-radius: var(--dp-8);
+  display: flex; align-items: center; justify-content: center;
+}
+.weapon-icon-box svg { width: var(--dp-24); height: var(--dp-24); fill: var(--tac-text-muted); display: block; }
+.weapon-text { flex: 1 1 0; min-width: 0; }
+.weapon-name { color: var(--tac-text-muted); font-size: var(--sp-13); font-weight: 500; }
+.weapon-ammo { color: var(--tac-text-muted); font-size: var(--sp-10); }
+.weapon-tag {
+  background: var(--tac-bg-elevated);
+  border-radius: var(--dp-3);
+  padding: var(--dp-2) var(--dp-7);
+}
+.weapon-tag .t { color: var(--tac-text-muted); font-size: var(--sp-9); }
+.add-weapon { color: var(--tac-accent); font-size: var(--sp-10); }
+
+.stepper { display: flex; align-items: center; }
+.stepper-btn {
+  width: var(--dp-40); height: var(--dp-40); flex: none;
+  border-radius: 50%;
+  background: var(--tac-accent);
+  display: flex; align-items: center; justify-content: center;
+}
+.stepper-btn .t { color: var(--tac-on-accent); font-size: var(--sp-20); }
+.stepper-value {
+  width: var(--dp-72); text-align: center;
+  color: var(--tac-text-primary); font-size: var(--sp-16);
+}
+
+.chips { display: flex; gap: var(--dp-8); }
+.chip {
+  height: var(--dp-32);
+  padding: var(--dp-0) var(--dp-16);
+  border-radius: var(--dp-3);
+  background: var(--tac-bg-card);
+  box-shadow: inset 0 0 0 var(--dp-1) var(--tac-border);
+  display: flex; align-items: center;
+}
+.chip .t {
+  color: var(--tac-text-secondary);
+  font-size: var(--sp-14); font-weight: 500;
+  line-height: var(--label-large-line-height);
+  letter-spacing: var(--label-large-letter-spacing);
+}
+.chip.selected {
+  background: var(--tac-accent-dim);
+  box-shadow: inset 0 0 0 var(--dp-1) var(--tac-accent);
+}
+.chip.selected .t { color: var(--tac-on-accent); }
+
+.spacer { height: var(--dp-4); flex: none; }
+
+.btn {
+  width: 100%; height: var(--dp-56);
+  background: var(--tac-accent); color: var(--tac-on-accent);
+  border-radius: var(--dp-8);
+  padding: var(--dp-12) var(--dp-24);
+  display: flex; align-items: center; justify-content: center;
+}
+.btn .t {
+  font-size: var(--sp-18); font-weight: 500;
+  line-height: var(--label-large-line-height);
+  letter-spacing: var(--label-large-letter-spacing);
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="back"><span class="t">‹</span></div>
+  <div>
+    <span class="t header-title">New session</span>
+    <span class="t header-subtitle">Configure your training</span>
+  </div>
+</div>
+
+<div class="content">
+  <div class="section">
+    <span class="t section-label">Location</span>
+    <div class="location"><span class="t">Strzelnica Łódź</span></div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="section">
+    <span class="t section-label">Weapon</span>
+    <div class="weapons">
+      <div class="weapon-row">
+        <div class="weapon-icon-box">
+          <svg viewBox="0 0 512 512"><path d="M55.505 435.172h91.88v-16.518h-91.88zm265.317-173.437v-49.326l16.518-.795v66.639H218.618c2.158-5.162 4.316-11.356 6.442-16.518zM466.385 76.828l14.949 9.405h-14.949zm-387.136.114h15.486v9.291H79.249zm179.982 138.45c.207 9.374 2.468 21.442 10.592 32.458-9.952-2.065-22.712-14.03-30.61-22.444 1.353-3.407 2.602-6.504 3.697-9.219zm-134.558-63.088v-49.553h16.518v49.553zm66.071 0v-49.553h16.518v49.553zm-120.786 0v-49.553h38.198v49.553zm87.75 0v-49.553h16.519v49.553zM96.49 217.488c.413-12.389-14.608-33.335-30.899-33.335-20.977 0-11.593-8.104-1.331-15.33H486V187.9l-254.312 12.285c-4.976 11.625-22.712 56.976-36.39 92.149l4.779 10.324-9.477 1.858c-3.49 9.033-11.5 29.69-14.856 38.414l3.645 9.797-8.26 2.953c-12.388 32.313-17.55 46.456-17.55 46.456H53.44S26 393.216 26 385.216c-.124-43.99 69.292-131.74 70.49-167.728zM223.78 102.75H486v49.553H223.78z"/></svg>
+        </div>
+        <div class="weapon-text">
+          <span class="t weapon-name">Glock 17</span>
+          <span class="t weapon-ammo">9mm Luger</span>
+        </div>
+        <div class="weapon-tag"><span class="t">Pistol</span></div>
+      </div>
+      <div class="weapon-row">
+        <div class="weapon-icon-box">
+          <svg viewBox="0 0 512 512"><path d="m120.208 347.183-.536-.614a29.488 29.488 0 0 1-9.3 15.005c-8.499 7.433-64.983 53.788-79.985 66.084l-.107.093a4.203 4.203 0 0 0-.148 6.177l42.37 40.847a2.962 2.962 0 0 0 4.616-.773l54.548-100.26a34.351 34.351 0 0 1 5.278-7.245l.088-.077zm235.893-172.309-84.285 80.067-27.492-31.437 94.64-82.764 17.735 20.28a10.05 10.05 0 0 1-.598 13.854zM211.832 327.826a14.9 14.9 0 0 1-10.82 4.033c-.752-6.008-1.72-13.323-1.72-13.323l11.975-10.472 4.615 5.276c2.963 3.388 1.081 10-4.05 14.486zM348.95 117.009l5.101-4.461a2.587 2.587 0 0 1 3.65.244l5.73 6.552 5.958-5.21 8.514 9.735 63.7-55.707-1.293-1.48 34.58-30.242 8.26 9.444-34.582 30.242-1.328-1.52-63.7 55.708 2.903 3.32-14.847 12.984-23.311-26.656a2.587 2.587 0 0 1 .665-2.953zM173.312 387.886c2.137.931 29.807-5.621 31.044-6.703.454-.895-2.119-33.248-2.967-44.808a19.516 19.516 0 0 0 13.332-5.148c7.058-6.172 9.065-15.47 4.467-20.727l-4.614-5.276 2.648-2.316 3.473 3.972a3.88 3.88 0 0 0 6.143-.441l2.96-4.633 41.718 47.705 25.951-33.725-68.76-78.625-89.49 78.26-5.448-6.23a3.143 3.143 0 0 0-4.426-.287l-6.212 5.432a3.143 3.143 0 0 0-.297 4.434l28.514 32.605c20.536-17.186 25.617-5.462 27.508-1.944 1.89 3.518-6.47 38.045-5.535 38.465z"/></svg>
+        </div>
+        <div class="weapon-text">
+          <span class="t weapon-name">AR-15</span>
+          <span class="t weapon-ammo">.223 Remington</span>
+        </div>
+        <div class="weapon-tag"><span class="t">Rifle</span></div>
+      </div>
+      <span class="t add-weapon">Add a new weapon in settings →</span>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="section">
+    <span class="t section-label">Distance</span>
+    <div class="stepper">
+      <div class="stepper-btn"><span class="t">-</span></div>
+      <span class="t stepper-value">25 m</span>
+      <div class="stepper-btn"><span class="t">+</span></div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="section">
+    <span class="t section-label">Target type</span>
+    <div class="chips">
+      <div class="chip selected"><span class="t">ISSF round</span></div>
+      <div class="chip"><span class="t">Silhouette</span></div>
+      <div class="chip"><span class="t">Bullseye</span></div>
+    </div>
+  </div>
+
+  <div class="spacer"></div>
+
+  <div class="btn"><span class="t">Start session</span></div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ballistics_screen_empty</title>
+<meta name="viewport" content="width=412, initial-scale=1">
+<style>
+@font-face { font-family: "Oswald"; font-weight: 400; src: url("../../../core/ui/src/commonMain/composeResources/font/oswald_regular.ttf") format("truetype"); }
+@font-face { font-family: "Oswald"; font-weight: 600; src: url("../../../core/ui/src/commonMain/composeResources/font/oswald_semibold.ttf") format("truetype"); }
+@font-face { font-family: "IBM Plex Sans"; font-weight: 400; src: url("../../../core/ui/src/commonMain/composeResources/font/ibm_plex_sans_regular.ttf") format("truetype"); }
+@font-face { font-family: "IBM Plex Sans"; font-weight: 500; src: url("../../../core/ui/src/commonMain/composeResources/font/ibm_plex_sans_medium.ttf") format("truetype"); }
+@font-face { font-family: "Share Tech Mono"; font-weight: 400; src: url("../../../core/ui/src/commonMain/composeResources/font/share_tech_mono_regular.ttf") format("truetype"); }
+
+:root {
+  --tac-bg-deep: #0A0C0E;
+  --tac-bg-panel: #111418;
+  --tac-bg-card: #181C22;
+  --tac-bg-elevated: #1E242C;
+  --tac-border: #2A3040;
+  --tac-border-bright: #3D4A5C;
+  --tac-accent: #D4A843;
+  --tac-accent-dim: #8A6B28;
+  --tac-on-accent: #0A0C0E;
+  --tac-red: #E53E3E;
+  --tac-green: #38A169;
+  --tac-text-primary: #F0F4F8;
+  --tac-text-secondary: #A0AEBF;
+  --tac-text-muted: #5A6A7E;
+
+  --dp-0: 0px;
+  --dp-1: 1px;
+  --dp-4: 4px;
+  --dp-8: 8px;
+  --dp-12: 12px;
+  --dp-16: 16px;
+  --dp-24: 24px;
+  --dp-32: 32px;
+  --dp-48: 48px;
+  --dp-56: 56px;
+
+  --sp-10: 10px;
+  --sp-11: 11px;
+  --sp-12: 12px;
+  --sp-14: 14px;
+  --sp-16: 16px;
+  --sp-18: 18px;
+
+  --lh-12: 12px;
+  --lh-16: 16px;
+  --lh-20: 20px;
+  --lh-24: 24px;
+
+  --ls-em12: 0.12em;
+  --ls-0_1: 0.1px;
+  --ls-0_4: 0.4px;
+  --ls-0_5: 0.5px;
+  --ls-1: 1px;
+
+  --shape-extra-small: 3px;
+  --shape-small: 4px;
+  --shape-large: 8px;
+
+  --font-oswald: "Oswald", sans-serif;
+  --font-plex: "IBM Plex Sans", sans-serif;
+  --font-mono: "Share Tech Mono", monospace;
+
+  --nav-bar-height: 88px;
+  --nav-item-width: 84px;
+  --icon-size: 24px;
+  --nav-fab-top: 8px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  width: 412px;
+  height: 915px;
+  overflow: hidden;
+  background: var(--tac-bg-deep);
+}
+
+body {
+  position: relative;
+  font-family: var(--font-plex);
+  font-weight: 400;
+  font-size: var(--sp-16);
+  line-height: var(--lh-24);
+  letter-spacing: var(--ls-0_5);
+  color: var(--tac-text-primary);
+}
+
+.top-bar {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: var(--dp-24);
+  background: var(--tac-bg-panel);
+  color: var(--tac-accent);
+  font-size: var(--sp-11);
+  font-weight: 500;
+  line-height: var(--lh-24);
+  letter-spacing: var(--ls-em12);
+  white-space: nowrap;
+}
+
+.content {
+  position: absolute;
+  top: var(--dp-24);
+  left: 0; right: 0;
+  bottom: var(--nav-bar-height);
+  overflow: hidden;
+  background: var(--tac-bg-deep);
+  display: flex;
+  flex-direction: column;
+  gap: var(--dp-16);
+  padding-top: var(--dp-32);
+}
+
+.presets {
+  display: flex;
+  gap: var(--dp-8);
+  flex-shrink: 0;
+  width: 100%;
+}
+.chip {
+  flex: none;
+  height: var(--dp-32);
+  padding: 0 var(--dp-16);
+  display: flex;
+  align-items: center;
+  background: var(--tac-bg-card);
+  box-shadow: inset 0 0 0 var(--dp-1) var(--tac-border);
+  border-radius: var(--shape-extra-small);
+  color: var(--tac-text-secondary);
+  font-size: var(--sp-14);
+  font-weight: 500;
+  line-height: var(--lh-20);
+  letter-spacing: var(--ls-0_1);
+  white-space: nowrap;
+  font-kerning: none;
+}
+.chip.selected {
+  background: var(--tac-accent-dim);
+  box-shadow: inset 0 0 0 var(--dp-1) var(--tac-accent);
+  color: var(--tac-on-accent);
+}
+
+.inputs {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--dp-12);
+  padding: var(--dp-16);
+  background: var(--tac-bg-card);
+  box-shadow: inset 0 0 0 var(--dp-1) var(--tac-border);
+  border-radius: var(--shape-large);
+}
+
+.section-label {
+  font-family: var(--font-mono);
+  font-size: var(--sp-10);
+  line-height: var(--lh-12);
+  letter-spacing: var(--ls-1);
+  color: var(--tac-text-secondary);
+}
+
+.field {
+  position: relative;
+  padding-top: var(--dp-8);
+}
+.field.no-label { padding-top: var(--dp-0); }
+.field-box {
+  position: relative;
+  height: var(--dp-56);
+  padding: 0 var(--dp-16);
+  background: var(--tac-bg-card);
+  box-shadow: inset 0 0 0 var(--dp-1) var(--tac-border);
+  border-radius: var(--shape-small);
+  color: var(--tac-text-primary);
+  font-size: var(--sp-16);
+  line-height: var(--lh-24);
+  letter-spacing: var(--ls-0_5);
+  display: flex;
+  align-items: center;
+}
+.field-box.empty { color: var(--tac-text-muted); }
+.field-label {
+  position: absolute;
+  top: calc(var(--dp-8) * -1);
+  left: calc(var(--dp-16) - var(--dp-4));
+  padding: 0 var(--dp-4);
+  background: var(--tac-bg-card);
+  color: var(--tac-text-muted);
+  font-size: var(--sp-12);
+  line-height: var(--lh-16);
+  letter-spacing: var(--ls-0_4);
+  white-space: nowrap;
+}
+
+.bc {
+  display: flex;
+  flex-direction: column;
+  gap: var(--dp-4);
+}
+.bc-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: var(--dp-24);
+  color: var(--tac-text-muted);
+  font-size: var(--sp-12);
+  line-height: var(--lh-24);
+  letter-spacing: var(--ls-0_5);
+}
+.bc .field { padding-top: var(--dp-8); }
+
+.divider {
+  height: var(--dp-1);
+  background: var(--tac-border);
+}
+
+.btn {
+  flex: none;
+  width: 100%;
+  height: var(--dp-56);
+  padding: var(--dp-12) var(--dp-24);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--tac-bg-card);
+  color: var(--tac-border-bright);
+  border-radius: var(--shape-large);
+  font-size: var(--sp-18);
+  font-weight: 500;
+  line-height: var(--lh-20);
+  letter-spacing: var(--ls-0_1);
+}
+
+.bottom-nav {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: var(--nav-bar-height);
+  background: var(--tac-bg-panel);
+}
+.nav-item {
+  position: absolute;
+  top: 0;
+  width: var(--nav-item-width);
+  height: var(--nav-bar-height);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--tac-text-muted);
+}
+.nav-item.selected { color: var(--tac-accent); }
+.nav-item svg { width: var(--icon-size); height: var(--icon-size); fill: currentColor; display: block; }
+.fab {
+  position: absolute;
+  top: var(--nav-fab-top);
+  left: 50%;
+  margin-left: -24px;
+  width: var(--dp-48);
+  height: var(--dp-48);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--tac-accent);
+  color: var(--tac-on-accent);
+  border-radius: var(--shape-large);
+}
+</style>
+</head>
+<body>
+
+<div class="top-bar">BALLISTICS CALCULATOR</div>
+
+<div class="content">
+  <div class="presets">
+    <div class="chip">.223 Remington</div>
+    <div class="chip">5.56x45 NATO</div>
+    <div class="chip">6.5 Creedmoor</div>
+    <div class="chip">.308 Win</div>
+  </div>
+
+  <div class="inputs">
+    <div class="section-label">BULLET DATA</div>
+    <div class="field"><div class="field-box empty">Muzzle velocity (m/s)</div></div>
+    <div class="field"><div class="field-box empty">Bullet mass (gr)</div></div>
+    <div class="bc">
+      <div class="bc-row"><span>BC coefficient</span></div>
+      <div class="field"><div class="field-box empty">e.g. 0.475</div></div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="section-label">SHOT DATA</div>
+    <div class="field"><div class="field-box">100<span class="field-label">Zero range (m)</span></div></div>
+    <div class="field"><div class="field-box empty">Target distance (m)</div></div>
+    <div class="field"><div class="field-box">38<span class="field-label">Scope height over bore (mm)</span></div></div>
+  </div>
+
+  <div class="btn">CALCULATE</div>
+</div>
+
+<div class="bottom-nav">
+  <div class="nav-item" style="left: calc(var(--nav-item-width) * 0 - var(--dp-4));">
+    <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+  </div>
+  <div class="nav-item" style="left: calc(var(--nav-item-width) * 1 - var(--dp-4));">
+    <svg viewBox="0 0 24 24"><path d="M13 3c-4.97 0-9 4.03-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42C8.27 19.99 10.51 21 13 21c4.97 0 9-4.03 9-9s-4.03-9-9-9zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z"/></svg>
+  </div>
+  <div class="nav-item" style="left: calc(var(--nav-item-width) * 2 - var(--dp-4));">
+    <div class="fab">
+      <svg viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+    </div>
+  </div>
+  <div class="nav-item selected" style="left: calc(var(--nav-item-width) * 3 - var(--dp-4));">
+    <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5.97 4.06L14.09 6l1.41 1.41L16.91 6l1.06 1.06-1.41 1.41 1.41 1.41-1.06 1.06-1.41-1.4-1.41 1.41-1.06-1.06 1.41-1.41-1.41-1.42zm-6.78.66h5v1.5h-5v-1.5zM11.5 16h-2v2H8v-2H6v-1.5h2v-2h1.5v2h2V16zm6.5 1.25h-5v-1.5h5v1.5zm0-2.5h-5v-1.5h5v1.5z"/></svg>
+  </div>
+  <div class="nav-item" style="left: calc(var(--nav-item-width) * 4 - var(--dp-4));">
+    <svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
+  </div>
+</div>
+
+</body>
+</html>
