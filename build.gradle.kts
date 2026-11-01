@@ -12,7 +12,6 @@ plugins {
     alias(libs.plugins.kotlinxSerialization) apply false
     alias(libs.plugins.kmpLibrary) apply false
     alias(libs.plugins.kotlin.android) apply false
-    alias(libs.plugins.kotlinJvm) apply false
     alias(libs.plugins.android.lint) apply false
     alias(libs.plugins.ksp) apply false
     alias(libs.plugins.detekt) apply false
@@ -32,12 +31,6 @@ subprojects {
         buildUponDefaultConfig = true
         parallel = true
         config.setFrom(rootProject.file("config/detekt/detekt.yml"))
-    }
-
-    dependencies {
-        add("detektPlugins", project(":detekt-rules")) {
-            isTransitive = false
-        }
     }
 
     extensions.configure<KtlintExtension> {
