@@ -40,6 +40,8 @@ class NewSessionViewModel(
             NewSessionAction.IncrementDistance -> changeDistance(Constants.SESSION_DISTANCE_STEP)
             NewSessionAction.DecrementDistance -> changeDistance(-Constants.SESSION_DISTANCE_STEP)
             is NewSessionAction.TargetTypeSelected -> _uiModel.update { it.copy(targetType = action.type) }
+            NewSessionAction.OpenSettings ->
+                navigator.navigateTo(AppRoutes.Settings, NavOptions(launchSingleTop = true))
             NewSessionAction.StartSession -> startNewSession()
             NewSessionAction.Back -> navigator.back()
         }

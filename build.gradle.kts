@@ -66,3 +66,4 @@ subprojects {
         }
     }
 }
+apply(from = "design/screens/screen_flow_check.gradle.kts")

@@ -19,6 +19,8 @@ sealed class NewSessionAction {
         val type: TargetType,
     ) : NewSessionAction()
 
+    data object OpenSettings : NewSessionAction()
+
     data object StartSession : NewSessionAction()
 
     data object Back : NewSessionAction()

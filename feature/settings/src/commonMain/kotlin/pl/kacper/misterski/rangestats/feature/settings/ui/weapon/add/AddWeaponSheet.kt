@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -36,6 +37,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.tooling.preview.Preview
 import kotlinx.coroutines.flow.filter
 import org.jetbrains.compose.resources.stringResource
+import pl.kacper.misterski.rangestats.core.domain.enums.WeaponType
 import pl.kacper.misterski.rangestats.core.ui.component.TacButton
 import pl.kacper.misterski.rangestats.core.ui.component.TacChip
 import pl.kacper.misterski.rangestats.core.ui.component.TacTextField
@@ -44,6 +46,7 @@ import pl.kacper.misterski.rangestats.core.ui.theme.Dimen
 import pl.kacper.misterski.rangestats.core.ui.theme.FontSize
 import pl.kacper.misterski.rangestats.core.ui.theme.RangeStatsTheme
 import pl.kacper.misterski.rangestats.core.ui.theme.TacAccent
+import pl.kacper.misterski.rangestats.core.ui.theme.TacBgDeep
 import pl.kacper.misterski.rangestats.core.ui.theme.TacBgElevated
 import pl.kacper.misterski.rangestats.core.ui.theme.TacBgPanel
 import pl.kacper.misterski.rangestats.core.ui.theme.TacTextMuted
@@ -86,90 +89,103 @@ fun AddWeaponSheet(
                 }
         }
 
-        Column(
-            modifier = Modifier.padding(horizontal = Dimen.dp20, vertical = Dimen.dp16),
-            verticalArrangement = Arrangement.spacedBy(Dimen.dp16),
+        AddWeaponSheetContent(
+            state = state,
+            onAction = onAction,
+            focusRequester = focusRequester,
+            onNameDone = {
+                focusManager.clearFocus()
+                keyboardController?.hide()
+            },
+        )
+    }
+}
+
+@Composable
+private fun AddWeaponSheetContent(
+    state: AddWeaponUiModel,
+    onAction: (AddWeaponAction) -> Unit,
+    focusRequester: FocusRequester,
+    onNameDone: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Column(
+        modifier = modifier.padding(horizontal = Dimen.dp20, vertical = Dimen.dp16),
+        verticalArrangement = Arrangement.spacedBy(Dimen.dp16),
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
         ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
+            Text(
+                text = stringResource(Res.string.add_weapon_title),
+                color = TacAccent,
+                fontSize = FontSize.sp11,
+                fontWeight = FontWeight.Medium,
+            )
+            Box(
+                modifier =
+                    Modifier
+                        .size(Dimen.dp24)
+                        .background(TacBgElevated, RoundedCornerShape(Dimen.dp4))
+                        .clickable(onClick = { onAction(AddWeaponAction.Dismiss) }),
+                contentAlignment = Alignment.Center,
             ) {
                 Text(
-                    text = stringResource(Res.string.add_weapon_title),
-                    color = TacAccent,
-                    fontSize = FontSize.sp11,
-                    fontWeight = FontWeight.Medium,
+                    text = stringResource(pl.kacper.misterski.rangestats.core.ui.Res.string.core_x),
+                    color = TacTextMuted,
+                    fontSize = FontSize.sp12,
                 )
-                Box(
-                    modifier =
-                        Modifier
-                            .size(Dimen.dp24)
-                            .background(TacBgElevated, RoundedCornerShape(Dimen.dp4))
-                            .clickable(onClick = { onAction(AddWeaponAction.Dismiss) }),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Text(
-                        text = stringResource(pl.kacper.misterski.rangestats.core.ui.Res.string.core_x),
-                        color = TacTextMuted,
-                        fontSize = FontSize.sp12,
+            }
+        }
+
+        Column(verticalArrangement = Arrangement.spacedBy(Dimen.dp7)) {
+            FieldLabel(text = stringResource(Res.string.add_weapon_name_label))
+            TacTextField(
+                value = state.name,
+                onValueChange = { onAction(AddWeaponAction.NameChanged(it)) },
+                modifier = Modifier.focusRequester(focusRequester),
+                placeholder = stringResource(Res.string.add_weapon_name_placeholder),
+                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+                keyboardActions = KeyboardActions(onDone = { onNameDone() }),
+            )
+        }
+
+        Column(verticalArrangement = Arrangement.spacedBy(Dimen.dp7)) {
+            FieldLabel(text = stringResource(Res.string.add_weapon_type_label))
+            LazyRow(horizontalArrangement = Arrangement.spacedBy(Dimen.dp7)) {
+                items(state.weaponTypeOptions) { option ->
+                    TacChip(
+                        label = option.label,
+                        selected = option.selected,
+                        onClick = { onAction(AddWeaponAction.TypeSelected(option.type)) },
                     )
                 }
             }
-
-            Column(verticalArrangement = Arrangement.spacedBy(Dimen.dp7)) {
-                FieldLabel(text = stringResource(Res.string.add_weapon_name_label))
-                TacTextField(
-                    value = state.name,
-                    onValueChange = { onAction(AddWeaponAction.NameChanged(it)) },
-                    modifier = Modifier.focusRequester(focusRequester),
-                    placeholder = stringResource(Res.string.add_weapon_name_placeholder),
-                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
-                    keyboardActions =
-                        KeyboardActions(
-                            onDone = {
-                                focusManager.clearFocus()
-                                keyboardController?.hide()
-                            },
-                        ),
-                )
-            }
-
-            Column(verticalArrangement = Arrangement.spacedBy(Dimen.dp7)) {
-                FieldLabel(text = stringResource(Res.string.add_weapon_type_label))
-                LazyRow(horizontalArrangement = Arrangement.spacedBy(Dimen.dp7)) {
-                    items(state.weaponTypeOptions) { option ->
-                        TacChip(
-                            label = option.label,
-                            selected = option.selected,
-                            onClick = { onAction(AddWeaponAction.TypeSelected(option.type)) },
-                        )
-                    }
-                }
-            }
-
-            Column(verticalArrangement = Arrangement.spacedBy(Dimen.dp7)) {
-                FieldLabel(text = stringResource(state.ammoLabelRes))
-                LazyRow(horizontalArrangement = Arrangement.spacedBy(Dimen.dp7)) {
-                    items(state.ammoOptions) { option ->
-                        TacChip(
-                            label = option.label,
-                            selected = option.selected,
-                            onClick = { onAction(AddWeaponAction.AmmoSelected(option)) },
-                        )
-                    }
-                }
-            }
-
-            TacButton(
-                text = stringResource(Res.string.add_weapon_save),
-                onClick = { onAction(AddWeaponAction.Save) },
-                enabled = state.name.isNotBlank() && !state.isSaving,
-                modifier = Modifier.fillMaxWidth(),
-            )
-
-            Spacer(Modifier.height(Dimen.dp16))
         }
+
+        Column(verticalArrangement = Arrangement.spacedBy(Dimen.dp7)) {
+            FieldLabel(text = stringResource(state.ammoLabelRes))
+            LazyRow(horizontalArrangement = Arrangement.spacedBy(Dimen.dp7)) {
+                items(state.ammoOptions) { option ->
+                    TacChip(
+                        label = option.label,
+                        selected = option.selected,
+                        onClick = { onAction(AddWeaponAction.AmmoSelected(option)) },
+                    )
+                }
+            }
+        }
+
+        TacButton(
+            text = stringResource(Res.string.add_weapon_save),
+            onClick = { onAction(AddWeaponAction.Save) },
+            enabled = state.name.isNotBlank() && !state.isSaving,
+            modifier = Modifier.fillMaxWidth(),
+        )
+
+        Spacer(Modifier.height(Dimen.dp16))
     }
 }
 
@@ -186,25 +202,25 @@ private fun FieldLabel(text: String) {
 @Composable
 private fun AddWeaponSheetContentPreview() {
     RangeStatsTheme {
-        Column(
-            modifier =
-                Modifier
-                    .background(TacBgPanel)
-                    .padding(Dimen.dp20),
-            verticalArrangement = Arrangement.spacedBy(Dimen.dp16),
-        ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-            ) {
-                Text(
-                    "NOWA BROŃ",
-                    color = TacAccent,
-                    fontSize = FontSize.sp11,
-                    fontWeight = FontWeight.Medium,
-                )
-            }
-            TacTextField(value = "Glock 19", onValueChange = {}, label = "Nazwa własna")
+        Box(modifier = Modifier.fillMaxSize().background(TacBgDeep)) {
+            AddWeaponSheetContent(
+                state =
+                    AddWeaponUiModel(
+                        name = "Glock 19",
+                        selectedType = WeaponType.PISTOL,
+                        weaponTypeOptions =
+                            listOf(
+                                AddWeaponUiModel.WeaponTypeOptionUiModel(WeaponType.PISTOL, "Pistol", selected = true),
+                                AddWeaponUiModel.WeaponTypeOptionUiModel(WeaponType.REVOLVER, "Revolver"),
+                                AddWeaponUiModel.WeaponTypeOptionUiModel(WeaponType.SHOTGUN, "Shotgun"),
+                                AddWeaponUiModel.WeaponTypeOptionUiModel(WeaponType.RIFLE, "Rifle"),
+                            ),
+                    ),
+                onAction = {},
+                focusRequester = remember { FocusRequester() },
+                onNameDone = {},
+                modifier = Modifier.fillMaxWidth().background(TacBgPanel),
+            )
         }
     }
 }
