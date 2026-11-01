@@ -42,3 +42,9 @@ complexity:
     thresholdInFiles: 12
     thresholdInClasses: 12
     excludes: *testSourceSets
+
+rangestats:
+  active: true
+  NoUiToDataImport:
+    active: true
+    excludes: *testSourceSets

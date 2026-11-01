@@ -5,10 +5,6 @@ gets lost — to be reviewed and possibly moved to `docs/BUG_BACKLOG.md` later.
 
 ## Architecture
 
-- Custom Detekt rules module enforcing layer separation (`NoUiToDataImport`: `ui/` must not
-  import `data/`). The rule is referenced in `CLAUDE.md` and the code-reviewer agent but does not
-  exist — `config/detekt/detekt.yml` has no custom rules. Candidate task for the `architect` agent.
-
 ## UI/UX
 
 ## Backlog+
