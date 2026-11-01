@@ -1,14 +1,7 @@
 # IDEAS.md
 
-Loose ideas and notes not yet assigned to any phase in `IMPLEMENTATION_ORDER.md` or to a
-specific task. Write things down here so nothing gets lost — to be reviewed and possibly
-moved elsewhere later.
-
-## Testing
-
-- Consider [TestBalloon](https://github.com/infix-de/testBalloon) as a test framework
-  (alternative/complement to the current `testAndroidHostTest`/JUnit) for the existing
-  implementation.
+Loose ideas and notes not yet assigned to a specific task. Write things down here so nothing
+gets lost — to be reviewed and possibly moved to `docs/BUG_BACKLOG.md` later.
 
 ## Architecture
 
