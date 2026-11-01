@@ -8,16 +8,21 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeContentPadding
+import androidx.compose.foundation.layout.safeContent
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -144,7 +149,9 @@ private fun NewSessionHeader(onBack: () -> Unit) {
             Modifier
                 .fillMaxWidth()
                 .background(TacBgPanel)
-                .safeContentPadding(),
+                .windowInsetsPadding(
+                    WindowInsets.safeContent.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal),
+                ).padding(vertical = Dimen.dp12),
         horizontalArrangement = Arrangement.spacedBy(Dimen.dp12),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -163,9 +170,10 @@ private fun NewSessionHeader(onBack: () -> Unit) {
             Text(
                 text = stringResource(Res.string.new_session_title),
                 color = TacAccent,
-                fontSize = FontSize.sp11,
-                fontWeight = FontWeight.Medium,
-                letterSpacing = LetterSpacing.em12,
+                fontFamily = MaterialTheme.typography.titleLarge.fontFamily,
+                fontSize = FontSize.sp18,
+                fontWeight = FontWeight.SemiBold,
+                letterSpacing = LetterSpacing.em10,
             )
             Text(
                 text = stringResource(Res.string.new_session_subtitle),

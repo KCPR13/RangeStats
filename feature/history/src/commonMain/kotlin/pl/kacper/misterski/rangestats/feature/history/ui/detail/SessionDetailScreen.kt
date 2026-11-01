@@ -18,6 +18,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -112,9 +113,10 @@ private fun DetailHeader(
             Text(
                 text = stringResource(Res.string.detail_title),
                 color = TacAccent,
-                fontSize = FontSize.sp11,
-                fontWeight = FontWeight.Medium,
-                letterSpacing = LetterSpacing.em12,
+                fontFamily = MaterialTheme.typography.titleLarge.fontFamily,
+                fontSize = FontSize.sp18,
+                fontWeight = FontWeight.SemiBold,
+                letterSpacing = LetterSpacing.em10,
             )
             Text(
                 text = state.dateLabel,

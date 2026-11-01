@@ -6,6 +6,8 @@
 <style>
 @font-face { font-family: "IBM Plex Sans"; font-weight: 400; src: url("../../../core/ui/src/commonMain/composeResources/font/ibm_plex_sans_regular.ttf") format("truetype"); }
 @font-face { font-family: "IBM Plex Sans"; font-weight: 500; src: url("../../../core/ui/src/commonMain/composeResources/font/ibm_plex_sans_medium.ttf") format("truetype"); }
+@font-face { font-family: "Oswald"; font-weight: 400; src: url("../../../core/ui/src/commonMain/composeResources/font/oswald_regular.ttf") format("truetype"); }
+@font-face { font-family: "Oswald"; font-weight: 600; src: url("../../../core/ui/src/commonMain/composeResources/font/oswald_semibold.ttf") format("truetype"); }
 
 :root {
   --tac-bg-deep: #0A0C0E;
@@ -20,6 +22,7 @@
 
   --dp-0: 0px;
   --dp-1: 1px;
+  --dp-3: 3px;
   --dp-2: 2px;
   --dp-4: 4px;
   --dp-8: 8px;
@@ -32,12 +35,14 @@
   --sp-11: 11px;
   --sp-13: 13px;
   --sp-16: 16px;
+  --sp-18: 18px;
 
-  --em-12: 0.12em;
+  --em-10: 0.10em;
 
   --body-large-line-height: 24px;
   --body-large-letter-spacing: 0.5px;
 
+  --font-oswald: "Oswald", sans-serif;
   --font-plex: "IBM Plex Sans", monospace;
 
   --nav-bar-height: 88px;
@@ -70,15 +75,18 @@ body {
 .header {
   position: absolute; top: 0; left: 0; right: 0;
   background: var(--tac-bg-panel);
+  padding: var(--dp-12) var(--dp-0);
+  display: flex; align-items: center;
 }
 .header-title {
-  color: var(--tac-accent); font-size: var(--sp-11); font-weight: 500;
-  letter-spacing: var(--em-12);
+  color: var(--tac-accent); font-family: var(--font-oswald);
+  font-size: var(--sp-18); font-weight: 600;
+  letter-spacing: var(--em-10); line-height: normal;
 }
 
 .list {
-  position: absolute; top: var(--dp-24); left: 0; right: 0;
-  padding: calc(var(--dp-24) + var(--dp-16)) var(--dp-16) var(--dp-16);
+  position: absolute; top: calc(var(--dp-48) + var(--dp-3)); left: 0; right: 0;
+  padding: var(--dp-16) var(--dp-16) var(--dp-16);
   display: flex; flex-direction: column; gap: var(--dp-8);
 }
 

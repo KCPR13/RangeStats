@@ -19,6 +19,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -180,9 +181,10 @@ private fun ActiveSessionHeader(
             Text(
                 text = stringResource(Res.string.active_session_title),
                 color = TacAccent,
-                fontSize = FontSize.sp11,
-                fontWeight = FontWeight.Medium,
-                letterSpacing = LetterSpacing.em12,
+                fontFamily = MaterialTheme.typography.titleLarge.fontFamily,
+                fontSize = FontSize.sp18,
+                fontWeight = FontWeight.SemiBold,
+                letterSpacing = LetterSpacing.em10,
             )
             Text(
                 text =

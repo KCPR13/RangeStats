@@ -49,6 +49,7 @@
   --sp-18: 18px;
   --sp-20: 20px;
 
+  --em-10: 0.10em;
   --em-12: 0.12em;
 
   --body-large-line-height: 24px;
@@ -56,6 +57,7 @@
   --label-large-line-height: 20px;
   --label-large-letter-spacing: 0.1px;
 
+  --font-oswald: "Oswald", sans-serif;
   --font-plex: "IBM Plex Sans", monospace;
 }
 
@@ -82,6 +84,7 @@ body {
 
 .header {
   background: var(--tac-bg-panel);
+  padding: var(--dp-12) var(--dp-0);
   display: flex; align-items: center;
   gap: var(--dp-12);
 }
@@ -94,8 +97,9 @@ body {
 }
 .back .t { color: var(--tac-text-muted); font-size: var(--sp-18); }
 .header-title {
-  color: var(--tac-accent); font-size: var(--sp-11); font-weight: 500;
-  letter-spacing: var(--em-12);
+  color: var(--tac-accent); font-family: var(--font-oswald);
+  font-size: var(--sp-18); font-weight: 600;
+  letter-spacing: var(--em-10); line-height: normal;
 }
 .header-subtitle { color: var(--tac-text-muted); font-size: var(--sp-13); }
 

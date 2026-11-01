@@ -29,6 +29,7 @@
 
   --dp-0: 0px;
   --dp-1: 1px;
+  --dp-3: 3px;
   --dp-4: 4px;
   --dp-8: 8px;
   --dp-12: 12px;
@@ -50,6 +51,7 @@
   --lh-20: 20px;
   --lh-24: 24px;
 
+  --ls-em10: 0.10em;
   --ls-em12: 0.12em;
   --ls-0_1: 0.1px;
   --ls-0_4: 0.4px;
@@ -92,19 +94,22 @@ body {
 .top-bar {
   position: absolute;
   top: 0; left: 0; right: 0;
-  height: var(--dp-24);
+  padding: var(--dp-12) var(--dp-0);
+  display: flex;
+  align-items: center;
   background: var(--tac-bg-panel);
   color: var(--tac-accent);
-  font-size: var(--sp-11);
-  font-weight: 500;
-  line-height: var(--lh-24);
-  letter-spacing: var(--ls-em12);
+  font-family: var(--font-oswald);
+  font-size: var(--sp-18);
+  font-weight: 600;
+  line-height: normal;
+  letter-spacing: var(--ls-em10);
   white-space: nowrap;
 }
 
 .content {
   position: absolute;
-  top: var(--dp-24);
+  top: calc(var(--dp-48) + var(--dp-3));
   left: 0; right: 0;
   bottom: var(--nav-bar-height);
   overflow: hidden;

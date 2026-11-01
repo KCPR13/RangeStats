@@ -24,6 +24,7 @@
 
   --dp-0: 0px;
   --dp-1: 1px;
+  --dp-3: 3px;
   --dp-4: 4px;
   --shift-stat-value: -0.5px;
   --shift-score-label: 3px;
@@ -42,6 +43,7 @@
   --sp-12: 12px;
   --sp-13: 13px;
   --sp-16: 16px;
+  --sp-18: 18px;
   --sp-20: 20px;
   --sp-24: 24px;
 
@@ -51,6 +53,7 @@
   --body-large-line-height: 24px;
   --body-large-letter-spacing: 0.5px;
 
+  --font-oswald: "Oswald", sans-serif;
   --font-plex: "IBM Plex Sans", monospace;
 
   --measured-stat-card-height: 83px;
@@ -85,13 +88,14 @@ body {
 
 .header {
   position: absolute; top: 0; left: 0; right: 0;
-  height: var(--dp-48);
+  padding: var(--dp-12) var(--dp-0);
   background: var(--tac-bg-panel);
   display: flex; justify-content: space-between; align-items: center;
 }
 .header-title {
-  color: var(--tac-accent); font-size: var(--sp-11); font-weight: 500;
-  letter-spacing: var(--em-12);
+  color: var(--tac-accent); font-family: var(--font-oswald);
+  font-size: var(--sp-18); font-weight: 600;
+  letter-spacing: var(--em-10); line-height: normal;
 }
 .header-subtitle { color: var(--tac-text-muted); font-size: var(--sp-13); }
 .logo {
@@ -104,7 +108,7 @@ body {
 .logo .t { color: var(--tac-accent); font-size: var(--sp-13); font-weight: 500; }
 
 .content {
-  position: absolute; top: var(--dp-48); left: 0; right: 0;
+  position: absolute; top: calc(var(--dp-48) + var(--dp-3) + var(--dp-24)); left: 0; right: 0;
   padding-top: var(--dp-16);
   display: flex; flex-direction: column; gap: var(--dp-14);
 }
