@@ -19,7 +19,7 @@ data class AddWeaponUiModel(
 
     data class WeaponTypeOptionUiModel(
         val type: WeaponType,
-        val label: String,
+        val labelRes: StringResource,
         val selected: Boolean = false,
     )
 }

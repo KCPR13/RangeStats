@@ -3,6 +3,11 @@ package pl.kacper.misterski.rangestats.feature.settings.ui.weapon.add
 import pl.kacper.misterski.rangestats.core.domain.enums.Caliber
 import pl.kacper.misterski.rangestats.core.domain.enums.ShotgunGauge
 import pl.kacper.misterski.rangestats.core.domain.enums.WeaponType
+import rangestats.feature.settings.generated.resources.Res
+import rangestats.feature.settings.generated.resources.weapon_badge_pistol
+import rangestats.feature.settings.generated.resources.weapon_badge_revolver
+import rangestats.feature.settings.generated.resources.weapon_badge_rifle
+import rangestats.feature.settings.generated.resources.weapon_badge_shotgun
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
@@ -36,6 +41,33 @@ class AddWeaponUiMapperTest {
         // Then
         assertTrue(options.any { it.key == Caliber.LUGER_9MM.name })
         assertTrue(options.any { it.key == Caliber.LR_22.name })
+    }
+
+    @Test
+    fun `weaponTypeOptionsUiModel maps each type to its badge label resource`() {
+        // Given / When
+        val options = weaponTypeOptionsUiModel(WeaponType.PISTOL)
+
+        // Then
+        assertEquals(
+            listOf(
+                WeaponType.PISTOL to Res.string.weapon_badge_pistol,
+                WeaponType.REVOLVER to Res.string.weapon_badge_revolver,
+                WeaponType.SHOTGUN to Res.string.weapon_badge_shotgun,
+                WeaponType.RIFLE to Res.string.weapon_badge_rifle,
+            ),
+            options.map { it.type to it.labelRes },
+        )
+    }
+
+    @Test
+    fun `weaponTypeOptionsUiModel selects only the given type`() {
+        // Given / When
+        val options = weaponTypeOptionsUiModel(WeaponType.SHOTGUN)
+
+        // Then
+        assertEquals(listOf(WeaponType.SHOTGUN), options.filter { it.selected }.map { it.type })
+        assertEquals(WeaponType.entries.size, options.size)
     }
 
     @Test

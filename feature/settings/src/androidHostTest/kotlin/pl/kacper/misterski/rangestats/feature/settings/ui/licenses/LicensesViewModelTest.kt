@@ -6,9 +6,6 @@ import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
-import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
-import org.robolectric.annotation.Config
 import pl.kacper.misterski.rangestats.core.testing.fake.FakeLogger
 import pl.kacper.misterski.rangestats.core.testing.fake.FakeNavigator
 import pl.kacper.misterski.rangestats.core.testing.testDispatcher
@@ -21,8 +18,6 @@ import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
 @OptIn(ExperimentalCoroutinesApi::class)
-@RunWith(RobolectricTestRunner::class)
-@Config(sdk = [35])
 class LicensesViewModelTest {
     @BeforeTest
     fun setUp() {

@@ -1,7 +1,6 @@
 package pl.kacper.misterski.rangestats.feature.settings.ui.settings
 
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.getString
 import pl.kacper.misterski.rangestats.core.domain.Constants
 import pl.kacper.misterski.rangestats.core.domain.converter.UnitConverter
 import pl.kacper.misterski.rangestats.core.domain.enums.UnitSystem
@@ -22,9 +21,9 @@ fun UserProfile.toDistanceDisplayUiModel(unitConverter: UnitConverter): Settings
         unitSuffix = units.toDistanceUnitSuffixRes(),
     )
 
-suspend fun unitOptionsUiModel(selected: UnitSystem): List<TacSegmentedToggleOptionUiModel> =
+fun unitOptionsUiModel(selected: UnitSystem): List<TacSegmentedToggleOptionUiModel> =
     UnitSystem.entries.map { unit ->
-        TacSegmentedToggleOptionUiModel(label = getString(unit.toLabelRes()), selected = unit == selected)
+        TacSegmentedToggleOptionUiModel(labelRes = unit.toLabelRes(), selected = unit == selected)
     }
 
 private fun UnitSystem.toLabelRes(): StringResource =

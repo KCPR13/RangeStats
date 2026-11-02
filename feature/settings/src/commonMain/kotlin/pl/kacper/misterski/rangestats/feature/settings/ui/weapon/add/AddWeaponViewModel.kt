@@ -40,10 +40,8 @@ class AddWeaponViewModel(
     }
 
     private fun loadWeaponTypeOptions(selected: WeaponType) {
-        viewModelScope.launch {
-            val options = weaponTypeOptionsUiModel(selected)
-            _uiModel.update { it.copy(weaponTypeOptions = options) }
-        }
+        val options = weaponTypeOptionsUiModel(selected)
+        _uiModel.update { it.copy(weaponTypeOptions = options) }
     }
 
     private fun onTypeSelected(type: WeaponType) {

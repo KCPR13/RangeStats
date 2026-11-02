@@ -157,11 +157,11 @@ class SettingsViewModel(
         val units = UnitSystem.entries.getOrNull(index) ?: return
         val updatedProfile = _uiModel.value.profile.copy(units = units)
         val updatedDisplay = updatedProfile.toDistanceDisplayUiModel(unitConverter)
+        val unitOptions = unitOptionsUiModel(units)
+        _uiModel.update {
+            it.copy(profile = updatedProfile, distanceDisplay = updatedDisplay, unitOptions = unitOptions)
+        }
         viewModelScope.launch {
-            val unitOptions = unitOptionsUiModel(units)
-            _uiModel.update {
-                it.copy(profile = updatedProfile, distanceDisplay = updatedDisplay, unitOptions = unitOptions)
-            }
             updateUserProfileUseCase(updatedProfile)
                 .catch { throwable -> logger.e(TAG, "updateUnits", throwable) }
                 .collect()

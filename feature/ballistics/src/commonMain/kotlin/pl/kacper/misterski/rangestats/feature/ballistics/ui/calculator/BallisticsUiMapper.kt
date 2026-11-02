@@ -1,7 +1,6 @@
 package pl.kacper.misterski.rangestats.feature.ballistics.ui.calculator
 
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.getString
 import pl.kacper.misterski.rangestats.core.ui.component.toggle.TacSegmentedToggleOptionUiModel
 import pl.kacper.misterski.rangestats.feature.ballistics.domain.exceptions.InvalidBallisticsInputException
 import pl.kacper.misterski.rangestats.feature.ballistics.domain.model.BallisticsResult
@@ -30,9 +29,9 @@ fun InvalidBallisticsInputException.toMessageRes(): StringResource =
         InvalidBallisticsInputException.InvalidTargetDistance -> Res.string.ballistics_error_invalid_distance
     }
 
-suspend fun bcModelOptionsUiModel(selected: BcModel): List<TacSegmentedToggleOptionUiModel> =
+fun bcModelOptionsUiModel(selected: BcModel): List<TacSegmentedToggleOptionUiModel> =
     BcModel.entries.map { model ->
-        TacSegmentedToggleOptionUiModel(label = getString(model.toLabelRes()), selected = model == selected)
+        TacSegmentedToggleOptionUiModel(labelRes = model.toLabelRes(), selected = model == selected)
     }
 
 private fun BcModel.toLabelRes(): StringResource =

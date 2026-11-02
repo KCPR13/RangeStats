@@ -2,14 +2,10 @@ package pl.kacper.misterski.rangestats.feature.settings.ui.settings
 
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
-import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
-import org.robolectric.annotation.Config
 import pl.kacper.misterski.rangestats.core.domain.converter.UnitConverter
 import pl.kacper.misterski.rangestats.core.domain.enums.UnitSystem
 import pl.kacper.misterski.rangestats.core.domain.models.UserProfile
@@ -19,11 +15,15 @@ import pl.kacper.misterski.rangestats.core.testing.fake.FakeLogger
 import pl.kacper.misterski.rangestats.core.testing.fake.FakeNavigator
 import pl.kacper.misterski.rangestats.core.testing.fake.FakeWeaponRepository
 import pl.kacper.misterski.rangestats.core.testing.testDispatcher
+import pl.kacper.misterski.rangestats.core.ui.component.toggle.TacSegmentedToggleOptionUiModel
 import pl.kacper.misterski.rangestats.feature.settings.domain.usecase.FakeAppInfoRepository
 import pl.kacper.misterski.rangestats.feature.settings.domain.usecase.FakeProfileRepository
 import pl.kacper.misterski.rangestats.feature.settings.domain.usecase.FetchSettingsDataUseCase
 import pl.kacper.misterski.rangestats.feature.settings.domain.usecase.UpdateUserProfileUseCase
 import pl.kacper.misterski.rangestats.feature.settings.ui.WeaponAddedNotifier
+import rangestats.feature.settings.generated.resources.Res
+import rangestats.feature.settings.generated.resources.settings_imperial
+import rangestats.feature.settings.generated.resources.settings_metric
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
@@ -32,12 +32,9 @@ import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
 @OptIn(ExperimentalCoroutinesApi::class)
-@RunWith(RobolectricTestRunner::class)
-@Config(sdk = [35])
 class SettingsViewModelTest {
     @BeforeTest
     fun setUp() {
-        runBlocking { unitOptionsUiModel(UnitSystem.METRIC) }
         Dispatchers.setMain(UnconfinedTestDispatcher())
     }
 
@@ -163,6 +160,45 @@ class SettingsViewModelTest {
             vm.onAction(SettingsAction.OnStart)
 
             assertEquals("1.0 (1)", vm.uiModel.value.appVersionLabel)
+        }
+
+    @Test
+    fun `should expose unit options with metric selected after on start`() =
+        runTest {
+            // Given
+            val vm = viewModel(UserProfile("U", UnitSystem.METRIC, 25))
+
+            // When
+            vm.onAction(SettingsAction.OnStart)
+
+            // Then
+            assertEquals(
+                listOf(
+                    TacSegmentedToggleOptionUiModel(Res.string.settings_metric, true),
+                    TacSegmentedToggleOptionUiModel(Res.string.settings_imperial, false),
+                ),
+                vm.uiModel.value.unitOptions,
+            )
+        }
+
+    @Test
+    fun `should move unit option selection when unit system changes`() =
+        runTest {
+            // Given
+            val vm = viewModel(UserProfile("U", UnitSystem.METRIC, 25))
+            vm.onAction(SettingsAction.OnStart)
+
+            // When
+            vm.onAction(SettingsAction.UnitSystemChanged(UnitSystem.IMPERIAL.ordinal))
+
+            // Then
+            assertEquals(
+                listOf(
+                    TacSegmentedToggleOptionUiModel(Res.string.settings_metric, false),
+                    TacSegmentedToggleOptionUiModel(Res.string.settings_imperial, true),
+                ),
+                vm.uiModel.value.unitOptions,
+            )
         }
 
     @Test

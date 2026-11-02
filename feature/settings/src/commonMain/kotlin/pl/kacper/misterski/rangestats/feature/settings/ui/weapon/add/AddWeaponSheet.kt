@@ -56,6 +56,10 @@ import rangestats.feature.settings.generated.resources.add_weapon_name_placehold
 import rangestats.feature.settings.generated.resources.add_weapon_save
 import rangestats.feature.settings.generated.resources.add_weapon_title
 import rangestats.feature.settings.generated.resources.add_weapon_type_label
+import rangestats.feature.settings.generated.resources.weapon_badge_pistol
+import rangestats.feature.settings.generated.resources.weapon_badge_revolver
+import rangestats.feature.settings.generated.resources.weapon_badge_rifle
+import rangestats.feature.settings.generated.resources.weapon_badge_shotgun
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -157,7 +161,7 @@ private fun AddWeaponSheetContent(
             LazyRow(horizontalArrangement = Arrangement.spacedBy(Dimen.dp7)) {
                 items(state.weaponTypeOptions) { option ->
                     TacChip(
-                        label = option.label,
+                        label = stringResource(option.labelRes),
                         selected = option.selected,
                         onClick = { onAction(AddWeaponAction.TypeSelected(option.type)) },
                     )
@@ -210,10 +214,23 @@ private fun AddWeaponSheetContentPreview() {
                         selectedType = WeaponType.PISTOL,
                         weaponTypeOptions =
                             listOf(
-                                AddWeaponUiModel.WeaponTypeOptionUiModel(WeaponType.PISTOL, "Pistol", selected = true),
-                                AddWeaponUiModel.WeaponTypeOptionUiModel(WeaponType.REVOLVER, "Revolver"),
-                                AddWeaponUiModel.WeaponTypeOptionUiModel(WeaponType.SHOTGUN, "Shotgun"),
-                                AddWeaponUiModel.WeaponTypeOptionUiModel(WeaponType.RIFLE, "Rifle"),
+                                AddWeaponUiModel.WeaponTypeOptionUiModel(
+                                    WeaponType.PISTOL,
+                                    Res.string.weapon_badge_pistol,
+                                    selected = true,
+                                ),
+                                AddWeaponUiModel.WeaponTypeOptionUiModel(
+                                    WeaponType.REVOLVER,
+                                    Res.string.weapon_badge_revolver,
+                                ),
+                                AddWeaponUiModel.WeaponTypeOptionUiModel(
+                                    WeaponType.SHOTGUN,
+                                    Res.string.weapon_badge_shotgun,
+                                ),
+                                AddWeaponUiModel.WeaponTypeOptionUiModel(
+                                    WeaponType.RIFLE,
+                                    Res.string.weapon_badge_rifle,
+                                ),
                             ),
                     ),
                 onAction = {},

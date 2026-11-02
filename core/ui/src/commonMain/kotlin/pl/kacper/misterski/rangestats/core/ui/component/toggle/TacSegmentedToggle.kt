@@ -13,6 +13,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
+import org.jetbrains.compose.resources.stringResource
+import pl.kacper.misterski.rangestats.core.ui.Res
+import pl.kacper.misterski.rangestats.core.ui.core_unit_suffix_meters
+import pl.kacper.misterski.rangestats.core.ui.core_unit_suffix_yards
 import pl.kacper.misterski.rangestats.core.ui.theme.Dimen
 import pl.kacper.misterski.rangestats.core.ui.theme.FontSize
 import pl.kacper.misterski.rangestats.core.ui.theme.PrecisionTrackShapes
@@ -21,6 +25,8 @@ import pl.kacper.misterski.rangestats.core.ui.theme.TacAccent
 import pl.kacper.misterski.rangestats.core.ui.theme.TacBgElevated
 import pl.kacper.misterski.rangestats.core.ui.theme.TacOnAccent
 import pl.kacper.misterski.rangestats.core.ui.theme.TacTextMuted
+import pl.kacper.misterski.rangestats.core.ui.weapon_pistol
+import pl.kacper.misterski.rangestats.core.ui.weapon_revolver
 
 @Composable
 fun TacSegmentedToggle(
@@ -37,7 +43,7 @@ fun TacSegmentedToggle(
     ) {
         options.forEachIndexed { index, option ->
             TacSegmentedToggleOption(
-                label = option.label,
+                label = stringResource(option.labelRes),
                 selected = option.selected,
                 onClick = { onSelect(index) },
                 modifier = if (fullWidth) Modifier.weight(1f) else Modifier,
@@ -78,8 +84,8 @@ private fun TacSegmentedToggleCompactPreview() {
         TacSegmentedToggle(
             options =
                 listOf(
-                    TacSegmentedToggleOptionUiModel(label = "G1", selected = true),
-                    TacSegmentedToggleOptionUiModel(label = "G7", selected = false),
+                    TacSegmentedToggleOptionUiModel(labelRes = Res.string.core_unit_suffix_meters, selected = true),
+                    TacSegmentedToggleOptionUiModel(labelRes = Res.string.core_unit_suffix_yards, selected = false),
                 ),
             onSelect = {},
         )
@@ -93,8 +99,8 @@ private fun TacSegmentedToggleFullWidthPreview() {
         TacSegmentedToggle(
             options =
                 listOf(
-                    TacSegmentedToggleOptionUiModel(label = "Metric", selected = true),
-                    TacSegmentedToggleOptionUiModel(label = "Imperial", selected = false),
+                    TacSegmentedToggleOptionUiModel(labelRes = Res.string.weapon_pistol, selected = true),
+                    TacSegmentedToggleOptionUiModel(labelRes = Res.string.weapon_revolver, selected = false),
                 ),
             onSelect = {},
             fullWidth = true,

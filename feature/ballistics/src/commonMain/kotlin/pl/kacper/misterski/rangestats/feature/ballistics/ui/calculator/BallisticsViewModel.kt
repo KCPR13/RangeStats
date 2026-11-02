@@ -110,7 +110,7 @@ class BallisticsViewModel(
         }
     }
 
-    private suspend fun applyPresets(presets: List<CaliberPreset>) {
+    private fun applyPresets(presets: List<CaliberPreset>) {
         domainPresets = presets
         val bcModelOptions = bcModelOptionsUiModel(_uiModel.value.bcModel)
         _uiModel.update {
@@ -121,29 +121,25 @@ class BallisticsViewModel(
     private fun selectPreset(name: String) {
         val preset = domainPresets.find { it.displayLabel == name } ?: return
         selectedPresetName = name
-        viewModelScope.launch {
-            val bcModelOptions = bcModelOptionsUiModel(BcModel.G1)
-            _uiModel.update {
-                it.copy(
-                    presets = domainPresets.toPresetItems(name),
-                    muzzleVelocity = preset.muzzleVelocityMs.toInt().toString(),
-                    bulletMass = preset.bulletMassGrains.toInt().toString(),
-                    ballisticCoefficient = "%.3f".format(preset.ballisticCoefficient),
-                    bcModel = BcModel.G1,
-                    bcModelOptions = bcModelOptions,
-                    result = null,
-                    showEmptyFieldsError = false,
-                )
-            }
+        val bcModelOptions = bcModelOptionsUiModel(BcModel.G1)
+        _uiModel.update {
+            it.copy(
+                presets = domainPresets.toPresetItems(name),
+                muzzleVelocity = preset.muzzleVelocityMs.toInt().toString(),
+                bulletMass = preset.bulletMassGrains.toInt().toString(),
+                ballisticCoefficient = "%.3f".format(preset.ballisticCoefficient),
+                bcModel = BcModel.G1,
+                bcModelOptions = bcModelOptions,
+                result = null,
+                showEmptyFieldsError = false,
+            )
         }
     }
 
     private fun selectBcModel(index: Int) {
         val model = BcModel.entries.getOrNull(index) ?: return
-        viewModelScope.launch {
-            val bcModelOptions = bcModelOptionsUiModel(model)
-            _uiModel.update { it.copy(bcModel = model, bcModelOptions = bcModelOptions, result = null) }
-        }
+        val bcModelOptions = bcModelOptionsUiModel(model)
+        _uiModel.update { it.copy(bcModel = model, bcModelOptions = bcModelOptions, result = null) }
     }
 
     private fun calculate() {
