@@ -1,5 +1,6 @@
 import io.gitlab.arturbosch.detekt.Detekt
 import io.gitlab.arturbosch.detekt.extensions.DetektExtension
+import kotlinx.kover.gradle.plugin.dsl.KoverProjectExtension
 import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
 import org.jlleitschuh.gradle.ktlint.KtlintExtension
 
@@ -21,6 +22,33 @@ plugins {
     alias(libs.plugins.aboutlibraries) apply false
     alias(libs.plugins.googleServices) apply false
     alias(libs.plugins.firebaseCrashlytics) apply false
+    alias(libs.plugins.kover)
+}
+
+dependencies {
+    subprojects.forEach { kover(it) }
+}
+
+allprojects {
+    apply(plugin = "org.jetbrains.kotlinx.kover")
+
+    extensions.configure<KoverProjectExtension> {
+        reports {
+            filters {
+                excludes {
+                    classes(
+                        "*.generated.resources.*",
+                        "*_Impl",
+                        "*_Impl$*",
+                        "*ComposableSingletons*",
+                        "*.AppDatabaseConstructor",
+                        "*.AppDatabaseConstructor$*",
+                        "pl.kacper.misterski.rangestats.core.testing.*",
+                    )
+                }
+            }
+        }
+    }
 }
 
 subprojects {

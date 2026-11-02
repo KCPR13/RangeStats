@@ -38,6 +38,7 @@ aboutLibraries = "15.3.0"
 firebaseBom = "35.1.0"
 googleServices = "4.5.0"
 firebaseCrashlyticsGradle = "3.0.8"
+kover = "0.9.11"
 
 [libraries]
 kotlin-test = { module = "org.jetbrains.kotlin:kotlin-test", version.ref = "kotlin" }
@@ -154,4 +155,5 @@ roborazzi = { id = "io.github.takahirom.roborazzi", version.ref = "roborazzi" }
 aboutlibraries = { id = "com.mikepenz.aboutlibraries.plugin", version.ref = "aboutLibraries" }
 googleServices = { id = "com.google.gms.google-services", version.ref = "googleServices" }
 firebaseCrashlytics = { id = "com.google.firebase.crashlytics", version.ref = "firebaseCrashlyticsGradle" }
+kover = { id = "org.jetbrains.kotlinx.kover", version.ref = "kover" }
 
