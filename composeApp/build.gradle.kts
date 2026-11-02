@@ -87,4 +87,15 @@ roborazzi {
 
 tasks.withType<Test>().configureEach {
     systemProperty("screens.outputDir", screensOutputDir.asFile.absolutePath)
+    systemProperty("repo.rootDir", rootProject.layout.projectDirectory.asFile.absolutePath)
+    inputs
+        .files(
+            listOf("core", "feature", "composeApp").map { dir ->
+                fileTree(rootProject.layout.projectDirectory.dir(dir)) {
+                    include("**/src/commonMain/composeResources/values*/strings.xml")
+                    exclude("**/build/**")
+                }
+            },
+        ).withPropertyName("stringsXmlFiles")
+        .withPathSensitivity(PathSensitivity.RELATIVE)
 }
