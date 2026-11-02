@@ -14,12 +14,12 @@ class BallisticsInputValidator {
         scopeHeight: String,
         bcModel: BcModel,
     ): BallisticsInput? {
-        val v0 = muzzleVelocity.toDoubleOrNull()?.takeIf { it > 0.0 } ?: return null
-        val mass = bulletMass.toDoubleOrNull()?.takeIf { it > 0.0 } ?: return null
-        val bc = ballisticCoefficient.toDoubleOrNull()?.takeIf { it > 0.0 } ?: return null
+        val v0 = muzzleVelocity.toDecimalOrNull()?.takeIf { it > 0.0 } ?: return null
+        val mass = bulletMass.toDecimalOrNull()?.takeIf { it > 0.0 } ?: return null
+        val bc = ballisticCoefficient.toDecimalOrNull()?.takeIf { it > 0.0 } ?: return null
         val zero = zeroRange.toIntOrNull()?.takeIf { it > 0 } ?: return null
         val distance = targetDistance.toIntOrNull()?.takeIf { it > 0 } ?: return null
-        val scope = scopeHeight.toDoubleOrNull()?.takeIf { it > 0.0 } ?: return null
+        val scope = scopeHeight.toDecimalOrNull()?.takeIf { it > 0.0 } ?: return null
 
         return BallisticsInput(
             muzzleVelocityMs = v0,
@@ -31,4 +31,6 @@ class BallisticsInputValidator {
             bcModel = bcModel,
         )
     }
+
+    private fun String.toDecimalOrNull(): Double? = replace(',', '.').toDoubleOrNull()
 }

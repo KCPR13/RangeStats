@@ -20,10 +20,15 @@ import pl.kacper.misterski.rangestats.feature.ballistics.domain.validator.Ballis
 import rangestats.feature.ballistics.generated.resources.Res
 import rangestats.feature.ballistics.generated.resources.ballistics_bc_model_g1
 import rangestats.feature.ballistics.generated.resources.ballistics_bc_model_g7
+import java.util.Locale
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertNotNull
+import kotlin.test.assertNull
+import kotlin.test.assertTrue
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class BallisticsViewModelTest {
@@ -146,5 +151,54 @@ class BallisticsViewModelTest {
             // Then
             assertEquals(BcModel.G7, vm.uiModel.value.bcModel)
             assertEquals(bcOptions(g1Selected = false), vm.uiModel.value.bcModelOptions)
+        }
+
+    @Test
+    fun `should show decimal comma in bc field when preset is selected under pl-PL locale`() =
+        runTest {
+            // Given
+            val originalLocale = Locale.getDefault()
+            Locale.setDefault(Locale.forLanguageTag("pl-PL"))
+            try {
+                val vm = viewModel()
+                vm.onAction(BallisticsAction.OnStart)
+
+                // When
+                vm.onAction(BallisticsAction.SelectPreset("6.5 Creedmoor"))
+
+                // Then
+                assertEquals("0,610", vm.uiModel.value.ballisticCoefficient)
+            } finally {
+                Locale.setDefault(originalLocale)
+            }
+        }
+
+    @Test
+    fun `should calculate without validation error when preset is selected under pl-PL locale`() =
+        runTest {
+            // Given
+            val originalLocale = Locale.getDefault()
+            Locale.setDefault(Locale.forLanguageTag("pl-PL"))
+            try {
+                val vm = viewModel()
+                vm.onAction(BallisticsAction.OnStart)
+                vm.onAction(BallisticsAction.SelectPreset("6.5 Creedmoor"))
+                vm.onAction(BallisticsAction.UpdateZeroRange("100"))
+                vm.onAction(BallisticsAction.UpdateTargetDistance("300"))
+                vm.onAction(BallisticsAction.UpdateScopeHeight("38"))
+
+                // When
+                vm.onAction(BallisticsAction.Calculate)
+
+                // Then
+                val state = vm.uiModel.value
+                val context = "bc='${state.ballisticCoefficient}' showEmptyFieldsError=${state.showEmptyFieldsError}"
+                assertNotNull(state.result, "result is null; $context")
+                assertFalse(state.showEmptyFieldsError, "validation error shown; $context")
+                assertNull(state.calculationErrorRes, "calculation error; $context")
+                assertTrue(state.isCalculateEnabled, "calculate disabled; $context")
+            } finally {
+                Locale.setDefault(originalLocale)
+            }
         }
 }

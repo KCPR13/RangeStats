@@ -77,4 +77,67 @@ class BallisticsInputValidatorTest {
         // Given / When / Then
         assertNull(validate(scopeHeight = "-38"))
     }
+
+    @Test
+    fun `decimal comma in ballistic coefficient returns parsed input`() {
+        // Given / When
+        val result = validate(ballisticCoefficient = "0,475")
+
+        // Then
+        assertEquals(0.475, result?.ballisticCoefficient)
+    }
+
+    @Test
+    fun `decimal comma in muzzle velocity returns parsed input`() {
+        // Given / When
+        val result = validate(muzzleVelocity = "800,5")
+
+        // Then
+        assertEquals(800.5, result?.muzzleVelocityMs)
+    }
+
+    @Test
+    fun `decimal comma in bullet mass returns parsed input`() {
+        // Given / When
+        val result = validate(bulletMass = "175,5")
+
+        // Then
+        assertEquals(175.5, result?.bulletMassGrains)
+    }
+
+    @Test
+    fun `decimal comma in scope height returns parsed input`() {
+        // Given / When
+        val result = validate(scopeHeight = "38,5")
+
+        // Then
+        assertEquals(38.5, result?.scopeHeightMm)
+    }
+
+    @Test
+    fun `two commas in decimal field returns null`() {
+        // Given / When / Then
+        assertNull(validate(ballisticCoefficient = "1,2,3"))
+    }
+
+    @Test
+    fun `dot followed by comma in decimal field returns null`() {
+        // Given / When / Then
+        assertNull(validate(ballisticCoefficient = "1.2,3"))
+    }
+
+    @Test
+    fun `lone comma in decimal field returns null`() {
+        // Given / When / Then
+        assertNull(validate(ballisticCoefficient = ","))
+    }
+
+    @Test
+    fun `comma with three digits in decimal field is read as decimal comma`() {
+        // Given / When
+        val result = validate(ballisticCoefficient = "1,000")
+
+        // Then
+        assertEquals(1.0, result?.ballisticCoefficient)
+    }
 }
