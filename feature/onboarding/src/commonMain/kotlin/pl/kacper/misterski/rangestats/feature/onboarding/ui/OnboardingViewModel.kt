@@ -10,8 +10,10 @@ import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import pl.kacper.misterski.rangestats.core.domain.converter.UnitConverter
 import pl.kacper.misterski.rangestats.core.domain.enums.AppPermission
 import pl.kacper.misterski.rangestats.core.domain.enums.PermissionStatus
+import pl.kacper.misterski.rangestats.core.domain.enums.UnitSystem
 import pl.kacper.misterski.rangestats.core.domain.models.UserProfile
 import pl.kacper.misterski.rangestats.core.domain.usecase.CheckPermissionStatusUseCase
 import pl.kacper.misterski.rangestats.core.domain.usecase.GetWeaponsUseCase
@@ -25,6 +27,7 @@ class OnboardingViewModel(
     private val completeOnboardingUseCase: CompleteOnboardingUseCase,
     private val checkPermissionStatusUseCase: CheckPermissionStatusUseCase,
     private val getWeaponsUseCase: GetWeaponsUseCase,
+    private val unitConverter: UnitConverter,
     private val navigator: Navigator,
     private val logger: Logger,
 ) : ViewModel() {
@@ -37,9 +40,9 @@ class OnboardingViewModel(
             is OnboardingAction.Skip -> complete()
             is OnboardingAction.Complete -> complete()
             is OnboardingAction.UpdateDisplayName -> _uiModel.update { it.copy(displayName = action.name) }
-            is OnboardingAction.SelectUnitSystem -> _uiModel.update { it.copy(unitSystem = action.system) }
-            OnboardingAction.DecrementDistance -> decrementDistance()
-            OnboardingAction.IncrementDistance -> incrementDistance()
+            is OnboardingAction.SelectUnitSystem -> selectUnitSystem(action.system)
+            OnboardingAction.DecrementDistance -> stepDistance(-DISTANCE_STEP)
+            OnboardingAction.IncrementDistance -> stepDistance(DISTANCE_STEP)
             OnboardingAction.AddNewWeapon -> navigator.navigateTo(AppRoutes.AddWeapon)
             is OnboardingAction.CameraPermissionResult -> handleCameraResult(action.status)
             is OnboardingAction.LocationPermissionResult -> handleLocationResult()
@@ -68,20 +71,25 @@ class OnboardingViewModel(
         advancePage()
     }
 
-    private fun incrementDistance() {
-        val current = _uiModel.value
-        val newDistance =
-            (current.defaultDistanceMeters + DISTANCE_STEP_IN_METERS)
-                .coerceIn(current.minDistance, current.maxDistance)
-        _uiModel.update { it.copy(defaultDistanceMeters = newDistance, distanceLabel = "$newDistance m") }
+    private fun selectUnitSystem(system: UnitSystem) {
+        _uiModel.update {
+            it.copy(
+                unitSystem = system,
+                distanceDisplay = system.toDistanceDisplayUiModel(it.defaultDistanceMeters, unitConverter),
+            )
+        }
     }
 
-    private fun decrementDistance() {
-        val current = _uiModel.value
-        val newDistance =
-            (current.defaultDistanceMeters - DISTANCE_STEP_IN_METERS)
-                .coerceIn(current.minDistance, current.maxDistance)
-        _uiModel.update { it.copy(defaultDistanceMeters = newDistance, distanceLabel = "$newDistance m") }
+    private fun stepDistance(step: Int) {
+        _uiModel.update {
+            val display = it.distanceDisplay
+            val newDisplayValue = (display.value + step).coerceIn(display.min, display.max)
+            val newMeters = unitConverter.toMeters(newDisplayValue, it.unitSystem)
+            it.copy(
+                defaultDistanceMeters = newMeters,
+                distanceDisplay = it.unitSystem.toDistanceDisplayUiModel(newMeters, unitConverter),
+            )
+        }
     }
 
     private fun advancePage() {
@@ -154,6 +162,6 @@ class OnboardingViewModel(
 
     private companion object {
         const val TAG = "OnboardingViewModel"
-        const val DISTANCE_STEP_IN_METERS = 5
+        const val DISTANCE_STEP = 5
     }
 }

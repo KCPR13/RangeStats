@@ -1,6 +1,7 @@
 package pl.kacper.misterski.rangestats.core.domain.di
 
 import org.koin.dsl.module
+import pl.kacper.misterski.rangestats.core.domain.converter.UnitConverter
 import pl.kacper.misterski.rangestats.core.domain.usecase.AddWeaponUseCase
 import pl.kacper.misterski.rangestats.core.domain.usecase.CheckPermissionStatusUseCase
 import pl.kacper.misterski.rangestats.core.domain.usecase.DeleteWeaponUseCase
@@ -14,4 +15,5 @@ val useCaseModule =
         factory { AddWeaponUseCase(get(), get(ioDispatcherQualifier)) }
         factory { DeleteWeaponUseCase(get(), get(ioDispatcherQualifier)) }
         factory { CheckPermissionStatusUseCase(get()) }
+        single { UnitConverter() }
     }

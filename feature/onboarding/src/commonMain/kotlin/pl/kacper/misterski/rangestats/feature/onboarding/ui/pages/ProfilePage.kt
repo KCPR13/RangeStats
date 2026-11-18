@@ -26,6 +26,7 @@ import org.jetbrains.compose.resources.stringResource
 import pl.kacper.misterski.rangestats.core.domain.enums.UnitSystem
 import pl.kacper.misterski.rangestats.core.ui.component.TacButton
 import pl.kacper.misterski.rangestats.core.ui.component.TacStepper
+import pl.kacper.misterski.rangestats.core.ui.core_placeholder_distance
 import pl.kacper.misterski.rangestats.core.ui.theme.Dimen
 import pl.kacper.misterski.rangestats.core.ui.theme.FontSize
 import pl.kacper.misterski.rangestats.core.ui.theme.PrecisionTrackShapes
@@ -143,14 +144,20 @@ internal fun ProfilePage(
             SectionLabel(stringResource(Res.string.onboarding_label_distance))
         }
 
+        val distanceDisplay = state.distanceDisplay
         TacStepper(
             modifier = Modifier.height(Dimen.dp48),
-            value = state.defaultDistanceMeters,
+            value = distanceDisplay.value,
             onDecrement = { onAction(OnboardingAction.DecrementDistance) },
             onIncrement = { onAction(OnboardingAction.IncrementDistance) },
-            min = state.minDistance,
-            max = state.maxDistance,
-            label = state.distanceLabel,
+            min = distanceDisplay.min,
+            max = distanceDisplay.max,
+            label =
+                stringResource(
+                    pl.kacper.misterski.rangestats.core.ui.Res.string.core_placeholder_distance,
+                    distanceDisplay.value,
+                    stringResource(distanceDisplay.unitSuffix),
+                ),
         )
 
         Spacer(Modifier.weight(1f))
