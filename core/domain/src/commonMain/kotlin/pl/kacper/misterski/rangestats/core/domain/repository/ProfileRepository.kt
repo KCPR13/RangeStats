@@ -1,4 +1,4 @@
-package pl.kacper.misterski.rangestats.feature.settings.domain.repository
+package pl.kacper.misterski.rangestats.core.domain.repository
 
 import pl.kacper.misterski.rangestats.core.domain.models.UserProfile
 

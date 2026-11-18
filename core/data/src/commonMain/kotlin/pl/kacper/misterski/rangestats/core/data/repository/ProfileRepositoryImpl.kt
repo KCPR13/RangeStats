@@ -1,8 +1,8 @@
-package pl.kacper.misterski.rangestats.feature.settings.data.repository
+package pl.kacper.misterski.rangestats.core.data.repository
 
 import pl.kacper.misterski.rangestats.core.data.datasource.userprefs.UserPrefsDataSource
 import pl.kacper.misterski.rangestats.core.domain.models.UserProfile
-import pl.kacper.misterski.rangestats.feature.settings.domain.repository.ProfileRepository
+import pl.kacper.misterski.rangestats.core.domain.repository.ProfileRepository
 
 class ProfileRepositoryImpl(
     private val userPrefsDataSource: UserPrefsDataSource,

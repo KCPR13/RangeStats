@@ -5,7 +5,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOn
 import pl.kacper.misterski.rangestats.core.domain.models.UserProfile
-import pl.kacper.misterski.rangestats.feature.settings.domain.repository.ProfileRepository
+import pl.kacper.misterski.rangestats.core.domain.repository.ProfileRepository
 
 class UpdateUserProfileUseCase(
     private val profileRepository: ProfileRepository,

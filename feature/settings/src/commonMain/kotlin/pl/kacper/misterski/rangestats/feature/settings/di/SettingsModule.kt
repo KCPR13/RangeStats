@@ -5,10 +5,8 @@ import org.koin.dsl.module
 import pl.kacper.misterski.rangestats.core.domain.di.ioDispatcherQualifier
 import pl.kacper.misterski.rangestats.feature.settings.data.repository.AppInfoRepositoryImpl
 import pl.kacper.misterski.rangestats.feature.settings.data.repository.LicensesRepositoryImpl
-import pl.kacper.misterski.rangestats.feature.settings.data.repository.ProfileRepositoryImpl
 import pl.kacper.misterski.rangestats.feature.settings.domain.repository.AppInfoRepository
 import pl.kacper.misterski.rangestats.feature.settings.domain.repository.LicensesRepository
-import pl.kacper.misterski.rangestats.feature.settings.domain.repository.ProfileRepository
 import pl.kacper.misterski.rangestats.feature.settings.domain.usecase.FetchSettingsDataUseCase
 import pl.kacper.misterski.rangestats.feature.settings.domain.usecase.GetLicensesUseCase
 import pl.kacper.misterski.rangestats.feature.settings.domain.usecase.UpdateUserProfileUseCase
@@ -26,7 +24,6 @@ val settingsModule =
         factory { UpdateUserProfileUseCase(get(), get(ioDispatcherQualifier)) }
         factory { GetLicensesUseCase(get(), get(ioDispatcherQualifier)) }
         single { WeaponAddedNotifier() }
-        single<ProfileRepository> { ProfileRepositoryImpl(get()) }
         single<LicensesRepository> { LicensesRepositoryImpl() }
         single<AppInfoRepository> { AppInfoRepositoryImpl(get()) }
     }

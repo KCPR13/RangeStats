@@ -13,11 +13,11 @@ import pl.kacper.misterski.rangestats.core.domain.usecase.DeleteWeaponUseCase
 import pl.kacper.misterski.rangestats.core.navigation.AppRoutes
 import pl.kacper.misterski.rangestats.core.testing.fake.FakeLogger
 import pl.kacper.misterski.rangestats.core.testing.fake.FakeNavigator
+import pl.kacper.misterski.rangestats.core.testing.fake.FakeProfileRepository
 import pl.kacper.misterski.rangestats.core.testing.fake.FakeWeaponRepository
 import pl.kacper.misterski.rangestats.core.testing.testDispatcher
 import pl.kacper.misterski.rangestats.core.ui.component.toggle.TacSegmentedToggleOptionUiModel
 import pl.kacper.misterski.rangestats.feature.settings.domain.usecase.FakeAppInfoRepository
-import pl.kacper.misterski.rangestats.feature.settings.domain.usecase.FakeProfileRepository
 import pl.kacper.misterski.rangestats.feature.settings.domain.usecase.FetchSettingsDataUseCase
 import pl.kacper.misterski.rangestats.feature.settings.domain.usecase.UpdateUserProfileUseCase
 import pl.kacper.misterski.rangestats.feature.settings.ui.WeaponAddedNotifier

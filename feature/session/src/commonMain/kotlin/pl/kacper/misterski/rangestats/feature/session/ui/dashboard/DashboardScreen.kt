@@ -24,6 +24,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
@@ -53,6 +54,8 @@ import rangestats.feature.session.generated.resources.common_percent_format
 import rangestats.feature.session.generated.resources.dashboard_app_logo
 import rangestats.feature.session.generated.resources.dashboard_distance_m_format
 import rangestats.feature.session.generated.resources.dashboard_empty_dash
+import rangestats.feature.session.generated.resources.dashboard_greeting
+import rangestats.feature.session.generated.resources.dashboard_greeting_fallback_name
 import rangestats.feature.session.generated.resources.dashboard_history_link
 import rangestats.feature.session.generated.resources.dashboard_last_session
 import rangestats.feature.session.generated.resources.dashboard_no_sessions
@@ -62,7 +65,6 @@ import rangestats.feature.session.generated.resources.dashboard_stat_avg_score
 import rangestats.feature.session.generated.resources.dashboard_stat_best
 import rangestats.feature.session.generated.resources.dashboard_stat_sessions
 import rangestats.feature.session.generated.resources.dashboard_stat_shots
-import rangestats.feature.session.generated.resources.dashboard_subtitle
 import rangestats.feature.session.generated.resources.dashboard_title
 import rangestats.feature.session.generated.resources.dashboard_total_suffix
 
@@ -72,10 +74,14 @@ fun DashboardScreen(
     onAction: (DashboardAction) -> Unit,
     onBottomNavigate: (BottomNavDestination) -> Unit,
 ) {
+    LaunchedEffect(Unit) {
+        onAction(DashboardAction.OnStart)
+    }
+
     TacScaffold(
         selectedNav = BottomNavDestination.Home,
         onBottomNavigate = onBottomNavigate,
-        topBar = { DashboardHeader() },
+        topBar = { DashboardHeader(displayName = state.displayName) },
     ) { padding ->
         Column(
             modifier =
@@ -97,7 +103,7 @@ fun DashboardScreen(
 }
 
 @Composable
-private fun DashboardHeader() {
+private fun DashboardHeader(displayName: String) {
     Row(
         modifier =
             Modifier
@@ -119,7 +125,11 @@ private fun DashboardHeader() {
                 letterSpacing = LetterSpacing.em10,
             )
             Text(
-                text = stringResource(Res.string.dashboard_subtitle),
+                text =
+                    stringResource(
+                        Res.string.dashboard_greeting,
+                        displayName.ifEmpty { stringResource(Res.string.dashboard_greeting_fallback_name) },
+                    ),
                 color = TacTextMuted,
                 fontSize = FontSize.sp13,
             )

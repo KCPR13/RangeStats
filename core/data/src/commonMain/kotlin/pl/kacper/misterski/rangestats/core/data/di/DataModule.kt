@@ -28,8 +28,10 @@ import pl.kacper.misterski.rangestats.core.data.remote.AnthropicVisionApiService
 import pl.kacper.misterski.rangestats.core.data.remote.OverpassApiService
 import pl.kacper.misterski.rangestats.core.data.remote.OverpassQueryBuilder
 import pl.kacper.misterski.rangestats.core.data.repository.PermissionRepositoryImpl
+import pl.kacper.misterski.rangestats.core.data.repository.ProfileRepositoryImpl
 import pl.kacper.misterski.rangestats.core.data.repository.WeaponRepositoryImpl
 import pl.kacper.misterski.rangestats.core.domain.repository.PermissionRepository
+import pl.kacper.misterski.rangestats.core.domain.repository.ProfileRepository
 import pl.kacper.misterski.rangestats.core.domain.repository.WeaponRepository
 
 val dataModule =
@@ -52,6 +54,7 @@ val dataModule =
         }
         single<RangeRemoteDataSource> { RangeRemoteDataSourceImpl(get()) }
         single<WeaponRepository> { WeaponRepositoryImpl(get()) }
+        single<ProfileRepository> { ProfileRepositoryImpl(get()) }
         single<PermissionRepository> { PermissionRepositoryImpl(get()) }
         single<VisionDataSource> { VisionDataSourceImpl(get()) }
         single<UserPrefsDataSource> { UserPrefsDataSourceImpl(createDataStore()) }

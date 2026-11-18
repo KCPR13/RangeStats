@@ -3,6 +3,8 @@ package pl.kacper.misterski.rangestats.core.testing.fake
 import pl.kacper.misterski.rangestats.core.logging.Logger
 
 class FakeLogger : Logger {
+    val errors = mutableListOf<Triple<String, String, Throwable?>>()
+
     override fun d(
         tag: String,
         message: String,
@@ -25,5 +27,7 @@ class FakeLogger : Logger {
         tag: String,
         message: String,
         throwable: Throwable?,
-    ) = Unit
+    ) {
+        errors += Triple(tag, message, throwable)
+    }
 }

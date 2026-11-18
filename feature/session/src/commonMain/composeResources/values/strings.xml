@@ -1,6 +1,7 @@
 <resources>
     <string name="dashboard_title">RANGestats</string>
-    <string name="dashboard_subtitle">Good day, Operator</string>
+    <string name="dashboard_greeting">Good day, %1$s</string>
+    <string name="dashboard_greeting_fallback_name">Operator</string>
     <string name="dashboard_stat_sessions">Sessions</string>
     <string name="dashboard_stat_avg_score">Avg. score</string>
     <string name="dashboard_stat_shots">Shots</string>
