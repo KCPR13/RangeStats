@@ -25,9 +25,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.LocalFocusManager
-import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
 import org.jetbrains.compose.resources.stringResource
 import pl.kacper.misterski.rangestats.core.navigation.BottomNavDestination
@@ -86,6 +86,8 @@ fun BallisticsScreen(
     onAction: (BallisticsAction) -> Unit,
     onBottomNavigate: (BottomNavDestination) -> Unit,
 ) {
+    val focusManager = LocalFocusManager.current
+
     LaunchedEffect(Unit) {
         onAction(BallisticsAction.OnStart)
     }
@@ -129,7 +131,10 @@ fun BallisticsScreen(
 
             TacButton(
                 text = stringResource(Res.string.ballistics_btn_calculate),
-                onClick = { onAction(BallisticsAction.Calculate) },
+                onClick = {
+                    focusManager.clearFocus()
+                    onAction(BallisticsAction.Calculate)
+                },
                 enabled = state.isCalculateEnabled,
                 modifier = Modifier.fillMaxWidth(),
             )
@@ -171,7 +176,6 @@ private fun InputsSection(
     onAction: (BallisticsAction) -> Unit,
 ) {
     val focusManager = LocalFocusManager.current
-    val keyboardController = LocalSoftwareKeyboardController.current
     val muzzleVelocityFocus = remember { FocusRequester() } // TODO ugly
     val bulletMassFocus = remember { FocusRequester() }
     val ballisticCoefficientFocus = remember { FocusRequester() }
@@ -195,7 +199,7 @@ private fun InputsSection(
             modifier = Modifier.focusRequester(muzzleVelocityFocus),
             label = stringResource(Res.string.ballistics_field_muzzle_velocity),
             placeholder = stringResource(Res.string.ballistics_placeholder_muzzle_velocity),
-            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next),
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal, imeAction = ImeAction.Next),
             keyboardActions = KeyboardActions(onNext = { bulletMassFocus.requestFocus() }),
         )
         TacTextField(
@@ -204,7 +208,7 @@ private fun InputsSection(
             modifier = Modifier.focusRequester(bulletMassFocus),
             label = stringResource(Res.string.ballistics_field_bullet_mass),
             placeholder = stringResource(Res.string.ballistics_placeholder_bullet_mass),
-            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next),
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal, imeAction = ImeAction.Next),
             keyboardActions = KeyboardActions(onNext = { ballisticCoefficientFocus.requestFocus() }),
         )
         BcInputField(
@@ -213,7 +217,7 @@ private fun InputsSection(
             onBcModelSelected = { index -> onAction(BallisticsAction.SelectBcModel(index)) },
             onValueChange = { onAction(BallisticsAction.UpdateBallisticCoefficient(it)) },
             focusRequester = ballisticCoefficientFocus,
-            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next),
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal, imeAction = ImeAction.Next),
             keyboardActions = KeyboardActions(onNext = { zeroRangeFocus.requestFocus() }),
         )
 
@@ -225,7 +229,7 @@ private fun InputsSection(
             onValueChange = { onAction(BallisticsAction.UpdateZeroRange(it)) },
             modifier = Modifier.focusRequester(zeroRangeFocus),
             label = stringResource(Res.string.ballistics_field_zero_range),
-            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next),
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal, imeAction = ImeAction.Next),
             keyboardActions = KeyboardActions(onNext = { targetDistanceFocus.requestFocus() }),
         )
         TacTextField(
@@ -234,7 +238,7 @@ private fun InputsSection(
             modifier = Modifier.focusRequester(targetDistanceFocus),
             label = stringResource(Res.string.ballistics_field_distance),
             placeholder = stringResource(Res.string.ballistics_placeholder_distance),
-            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next),
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal, imeAction = ImeAction.Next),
             keyboardActions = KeyboardActions(onNext = { scopeHeightFocus.requestFocus() }),
         )
         TacTextField(
@@ -242,12 +246,11 @@ private fun InputsSection(
             onValueChange = { onAction(BallisticsAction.UpdateScopeHeight(it)) },
             modifier = Modifier.focusRequester(scopeHeightFocus),
             label = stringResource(Res.string.ballistics_field_scope_height),
-            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal, imeAction = ImeAction.Done),
             keyboardActions =
                 KeyboardActions(
                     onDone = {
                         focusManager.clearFocus()
-                        keyboardController?.hide()
                         onAction(BallisticsAction.Calculate)
                     },
                 ),
