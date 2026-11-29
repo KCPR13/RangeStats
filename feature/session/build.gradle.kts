@@ -25,6 +25,8 @@ kotlin {
         experimentalProperties["android.experimental.kmp.enableAndroidResources"] = true
 
         withHostTestBuilder {
+        }.configure {
+            isIncludeAndroidResources = true
         }
 
         withDeviceTestBuilder {
@@ -75,6 +77,15 @@ kotlin {
         androidMain {
             dependencies {
                 implementation(libs.bundles.koin.android)
+            }
+        }
+
+        getByName("androidHostTest") {
+            dependencies {
+                implementation(libs.junit)
+                implementation(libs.robolectric)
+                implementation(libs.compose.uiTestJunit4)
+                implementation(libs.androidx.compose.uiTestManifest)
             }
         }
 

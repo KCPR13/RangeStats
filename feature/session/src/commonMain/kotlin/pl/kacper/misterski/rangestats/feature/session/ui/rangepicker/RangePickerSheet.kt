@@ -20,8 +20,12 @@ import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.tooling.preview.Preview
 import org.jetbrains.compose.resources.stringResource
@@ -216,6 +220,9 @@ private fun ManualRangeDialog(
     dialog: RangePickerUiModel.ManualDialogUiModel,
     onAction: (RangePickerAction) -> Unit,
 ) {
+    val focusRequester = remember { FocusRequester() }
+    val keyboardController = LocalSoftwareKeyboardController.current
+
     TacDialog(
         title = stringResource(Res.string.range_picker_manual_dialog_title),
         onDismiss = { onAction(RangePickerAction.DismissManual) },
@@ -224,9 +231,14 @@ private fun ManualRangeDialog(
         dismissLabel = stringResource(Res.string.range_picker_manual_dialog_cancel),
         confirmEnabled = dialog.isConfirmEnabled,
     ) {
+        LaunchedEffect(Unit) {
+            focusRequester.requestFocus()
+            keyboardController?.show()
+        }
         TacTextField(
             value = dialog.name,
             onValueChange = { onAction(RangePickerAction.ManualNameChanged(it)) },
+            modifier = Modifier.focusRequester(focusRequester),
             placeholder = stringResource(Res.string.range_picker_manual_dialog_placeholder),
             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
         )
