@@ -6,7 +6,6 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
@@ -60,10 +59,9 @@ fun LicensesScreen(
     ) { padding ->
         AnimatedLoader(
             isLoading = state.isLoading,
-            modifier = Modifier.padding(top = padding.calculateTopPadding(), bottom = padding.calculateBottomPadding()),
+            modifier = Modifier.padding(padding),
         ) {
             LazyColumn(
-                contentPadding = PaddingValues(horizontal = Dimen.dp16),
                 modifier =
                     Modifier.fillMaxSize().background(TacBgDeep).padding(top = Dimen.dp16),
                 verticalArrangement = Arrangement.spacedBy(Dimen.dp16),
